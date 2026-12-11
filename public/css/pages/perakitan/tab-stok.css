@@ -1,0 +1,57 @@
+/* Tab Stok (halaman perakitan-brand) */
+
+/* ---------- Tab Stok ---------- */
+.tabel-stok th:nth-child(1),
+.tabel-stok td:nth-child(1),
+.tabel-stok th:nth-child(n + 3),
+.tabel-stok td:nth-child(n + 3) {
+  text-align: center;
+}
+
+.tabel-stok input.input-stok {
+  width: 110px;
+  margin: 0;
+  text-align: center;
+}
+.tabel-stok input.tersimpan {
+  border-color: #2e9e5b;
+  background: #eefaf2;
+}
+.tabel-stok input.gagal {
+  border-color: #d64541;
+  background: #fdeeee;
+}
+
+.catatan {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #777;
+}
+
+/* Ukuran Hedaer Tabel */
+.tabel-stok th {
+  padding-top: 7px;
+  padding-bottom: 7px;
+  vertical-align: middle;
+}
+
+.tabel-stok .sub-th {
+  display: block;
+  margin-top: -2px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: none;
+  color: #888;
+  line-height: 1.1;
+}
+
+/* Hilangkan panah naik-turun di kotak angka */
+.tabel-stok input.input-stok {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.tabel-stok input.input-stok::-webkit-outer-spin-button,
+.tabel-stok input.input-stok::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

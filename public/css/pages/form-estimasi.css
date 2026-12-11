@@ -1,0 +1,123 @@
+/* ============================================
+   Halaman Estimasi Marketing (khusus halaman ini)
+   Gaya kartu, tabel, pop up, pencarian ada di components/kartu.css
+   ============================================ */
+
+/* Filter di atas daftar */
+.baris-filter {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+.baris-filter select {
+  width: 180px;
+  margin: 0;
+}
+
+/* Kartu estimasi di daftar bisa diklik */
+.kartu-estimasi {
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+.kartu-estimasi:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+}
+
+/* Label status */
+.lencana-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 14px;
+  line-height: 1;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-draft {
+  background: #fff4e6;
+  color: #d9480f;
+}
+.status-dikirim {
+  background: #e6fcf5;
+  color: #087f5b;
+}
+
+/* Status PPIC per baris */
+.ppic-menunggu {
+  color: #868e96;
+}
+.ppic-diterima {
+  color: #2b8a3e;
+  font-weight: 600;
+}
+.ppic-ditolak {
+  color: #c92a2a;
+  font-weight: 600;
+}
+
+/* Tombol kembali */
+#tombol-kembali {
+  margin: 0 0 4px;
+}
+
+/* Isian qty di tabel */
+.input-qty {
+  width: 100px;
+  height: 32px;
+  display: block;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Bagian tambah produk */
+#bagian-tambah {
+  margin-bottom: 16px;
+}
+
+/* Halaman estimasi lebih lebar karena kolom tabelnya banyak */
+main.lebar {
+  max-width: 1300px;
+}
+
+/* Sembunyikan bagian tambah produk saat estimasi sudah dikirim */
+#bagian-tambah[hidden] {
+  display: none;
+}
+
+/* Kode produk, angka, dan status rata tengah.
+   Nama produk dan keterangan tetap rata kiri. */
+#kepala-tabel-detail th:nth-child(1),
+#tabel-detail td:nth-child(1),
+#kepala-tabel-detail th:nth-child(n + 3):nth-child(-n + 6),
+#tabel-detail td:nth-child(n + 3):nth-child(-n + 6) {
+  text-align: center;
+}
+
+/* Hilangkan panah atas-bawah di kotak angka */
+.input-qty::-webkit-outer-spin-button,
+.input-qty::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.input-qty {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Link kembali ke daftar brand */
+.link-kembali {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: #2f6db5;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.link-kembali:hover {
+  text-decoration: underline;
+}

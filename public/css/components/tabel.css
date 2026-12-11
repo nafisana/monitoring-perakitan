@@ -1,0 +1,18 @@
+/* Tabel (untuk data yang kolomnya banyak) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 6px 10px;
+  text-align: left;
+}
+th {
+  background: #e8edf3;
+}
+td.angka {
+  text-align: right;
+}

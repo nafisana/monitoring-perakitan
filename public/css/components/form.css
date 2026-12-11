@@ -1,0 +1,57 @@
+/* Isian form */
+input,
+select {
+  height: 38px;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+/* Satu isian = label di atas + input di bawah */
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+.field label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.field-kecil {
+  flex: 0 0 90px;
+}
+
+/* Kotak pencarian */
+.input-cari {
+  width: 100%;
+  margin: 12px 0 4px;
+}
+
+/* Form satu baris: input + tombol (dipakai halaman Brand lama) */
+.form-baris {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.form-baris .field {
+  flex: 1;
+  margin-bottom: 0;
+}
+.form-baris button {
+  height: 38px;
+  padding: 0 16px;
+}
+
+/* Dropdown: panah sendiri, diberi jarak dari garis kanan */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23555' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center; /* jarak panah dari garis kanan */
+  padding-right: 44px; /* supaya teks tidak menabrak panah */
+  cursor: pointer;
+}

@@ -1,0 +1,16 @@
+/* ============================================
+   Halaman Casing & Item (khusus halaman ini)
+   Gaya kartu, tabel, pop up, dan pencarian ada di
+   components/kartu.css
+   ============================================ */
+
+/* 7 kotak spesifikasi selalu dalam satu baris */
+.spek-grid {
+  grid-template-columns: repeat(7, 1fr);
+}
+
+@media (max-width: 800px) {
+  .spek-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Produk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages/produk.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="/">Beranda</a>
+      <a href="/pages/brand.html">Brand</a>
+      <a href="/pages/warna.html">Warna</a>
+      <a href="/pages/casing.html">Casing</a>
+      <a href="/pages/produk.html">Produk</a>
+      <a href="/pages/form-estimasi.html">Form Estimasi</a>
+      <a href="/pages/perakitan.html">Perakitan</a>
+    </nav>
+
+    <main class="lebar">
+      <div class="kartu">
+        <!-- Judul + jumlah + tombol tambah -->
+        <div class="kepala-daftar">
+          <h1>Produk</h1>
+          <span id="jumlah-produk" class="info-jumlah">0 produk</span>
+          <button id="tombol-tambah">+ Tambah Produk</button>
+        </div>
+
+        <!-- Filter brand + pencarian -->
+        <div class="baris-filter">
+          <select id="filter-brand"></select>
+          <input
+            type="search"
+            id="cari-produk"
+            class="input-cari"
+            placeholder="Cari kode produk, nama produk, atau kode item..."
+          />
+        </div>
+
+        <!-- Daftar produk (diisi oleh produk.js) -->
+        <div id="daftar-produk"></div>
+      </div>
+    </main>
+
+    <!-- Pop up tambah / ubah produk + komposisi -->
+    <dialog id="modal-produk" class="modal modal-lebar">
+      <form id="form-produk">
+        <h3 id="judul-modal">Tambah Produk Baru</h3>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="brand">Brand *</label>
+            <select id="brand" required></select>
+          </div>
+          <div class="field">
+            <label for="kode-produk">Kode produk</label>
+            <input
+              type="text"
+              id="kode-produk"
+              placeholder="Contoh: JSP T-74"
+            />
+          </div>
+          <div class="field">
+            <label for="nama-produk">Nama produk *</label>
+            <input
+              type="text"
+              id="nama-produk"
+              placeholder="Contoh: MINI TRUCK OLENG"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="isi-karton">Isi karton (pcs)</label>
+            <input type="number" id="isi-karton" placeholder="37" />
+          </div>
+        </div>
+
+        <hr />
+
+        <!-- Komposisi: cari item lalu isi qty per karton -->
+        <div class="field">
+          <label for="cari-item">Komposisi item produk *</label>
+          <input
+            type="search"
+            id="cari-item"
+            placeholder="Ketik kode item atau nama item..."
+            autocomplete="off"
+          />
+          <div id="hasil-item" class="hasil-cari"></div>
+        </div>
+
+        <table class="tabel-item">
+          <thead>
+            <tr>
+              <th>Kode item</th>
+              <th>Nama item</th>
+              <th>Qty / karton</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tabel-komposisi"></tbody>
+        </table>
+
+        <div class="modal-aksi">
+          <button type="button" class="sekunder tombol-batal">Batal</button>
+          <button type="submit">Simpan</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Urutan penting: api.js dan utils.js dulu, baru JS halaman -->
+    <script src="/js/api.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="/js/pages/produk.js"></script>
+  </body>
+</html>

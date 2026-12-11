@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PPIC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages/estimasi-order.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="/">Beranda</a>
+      <a href="/pages/brand.html">Brand</a>
+      <a href="/pages/warna.html">Warna</a>
+      <a href="/pages/casing.html">Casing</a>
+      <a href="/pages/produk.html">Produk</a>
+      <a href="/pages/form-estimasi.html">Form Estimasi</a>
+      <a href="/pages/perakitan.html">Perakitan</a>
+    </nav>
+
+    <main class="lebar">
+      <div class="kartu">
+        <!-- ===== TAMPILAN 1: DAFTAR ESTIMASI YANG SUDAH DIKIRIM ===== -->
+        <section id="tampilan-daftar">
+          <div class="kepala-daftar">
+            <h1>PPIC</h1>
+            <span id="jumlah-estimasi" class="info-jumlah">0 estimasi</span>
+          </div>
+
+          <div class="baris-filter">
+            <select id="filter-brand"></select>
+          </div>
+
+          <div id="daftar-estimasi"></div>
+        </section>
+
+        <!-- ===== TAMPILAN 2: PERIKSA SATU ESTIMASI ===== -->
+        <section id="tampilan-detail" hidden>
+          <button id="tombol-kembali" class="sekunder">
+            &larr; Kembali ke daftar
+          </button>
+
+          <div class="kartu-data">
+            <div class="kepala-kartu">
+              <div>
+                <div class="subjudul-kartu" id="detail-no-order"></div>
+                <div class="judul-kartu" id="detail-judul"></div>
+              </div>
+              <span id="detail-progres" class="lencana-progres"></span>
+            </div>
+
+            <div class="spek-grid" id="detail-info"></div>
+
+            <p class="petunjuk">
+              Jika barang jadi masih dalam keadaan aman/cukup/overload, jangan
+              dirakitkan dahulu. Sesuaikan estimasi rakit, lalu klik
+              <strong>✓</strong> untuk menerima atau <strong>✗</strong> untuk
+              menolak. Menolak wajib mengisi keterangan. Segera konfirmasi jika
+              ada masalah dalam produk tersebut.
+            </p>
+
+            <table class="tabel-item tabel-ppic">
+              <thead>
+                <tr>
+                  <th>Kode produk</th>
+                  <th>Nama produk</th>
+                  <th>Estimasi</th>
+                  <th>Rakit minggu depan</th>
+                  <th>Sisa minggu ini</th>
+                  <th>Keterangan</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tabel-ppic"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Urutan penting: api.js dan utils.js dulu, baru JS halaman -->
+    <script src="/js/api.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="/js/pages/estimasi-order.js"></script>
+  </body>
+</html>

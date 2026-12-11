@@ -1,0 +1,131 @@
+/* ============================================
+   Halaman PPIC (khusus halaman ini)
+   Gaya kartu, tabel, pop up ada di components/kartu.css
+   ============================================ */
+
+/* Halaman lebih lebar karena kolom tabelnya banyak */
+main.lebar {
+  max-width: 1300px;
+}
+
+/* Filter di atas daftar */
+.baris-filter {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+.baris-filter select {
+  width: 180px;
+  margin: 0;
+}
+
+/* Kartu estimasi di daftar bisa diklik */
+.kartu-estimasi {
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+.kartu-estimasi:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+}
+
+/* Tombol kembali */
+#tombol-kembali {
+  margin: 0 0 4px;
+}
+
+/* Label progres: "2 / 5 diperiksa" */
+.lencana-progres {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 14px;
+  line-height: 1;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: #fff4e6;
+  color: #d9480f;
+}
+.lencana-progres.selesai {
+  background: #e6fcf5;
+  color: #087f5b;
+}
+
+/* Kalimat petunjuk di atas tabel */
+.petunjuk {
+  font-size: 14px;
+  color: #555;
+  margin: 0 0 12px;
+}
+
+/* Kolom angka, status, dan aksi rata tengah */
+.tabel-ppic th:nth-child(1),
+.tabel-ppic td:nth-child(1),
+.tabel-ppic th:nth-child(n + 3):nth-child(-n + 5),
+.tabel-ppic td:nth-child(n + 3):nth-child(-n + 5),
+.tabel-ppic th:nth-child(n + 7),
+.tabel-ppic td:nth-child(n + 7) {
+  text-align: center;
+}
+
+/* Kotak isian angka: di tengah, tanpa panah atas-bawah */
+.input-angka {
+  width: 90px;
+  height: 32px;
+  display: block;
+  margin: 0 auto;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.input-angka::-webkit-outer-spin-button,
+.input-angka::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Kotak keterangan */
+.input-keterangan {
+  width: 100%;
+  min-width: 160px;
+  height: 32px;
+  margin: 0;
+}
+
+/* Isian dikunci saat ditolak */
+.tabel-ppic input:disabled {
+  background: #f1f3f5;
+  color: #868e96;
+}
+
+/* Baris yang angkanya berbeda dari estimasi marketing */
+.tabel-ppic tr.beda td {
+  background: #fff9db;
+}
+
+/* Status per baris */
+.ppic-menunggu {
+  color: #868e96;
+}
+.ppic-diterima {
+  color: #2b8a3e;
+  font-weight: 600;
+}
+.ppic-ditolak {
+  color: #c92a2a;
+  font-weight: 600;
+}
+
+/* Tombol ✓ ✗ berdampingan */
+.aksi-ppic {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+.aksi-ppic button {
+  margin: 0;
+  min-width: 36px;
+}

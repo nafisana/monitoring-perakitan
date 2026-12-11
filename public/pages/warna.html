@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Warna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="/">Beranda</a>
+      <a href="/pages/brand.html">Brand</a>
+      <a href="/pages/warna.html">Warna</a>
+      <a href="/pages/casing.html">Casing</a>
+      <a href="/pages/produk.html">Produk</a>
+      <a href="/pages/form-estimasi.html">Form Estimasi</a>
+      <a href="/pages/perakitan.html">Perakitan</a>
+    </nav>
+
+    <main class="sempit">
+      <div class="kartu">
+        <!-- Judul + tombol tambah -->
+        <div class="kepala-daftar">
+          <h1>Warna</h1>
+          <span id="jumlah-warna" class="info-jumlah">0 warna</span>
+          <button id="tombol-tambah">+ Tambah Warna</button>
+        </div>
+
+        <!-- Pencarian -->
+        <input
+          type="search"
+          id="cari-warna"
+          class="input-cari"
+          placeholder="Cari nama atau kode warna..."
+        />
+
+        <!-- Daftar warna -->
+        <ul id="daftar-warna" class="daftar"></ul>
+      </div>
+    </main>
+
+    <!-- Pop up tambah / ubah warna -->
+    <dialog id="modal-warna" class="modal">
+      <form id="form-warna">
+        <h3 id="judul-modal">Tambah Warna Baru</h3>
+
+        <div class="field">
+          <label for="nama-warna">Nama warna</label>
+          <input
+            type="text"
+            id="nama-warna"
+            placeholder="Contoh: PUTIH"
+            required
+          />
+        </div>
+        <div class="field">
+          <label for="kode-warna">Kode warna</label>
+          <input
+            type="text"
+            id="kode-warna"
+            placeholder="Contoh: PH"
+            required
+          />
+        </div>
+
+        <div class="modal-aksi">
+          <button type="button" id="tombol-batal" class="sekunder">
+            Batal
+          </button>
+          <button type="submit">Simpan</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Urutan penting: api.js dan utils.js dulu, baru JS halaman -->
+    <script src="/js/api.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="/js/pages/warna.js"></script>
+  </body>
+</html>

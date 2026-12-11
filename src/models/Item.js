@@ -1,0 +1,59 @@
+const { pool } = require("../config/db");
+
+const Item = {
+  // Ambil semua item + nama casing & warna (JOIN)
+  async getAll() {
+    const sql = `
+      SELECT item.*, casing.no_seri, casing.nama_casing, warna.warna, warna.kode_warna
+      FROM item
+      JOIN casing ON casing.id = item.casing_id
+      JOIN warna  ON warna.id  = item.warna_id
+      ORDER BY item.id
+    `;
+    const [rows] = await pool.query(sql);
+    return rows;
+  },
+
+  // Tambah item baru
+  async create(data, db = pool) {
+    const sql = `
+      INSERT INTO item (casing_id, warna_id, kode_item, nama_item, isi_packing)
+      VALUES (?, ?, ?, ?, ?)
+    `;
+    const nilai = [
+      data.casing_id,
+      data.warna_id,
+      data.kode_item,
+      data.nama_item,
+      data.isi_packing ?? null,
+    ];
+    const [hasil] = await db.query(sql, nilai);
+    return { id: hasil.insertId, ...data };
+  },
+
+  // Ubah item
+  async update(id, data) {
+    const sql = `
+      UPDATE item SET casing_id = ?, warna_id = ?, kode_item = ?, nama_item = ?, isi_packing = ?
+      WHERE id = ?
+    `;
+    const nilai = [
+      data.casing_id,
+      data.warna_id,
+      data.kode_item,
+      data.nama_item,
+      data.isi_packing ?? null,
+      id,
+    ];
+    const [hasil] = await pool.query(sql, nilai);
+    return hasil.affectedRows;
+  },
+
+  // Hapus item
+  async remove(id) {
+    const [hasil] = await pool.query("DELETE FROM item WHERE id = ?", [id]);
+    return hasil.affectedRows;
+  },
+};
+
+module.exports = Item;

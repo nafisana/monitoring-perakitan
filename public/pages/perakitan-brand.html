@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Perakitan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages/perakitan-brand.css" />
+    <link rel="stylesheet" href="/css/pages/perakitan/tab-estimasi.css" />
+    <link rel="stylesheet" href="/css/pages/perakitan/tab-stok.css" />
+    <link rel="stylesheet" href="/css/pages/perakitan/tab-monitoring.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="/">Beranda</a>
+      <a href="/pages/brand.html">Brand</a>
+      <a href="/pages/warna.html">Warna</a>
+      <a href="/pages/casing.html">Casing</a>
+      <a href="/pages/produk.html">Produk</a>
+      <a href="/pages/form-estimasi.html">Form Estimasi</a>
+      <a href="/pages/perakitan.html">Perakitan</a>
+    </nav>
+
+    <main class="lebar">
+      <div class="kartu">
+        <!-- Judul: nama brand -->
+        <a href="/pages/perakitan.html" class="link-kembali">‹ Semua brand</a>
+        <div class="kepala-daftar">
+          <h1 id="judul-brand">...</h1>
+        </div>
+
+        <!-- Tombol tab -->
+        <div class="tab-bar">
+          <button type="button" class="tab" data-tab="estimasi">
+            Estimasi Order
+          </button>
+          <button type="button" class="tab" data-tab="stok">Stok</button>
+          <button type="button" class="tab" data-tab="monitoring">
+            Monitoring
+          </button>
+        </div>
+
+        <!-- ===== TAB ESTIMASI ORDER ===== -->
+        <section id="tab-estimasi" class="isi-tab">
+          <!-- Tampilan 1: daftar estimasi yang sudah dikirim -->
+          <div id="eo-daftar">
+            <div class="baris-filter">
+              <span id="eo-jumlah" class="info-jumlah">0 estimasi</span>
+            </div>
+            <div id="eo-daftar-estimasi"></div>
+          </div>
+
+          <!-- Tampilan 2: periksa satu estimasi -->
+          <div id="eo-detail" hidden>
+            <button type="button" id="eo-kembali" class="sekunder">
+              &larr; Kembali ke daftar
+            </button>
+
+            <div class="kartu-data">
+              <div class="kepala-kartu">
+                <div>
+                  <div class="subjudul-kartu" id="eo-no-order"></div>
+                  <div class="judul-kartu" id="eo-judul"></div>
+                </div>
+                <span id="eo-progres" class="lencana-progres"></span>
+              </div>
+
+              <div class="spek-grid" id="eo-info"></div>
+
+              <p class="petunjuk">
+                Jika barang jadi masih dalam keadaan aman/cukup/overload, jangan
+                dirakitkan dahulu. Sesuaikan estimasi rakit, lalu klik
+                <strong>✓</strong> untuk menerima atau <strong>✗</strong> untuk
+                menolak. Menolak wajib mengisi keterangan. Segera konfirmasi
+                jika ada masalah dalam produk tersebut.
+              </p>
+
+              <table class="tabel-item tabel-ppic">
+                <thead>
+                  <tr>
+                    <th>Kode produk</th>
+                    <th>Nama produk</th>
+                    <th>Estimasi</th>
+                    <th>Rakit minggu depan</th>
+                    <th>Sisa minggu ini</th>
+                    <th>Keterangan</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="eo-tabel"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== TAB STOK (stok sekarang, tanpa pilihan tanggal) ===== -->
+        <section id="tab-stok" class="isi-tab">
+          <div class="baris-filter">
+            <input
+              type="search"
+              id="stok-cari"
+              placeholder="Cari kode atau nama item..."
+              autocomplete="off"
+            />
+            <span id="stok-jumlah" class="info-jumlah">0 item</span>
+          </div>
+
+          <table class="tabel-item tabel-stok">
+            <thead>
+              <tr>
+                <th>Kode item</th>
+                <th>Nama item</th>
+                <th>Isi packing</th>
+                <th>
+                  Stok casing<br /><span class="sub-th">(ktg/box/kardus)</span>
+                </th>
+                <th>Stok casing<br /><span class="sub-th">(pcs)</span></th>
+              </tr>
+            </thead>
+            <tbody id="stok-tabel"></tbody>
+          </table>
+        </section>
+
+        <!-- ===== TAB MONITORING ===== -->
+        <section id="tab-monitoring" class="isi-tab">
+          <div class="baris-filter">
+            <select id="mon-estimasi"></select>
+            <input
+              type="search"
+              id="mon-cari"
+              placeholder="Cari kode atau nama item..."
+              autocomplete="off"
+            />
+            <label class="cek-kurang"
+              ><input type="checkbox" id="mon-kurang" /> Stok Akhir (-)</label
+            >
+            <span id="mon-jumlah" class="info-jumlah">0 item</span>
+          </div>
+
+          <table class="tabel-item tabel-monitoring">
+            <thead>
+              <tr>
+                <th>Kode item</th>
+                <th>Nama item</th>
+                <th>Kebutuhan casing</th>
+                <th>Kebutuhan minggu ini</th>
+                <th>Stok casing<br /><span class="sub-th">(pcs)</span></th>
+                <th>Stok akhir<br /><span class="sub-th">(pcs)</span></th>
+              </tr>
+            </thead>
+            <tbody id="mon-tabel"></tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+
+    <!-- Urutan penting: api.js, utils.js, halaman utama, lalu tiap tab -->
+    <script src="/js/api.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="/js/pages/perakitan-brand.js"></script>
+    <script src="/js/pages/perakitan/tab-estimasi.js"></script>
+    <script src="/js/pages/perakitan/tab-stok.js"></script>
+    <script src="/js/pages/perakitan/tab-monitoring.js"></script>
+  </body>
+</html>

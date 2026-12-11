@@ -1,0 +1,36 @@
+/* Filter brand di samping kotak cari */
+.baris-filter {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.baris-filter select {
+  margin: 12px 0 4px;
+  width: 180px;
+}
+.baris-filter .input-cari {
+  flex: 1;
+}
+
+/* Isian qty di tabel komposisi pop up */
+.input-qty {
+  width: 90px;
+  height: 32px;
+}
+
+.subjudul-kartu {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1864ab;
+  margin-bottom: 4px;
+}
+.judul-kartu {
+  font-size: 16px;
+  font-weight: 600;
+  color: #495057;
+}
+
+.kartu-data .tabel-item th:nth-child(3),
+.kartu-data .tabel-item td:nth-child(3) {
+  text-align: center;
+}

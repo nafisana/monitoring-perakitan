@@ -1,0 +1,9 @@
+/* Daftar komponen. Isi gayanya ada di folder components/ */
+@import url("components/tombol.css");
+@import url("components/form.css");
+@import url("components/tabel.css");
+@import url("components/daftar.css");
+@import url("components/modal.css");
+@import url("components/pesan.css");
+@import url("components/kartu.css");
+@import url("components/kartu-brand.css");

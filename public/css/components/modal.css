@@ -1,0 +1,28 @@
+/* Pop up form (tambah / ubah) */
+.modal {
+  border: none;
+  border-radius: 8px;
+  padding: 24px;
+  width: 380px;
+  max-width: 90vw;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+.modal h3 {
+  margin-top: 0;
+}
+.modal .field input {
+  width: 100%;
+}
+.modal-aksi {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+.modal-aksi button {
+  height: 38px;
+  padding: 0 16px;
+}
