@@ -53,3 +53,16 @@ body.halaman-login form.kotak-login {
   max-width: 380px;
   margin: 0;
 }
+
+@media (max-width: 600px) {
+  body.halaman-login {
+    overflow: hidden;
+  }
+  body.halaman-login main.wadah-login {
+    box-sizing: border-box;
+    height: 100dvh;
+    min-height: 0;
+    align-items: center;
+    padding: 20px;
+  }
+}

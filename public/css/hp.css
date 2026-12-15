@@ -1,0 +1,169 @@
+/* ============================================
+   Tampilan HP (layar sempit)
+   File ini dipasang PALING TERAKHIR di setiap
+   halaman, supaya menimpa aturan di file lain.
+   Isinya hanya aturan untuk layar <= 640px,
+   jadi tampilan di laptop tidak berubah.
+   ============================================ */
+
+@media (max-width: 640px) {
+  /* ---------- 1. Dasar ---------- */
+  /* Huruf 16px di isian: HP (iPhone) tidak zoom sendiri saat diketik */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  /* Isi halaman: jarak tepi lebih kecil */
+  main,
+  main.lebar,
+  main.sempit {
+    padding: 12px;
+    max-width: 100%;
+  }
+  .kartu,
+  .kartu-data {
+    padding: 12px;
+  }
+
+  /* ---------- 2. Navbar ---------- */
+  /* Menu rata kiri dan turun baris, menu user tetap di ujung */
+  nav {
+    justify-content: flex-start;
+    padding: 6px 8px;
+    gap: 2px;
+  }
+  nav a {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+  .menu-user {
+    margin-left: auto;
+  }
+  /* Di HP cukup lingkaran inisial, nama disembunyikan */
+  .tombol-user {
+    padding: 2px;
+    font-size: 0;
+  }
+  .inisial-user {
+    font-size: 14px;
+  }
+
+  /* ---------- 3. Judul & kepala ---------- */
+  .kepala-daftar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kepala-daftar h1 {
+    font-size: 20px;
+  }
+  .kepala-kartu {
+    align-items: flex-start;
+  }
+  .judul-kartu {
+    font-size: 17px;
+  }
+  .aksi-kartu {
+    flex-wrap: wrap;
+  }
+
+  /* ---------- 4. Baris filter (select, tanggal, cari) ---------- */
+  /* Turun ke bawah, masing-masing selebar layar */
+  .baris-filter {
+    flex-wrap: wrap;
+  }
+  .baris-filter select,
+  .baris-filter input,
+  .baris-filter .input-cari {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  /* ---------- 5. Tab (halaman Perakitan) ---------- */
+  /* Tab bisa digeser ke samping kalau tidak muat */
+  .tab-bar {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .tab-bar .tab {
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+
+  /* ---------- 6. Tabel ---------- */
+  /* Tabel tetap digeser ke samping (lewat .gulir-tabel), tapi lebih ringkas */
+  .gulir-tabel {
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabel-item {
+    min-width: 640px;
+    font-size: 13px;
+  }
+  .tabel-item th,
+  .tabel-item td,
+  th,
+  td {
+    padding: 6px 8px;
+  }
+  .input-qty {
+    width: 70px;
+  }
+
+  /* ---------- 7. Daftar (Brand, Warna) ---------- */
+  .daftar li {
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .daftar button {
+    min-width: 0;
+  }
+
+  /* ---------- 8. Kotak spesifikasi & info ---------- */
+  .spek-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #detail-info {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* ---------- 9. Kartu brand (Perakitan, Form Estimasi) ---------- */
+  .grid-brand {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .grid-brand .kartu-brand {
+    width: 100%;
+    height: 120px;
+  }
+
+  /* ---------- 10. Pop up ---------- */
+  /* Pop up hampir selebar layar, isinya bisa di-scroll */
+  .modal,
+  .modal-lebar,
+  #modal-produk,
+  .dialog-pesan {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    padding: 16px;
+  }
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .modal-aksi button {
+    flex: 1;
+  }
+
+  /* Baris item di pop up Produk: kolom lebih sempit */
+  .baris-komposisi {
+    grid-template-columns: 70px 1fr 70px 32px;
+    gap: 6px;
+    padding: 6px 4px 6px 8px;
+  }
+  .pemilih-item .hasil-baris strong {
+    min-width: 70px;
+  }
+}
