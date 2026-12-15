@@ -54,20 +54,20 @@
         <div class="grid-2">
           <div class="field">
             <label for="no-seri">No seri</label>
-            <input type="text" id="no-seri" placeholder="Contoh: 10603657" />
+            <input type="text" id="no-seri" placeholder="10603657" />
           </div>
           <div class="field">
             <label for="nama-casing">Nama casing *</label>
             <input
               type="text"
               id="nama-casing"
-              placeholder="Contoh: BODY TRUK UNIVERSAL"
+              placeholder="BODY TRUK UNIVERSAL"
               required
             />
           </div>
           <div class="field">
             <label for="jenis-resin">Jenis resin</label>
-            <input type="text" id="jenis-resin" placeholder="Contoh: KF-730" />
+            <input type="text" id="jenis-resin" placeholder="KF-730" />
           </div>
           <div class="field">
             <label for="tonage">Tonage</label>
@@ -107,27 +107,31 @@
               placeholder="Kosongkan jika tidak ada"
             />
           </div>
+          <!-- Isi packing sama untuk semua warna di casing ini -->
+          <div class="field">
+            <label for="isi-packing">Isi packing (pcs/box)</label>
+            <input type="number" id="isi-packing" min="1" placeholder="286" />
+          </div>
         </div>
 
-        <!-- Hanya tampil saat TAMBAH casing -->
+        <!-- Pilih warna: hanya tampil saat TAMBAH casing -->
         <div id="bagian-item">
           <hr />
           <div class="field">
-            <label for="cari-pilih-warna">Warna yang dibuatkan item *</label>
-            <!-- Ketik untuk mencari warna, klik hasilnya untuk memilih -->
-            <input
-              type="search"
-              id="cari-pilih-warna"
-              placeholder="Ketik nama atau kode warna..."
-              autocomplete="off"
-            />
-            <div id="hasil-warna" class="hasil-cari"></div>
-            <!-- Warna yang sudah dipilih -->
-            <div id="warna-terpilih" class="chip-wadah"></div>
-          </div>
-          <div class="field">
-            <label for="isi-packing">Isi packing (pcs per box)</label>
-            <input type="number" id="isi-packing" placeholder="286" />
+            <label for="cari-pilih-warna">Warna *</label>
+            <div class="pemilih-warna">
+              <input
+                type="search"
+                id="cari-pilih-warna"
+                placeholder="Ketik nama, kode warna, atau kode masterbatch..."
+                autocomplete="off"
+              />
+              <!-- Hasil cari melayang di bawah kotak -->
+              <div id="hasil-warna" class="hasil-cari hasil-melayang"></div>
+            </div>
+
+            <!-- Daftar warna yang sudah dipilih (diisi casing.js) -->
+            <div id="warna-terpilih" class="daftar-warna-pilih" hidden></div>
           </div>
         </div>
 
@@ -141,29 +145,42 @@
     <!-- Pop up tambah warna ke casing yang sudah ada -->
     <dialog id="modal-item" class="modal">
       <form id="form-item">
-        <h3 id="judul-modal-item">Tambah Warna</h3>
+        <h3>Tambah Warna</h3>
+        <p class="subjudul-modal" id="subjudul-modal-item">-</p>
 
         <div class="field">
           <label for="cari-warna-item">Warna</label>
-          <!-- Ketik untuk mencari warna, klik hasilnya untuk memilih -->
-          <input
-            type="search"
-            id="cari-warna-item"
-            placeholder="Ketik nama atau kode warna..."
-            autocomplete="off"
-          />
-          <div id="hasil-warna-item" class="hasil-cari"></div>
-          <p class="pratinjau">
-            Dipilih: <strong id="warna-item-dipilih">-</strong>
-          </p>
+          <div class="pemilih-warna">
+            <!-- Sebelum memilih: kotak cari -->
+            <input
+              type="search"
+              id="cari-warna-item"
+              placeholder="Ketik nama, kode warna, atau kode masterbatch..."
+              autocomplete="off"
+            />
+            <div id="hasil-warna-item" class="hasil-cari hasil-melayang"></div>
+
+            <!-- Sesudah memilih: warna terpilih tampil di dalam kotak -->
+            <div id="warna-item-dipilih" class="warna-terpilih-kotak" hidden>
+              <span id="teks-warna-dipilih"></span>
+              <button type="button" id="ganti-warna-item" title="Ganti warna">
+                ×
+              </button>
+            </div>
+          </div>
         </div>
+
+        <!-- Isi packing otomatis ikut casing (diubah lewat "Ubah casing") -->
         <div class="field">
-          <label for="isi-packing-item">Isi packing (pcs per box)</label>
-          <input type="number" id="isi-packing-item" />
+          <label for="pratinjau-kode">Kode item</label>
+          <input
+            type="text"
+            id="pratinjau-kode"
+            value="-"
+            readonly
+            tabindex="-1"
+          />
         </div>
-        <p class="pratinjau">
-          Kode item: <strong id="pratinjau-kode">-</strong>
-        </p>
 
         <div class="modal-aksi">
           <button type="button" class="sekunder tombol-batal">Batal</button>
@@ -174,6 +191,7 @@
 
     <!-- Urutan penting: api.js dan utils.js dulu, baru JS halaman -->
     <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
     <script src="/js/utils.js"></script>
     <script src="/js/pages/casing.js"></script>
   </body>

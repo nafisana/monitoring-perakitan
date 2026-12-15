@@ -12,7 +12,7 @@ exports.getStok = async (req, res) => {
   }
 };
 
-// PUT /api/stok  body: { brand_id, item_id, stok_packing }
+// PUT /api/stok  body: { brand_id, item_id, stok_packing, stok_ecer }
 exports.simpanStok = async (req, res) => {
   try {
     await Stok.simpan(req.body);

@@ -43,9 +43,10 @@
               <option value="semua">Semua periode</option>
             </select>
             <select id="filter-status">
-              <option value="">Semua status</option>
+              <option value="">Semua</option>
               <option value="draft">Draft</option>
               <option value="dikirim">Dikirim</option>
+              <option value="digantikan">Riwayat Revisi</option>
             </select>
           </div>
 
@@ -67,24 +68,17 @@
               <div class="aksi-kartu">
                 <span id="detail-status" class="lencana-status"></span>
                 <button id="tombol-kirim">Kirim ke PPIC</button>
+                <button id="tombol-revisi" class="sekunder">Buat Revisi</button>
               </div>
             </div>
 
+            <!-- Alasan revisi / catatan digantikan -->
+            <div id="detail-catatan" class="catatan-revisi" hidden></div>
+
             <div class="spek-grid" id="detail-info"></div>
 
+            <!-- Semua produk brand tampil otomatis di tabel ini -->
             <div class="bagian-item">
-              <!-- Tambah produk (hanya saat draft) -->
-              <div id="bagian-tambah" class="field">
-                <label for="cari-produk">Tambah produk ke estimasi</label>
-                <input
-                  type="search"
-                  id="cari-produk"
-                  placeholder="Ketik kode atau nama produk..."
-                  autocomplete="off"
-                />
-                <div id="hasil-produk" class="hasil-cari"></div>
-              </div>
-
               <table class="tabel-item">
                 <thead id="kepala-tabel-detail"></thead>
                 <tbody id="tabel-detail"></tbody>
@@ -100,8 +94,12 @@
       <form id="form-buat">
         <h3 id="judul-modal-buat">Buat Estimasi Baru</h3>
         <div class="field">
-          <label for="buat-periode">Periode (tanggal) *</label>
+          <label for="buat-periode">Awal periode *</label>
           <input type="date" id="buat-periode" required />
+        </div>
+        <div class="field">
+          <label for="buat-periode-selesai">Akhir periode *</label>
+          <input type="date" id="buat-periode-selesai" required />
         </div>
         <div class="modal-aksi">
           <button type="button" class="sekunder tombol-batal">Batal</button>
@@ -110,8 +108,28 @@
       </form>
     </dialog>
 
+    <!-- Pop up buat revisi -->
+    <dialog id="modal-revisi" class="modal">
+      <form id="form-revisi">
+        <h3>Buat Revisi</h3>
+        <p class="teks-modal">
+          Isi form ini akan disalin menjadi draft baru. Setelah revisi dikirim,
+          form ini otomatis tidak berlaku lagi.
+        </p>
+        <div class="field">
+          <label for="alasan-revisi">Alasan revisi *</label>
+          <textarea id="alasan-revisi" rows="3" required></textarea>
+        </div>
+        <div class="modal-aksi">
+          <button type="button" class="sekunder tombol-batal">Batal</button>
+          <button type="submit">Buat Revisi</button>
+        </div>
+      </form>
+    </dialog>
+
     <!-- Urutan penting: api.js dan utils.js dulu, baru JS halaman -->
     <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
     <script src="/js/utils.js"></script>
     <script src="/js/pages/form-estimasi.js"></script>
   </body>

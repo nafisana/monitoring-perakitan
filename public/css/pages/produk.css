@@ -12,12 +12,6 @@
   flex: 1;
 }
 
-/* Isian qty di tabel komposisi pop up */
-.input-qty {
-  width: 90px;
-  height: 32px;
-}
-
 .subjudul-kartu {
   font-size: 22px;
   font-weight: 700;
@@ -33,4 +27,114 @@
 .kartu-data .tabel-item th:nth-child(3),
 .kartu-data .tabel-item td:nth-child(3) {
   text-align: center;
+}
+
+/* ---------- Pop up Tambah / Ubah Produk ---------- */
+
+/* Pop up lebih lebar */
+#modal-produk {
+  width: 860px;
+  max-width: calc(100vw - 32px);
+}
+
+/* Kotak cari item: hasil cari melayang di bawah kotak */
+.pemilih-item {
+  position: relative;
+}
+.pemilih-item .hasil-melayang {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 20;
+  margin-top: 0;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+.pemilih-item .hasil-baris {
+  display: flex;
+  gap: 12px;
+}
+.pemilih-item .hasil-baris strong {
+  min-width: 90px;
+  color: #1864ab;
+}
+
+/* Daftar item yang dipilih: satu baris per item */
+.daftar-komposisi {
+  margin-top: 8px;
+  border: 1px solid #dde3ea;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.daftar-komposisi[hidden] {
+  display: none;
+}
+.baris-komposisi {
+  display: grid;
+  grid-template-columns: 110px 1fr 110px 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 4px 7px 12px;
+  border-bottom: 1px solid #eef1f4;
+}
+.baris-komposisi:last-child {
+  border-bottom: none;
+}
+/* Baris judul kolom: huruf kecil abu-abu */
+.baris-komposisi.judul {
+  padding-top: 6px;
+  padding-bottom: 6px;
+  background: #f8f9fa;
+  border-radius: 6px 6px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: #868e96;
+}
+.baris-komposisi .kode-item {
+  font-weight: 600;
+  color: #1864ab;
+}
+.baris-komposisi .nama-item {
+  color: #222;
+}
+/* Kolom qty rata tengah */
+.baris-komposisi > :nth-child(3) {
+  text-align: center;
+}
+.baris-komposisi .input-qty {
+  width: 90px;
+  height: 32px;
+  margin: 0;
+  text-align: center;
+}
+/* Tombol × kecil abu-abu, merah saat disorot */
+.baris-komposisi button {
+  min-width: 0;
+  margin: 0;
+  padding: 2px 8px;
+  font-size: 18px;
+  line-height: 1;
+  background: none;
+  color: #868e96;
+  border: none;
+}
+.baris-komposisi button:hover {
+  color: #c92a2a;
+}
+
+/* Pop up produk lebih tinggi, supaya hasil cari tidak terpotong */
+#modal-produk {
+  min-height: 80vh;
+  max-height: 92vh;
+}
+#modal-produk form {
+  min-height: calc(80vh - 64px);
+  display: flex;
+  flex-direction: column;
+}
+#modal-produk .modal-aksi {
+  margin-top: auto;
 }

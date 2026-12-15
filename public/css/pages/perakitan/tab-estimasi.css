@@ -1,7 +1,10 @@
-/* Tab Estimasi Order (halaman perakitan-brand) */
+/* ============================================
+   Tab Estimasi Order (halaman perakitan-brand)
+   PPIC memeriksa estimasi yang dikirim marketing
+   ============================================ */
 
-/* ---------- Tab Estimasi Order ---------- */
-/* Kartu estimasi di daftar bisa diklik */
+/* ---------- 1. Daftar estimasi ---------- */
+/* Kartu estimasi bisa diklik */
 .kartu-estimasi {
   cursor: pointer;
   transition: box-shadow 0.15s;
@@ -10,12 +13,41 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
 }
 
-#eo-kembali {
-  margin: 0 0 12px;
+/* Kartu yang belum diterima PPIC: garis kiri merah */
+.kartu-estimasi.perlu-dicek {
+  border-left-color: #e03131;
 }
 
-/* Label progres: "2 / 5 diperiksa" */
-.lencana-progres {
+/* Teks "· Revisi ke-1" di samping nomor order */
+.teks-revisi {
+  color: #e67700;
+  font-weight: 600;
+}
+
+/* Alasan revisi di bawah judul kartu */
+.alasan-kartu {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #666;
+}
+
+/* ---------- 2. Lencana & tombol di kanan kepala kartu ---------- */
+/* Lencana dan tombol sejajar, rata tengah */
+.aksi-kartu,
+.eo-aksi-tambahan {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.aksi-kartu button,
+.eo-aksi-tambahan button {
+  margin: 0;
+}
+
+/* Bentuk dasar lencana */
+.lencana-progres,
+.lencana-perlu-dicek,
+.lencana-diterima {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -27,6 +59,10 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+
+/* Progres "2 / 5 diperiksa": oranye, hijau kalau selesai */
+.lencana-progres {
   background: #fff4e6;
   color: #d9480f;
 }
@@ -35,13 +71,46 @@
   color: #087f5b;
 }
 
+/* Perlu dicek (merah) / Diterima (hijau tegas, sama dengan halaman marketing) */
+.lencana-perlu-dicek {
+  background: #ffe3e3;
+  color: #c92a2a;
+}
+.lencana-diterima {
+  background: #2b8a3e;
+  color: #fff;
+}
+
+/* ---------- 3. Halaman detail ---------- */
+/* Tombol "← Kembali ke daftar" */
+#eo-kembali {
+  margin: 0 0 12px;
+}
+
+/* Kotak alasan revisi */
+.catatan-revisi {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #fff9db;
+  border-left: 4px solid #fab005;
+  font-size: 14px;
+}
+
+/* Kotak info (Periode, Dikirim pada): lebar tetap, rata kiri */
+#eo-info {
+  grid-template-columns: repeat(auto-fill, 240px);
+}
+
+/* Teks petunjuk di atas tabel */
 .petunjuk {
   font-size: 14px;
   color: #555;
   margin: 0 0 12px;
 }
 
-/* Kolom angka, status, dan aksi rata tengah */
+/* ---------- 4. Tabel PPIC ---------- */
+/* Kode, angka, status, dan aksi rata tengah; nama & keterangan rata kiri */
 .tabel-ppic th:nth-child(1),
 .tabel-ppic td:nth-child(1),
 .tabel-ppic th:nth-child(n + 3):nth-child(-n + 5),
@@ -67,6 +136,7 @@
   margin: 0;
 }
 
+/* Kotak isian keterangan */
 .input-keterangan {
   width: 100%;
   min-width: 160px;
@@ -78,11 +148,6 @@
 .tabel-ppic input:disabled {
   background: #f1f3f5;
   color: #868e96;
-}
-
-/* Baris yang angkanya berbeda dari estimasi marketing */
-.tabel-ppic tr.beda td {
-  background: #fff9db;
 }
 
 /* Status per baris */
@@ -107,4 +172,47 @@
 .aksi-ppic button {
   margin: 0;
   min-width: 36px;
+}
+
+/* ---------- 5. Warna baris ---------- */
+/* Angka rakit PPIC berbeda dari estimasi marketing */
+.tabel-ppic tr.beda td {
+  background: #fff9db;
+}
+/* Revisi: qty berubah (kuning), produk baru (hijau), dihapus (abu-abu) */
+.tabel-ppic tr.baris-berubah td {
+  background: #fff3bf;
+}
+.tabel-ppic tr.baris-baru td {
+  background: #ebfbee;
+}
+.tabel-ppic tr.baris-dihapus td {
+  background: #f8f9fa;
+  color: #868e96;
+}
+
+/* ---------- 6. Tanda perubahan pada revisi ---------- */
+/* "Sebelumnya: 30" kecil di bawah angka estimasi pada revisi */
+td .qty-sebelumnya {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: #868e96;
+  white-space: nowrap; /* satu baris, tidak turun ke bawah */
+}
+
+/* Keterangan kecil di bawah nama produk: "Produk baru / Dihapus pada revisi ini" */
+.tanda-perubahan {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 400;
+}
+.tanda-perubahan.baru {
+  color: #2b8a3e;
+}
+.tanda-perubahan.dihapus {
+  color: #c92a2a;
 }

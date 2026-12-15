@@ -51,6 +51,19 @@ function itemDariCasing(casingId) {
     .sort((a, b) => a.nama_item.localeCompare(b.nama_item));
 }
 
+// Isi packing casing = isi packing item pertamanya (semua warna sama)
+function isiPackingCasing(casingId) {
+  const item = itemDariCasing(casingId)[0];
+  return item ? (item.isi_packing ?? "") : "";
+}
+
+// Kode masterbatch item diambil dari data warna (kalau belum ikut dari /api/items)
+function kodeMasterbatch(item) {
+  if (item.kode_masterbatch) return item.kode_masterbatch;
+  const w = semuaWarna.find((x) => x.id === item.warna_id);
+  return (w && w.kode_masterbatch) || "-";
+}
+
 // ========== 2. TAMPILKAN DAFTAR ==========
 // Satu casing = satu kartu: kepala, spesifikasi, tabel item
 function tampilkanDaftar() {
@@ -58,7 +71,7 @@ function tampilkanDaftar() {
 
   const hasil = semuaCasing.filter((c) => {
     const isiItem = itemDariCasing(c.id)
-      .map((i) => `${i.kode_item} ${i.warna}`)
+      .map((i) => `${i.kode_item} ${i.warna} ${kodeMasterbatch(i)}`)
       .join(" ");
     const teks = `${c.no_seri || ""} ${c.nama_casing} ${isiItem}`.toUpperCase();
     return teks.includes(kataCari);
@@ -112,10 +125,10 @@ function buatKartuCasing(c) {
   nama.textContent = c.nama_casing;
   judul.append(seri, nama);
 
+  // Tombol "⋯" berisi menu Ubah / Hapus casing
   const aksi = document.createElement("div");
   aksi.className = "aksi-kartu";
-  aksi.appendChild(buatTombol("Ubah", () => bukaModalCasing(c)));
-  aksi.appendChild(buatTombol("Hapus", () => hapusCasing(c), "tolak"));
+  aksi.appendChild(buatMenuCasing(c));
 
   kepala.append(judul, aksi);
 
@@ -143,15 +156,23 @@ function buatKartuCasing(c) {
   judulItem.textContent = `Item (${items.length} warna)`;
   kepalaItem.append(
     judulItem,
-    buatTombol("+ Warna", () => bukaModalItem(c)),
+    buatTombol("+ Warna", () => bukaModalItem(c), "tombol-garis"),
   );
   bagianItem.appendChild(kepalaItem);
 
   if (items.length > 0) {
     const tabel = document.createElement("table");
-    tabel.className = "tabel-item";
+    tabel.className = "tabel-item tabel-item-casing";
     const thead = tabel.createTHead().insertRow();
-    ["Kode item", "Warna", "Nama item", "Isi packing", ""].forEach((t) => {
+    [
+      "Kode item",
+      "Warna",
+      "Kode warna",
+      "Kode masterbatch",
+      "Nama item",
+      "Isi packing",
+      "",
+    ].forEach((t) => {
       const th = document.createElement("th");
       th.textContent = t;
       thead.appendChild(th);
@@ -163,22 +184,25 @@ function buatKartuCasing(c) {
       tdKode.className = "kode-item";
       tr.appendChild(tdKode);
 
-      const tdWarna = document.createElement("td");
-      tdWarna.append(item.warna);
-      const kode = document.createElement("span");
-      kode.className = "kode";
-      kode.textContent = item.kode_warna;
-      tdWarna.appendChild(kode);
-      tr.appendChild(tdWarna);
+      // Warna, kode warna, kode masterbatch: teks biasa (tanpa label biru)
+      tr.appendChild(buatSel(item.warna));
+      tr.appendChild(buatSel(item.kode_warna));
+      tr.appendChild(buatSel(kodeMasterbatch(item)));
 
       tr.appendChild(buatSel(item.nama_item));
-      const tdIsi = buatSel(item.isi_packing ?? "-");
-      tr.appendChild(tdIsi);
+      tr.appendChild(buatSel(item.isi_packing ?? "-"));
 
       const tdAksi = document.createElement("td");
       tdAksi.className = "aksi-item";
-      tdAksi.appendChild(
-        buatTombol("Hapus", () => hapusItem(item), "tolak kecil"),
+      // Ikon tempat sampah = hapus item
+      // (isi packing diubah lewat menu "⋯" > Ubah casing)
+      tdAksi.append(
+        buatTombolIkon(
+          IKON_HAPUS,
+          `Hapus item ${item.kode_item}`,
+          () => hapusItem(item),
+          "ikon-hapus",
+        ),
       );
       tr.appendChild(tdAksi);
     });
@@ -194,6 +218,68 @@ function buatKartuCasing(c) {
   return kartu;
 }
 
+// Ikon kecil (SVG) untuk tombol di baris item
+const IKON_HAPUS =
+  '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+
+// Tombol berisi ikon saja; keterangan muncul saat kursor diarahkan
+function buatTombolIkon(ikon, keterangan, saatDiklik, kelas = "") {
+  const tombol = document.createElement("button");
+  tombol.type = "button";
+  tombol.className = `tombol-ikon ${kelas}`.trim();
+  tombol.innerHTML = ikon;
+  tombol.title = keterangan;
+  tombol.setAttribute("aria-label", keterangan);
+  tombol.addEventListener("click", saatDiklik);
+  return tombol;
+}
+
+// Menu "⋯" di kanan atas kartu: Ubah casing / Hapus casing
+function buatMenuCasing(c) {
+  const wadah = document.createElement("div");
+  wadah.className = "menu-kartu";
+
+  const tombol = buatTombol(
+    "⋯",
+    (e) => {
+      e.stopPropagation();
+      const sedangTerbuka = !daftar.hidden;
+      tutupSemuaMenu();
+      daftar.hidden = sedangTerbuka;
+    },
+    "tombol-menu",
+  );
+  tombol.title = "Pilihan";
+
+  const daftar = document.createElement("div");
+  daftar.className = "daftar-menu";
+  daftar.hidden = true;
+  daftar.append(
+    buatTombol("Ubah casing", () => {
+      tutupSemuaMenu();
+      bukaModalCasing(c);
+    }),
+    buatTombol(
+      "Hapus casing",
+      () => {
+        tutupSemuaMenu();
+        hapusCasing(c);
+      },
+      "menu-bahaya",
+    ),
+  );
+
+  wadah.append(tombol, daftar);
+  return wadah;
+}
+
+// Tutup semua menu "⋯" yang sedang terbuka
+function tutupSemuaMenu() {
+  document
+    .querySelectorAll(".daftar-menu")
+    .forEach((menu) => (menu.hidden = true));
+}
+
 // ========== 3. POP UP CASING (tambah / ubah) ==========
 function bukaModalCasing(c = null) {
   casingDiubah = c ? c.id : null;
@@ -207,10 +293,14 @@ function bukaModalCasing(c = null) {
     document.getElementById(idInput).value = nilai ?? "";
   }
 
-  // Bagian warna + isi packing hanya untuk casing baru
+  // Isi packing: saat ubah, ambil dari item casing ini
+  document.getElementById("isi-packing").value = c
+    ? isiPackingCasing(c.id)
+    : "";
+
+  // Bagian pilih warna hanya untuk casing baru
   document.getElementById("bagian-item").style.display = c ? "none" : "block";
   if (!c) {
-    document.getElementById("isi-packing").value = "";
     document.getElementById("cari-pilih-warna").value = "";
     warnaTerpilih = [];
     tampilkanHasilWarna();
@@ -231,15 +321,20 @@ function ambilDataCasing() {
 async function simpanCasing(event) {
   event.preventDefault();
   const data = ambilDataCasing();
+  const isiPacking = document.getElementById("isi-packing").value || null;
 
   try {
     if (casingDiubah) {
       await API.put(`${URL_CASING}/${casingDiubah}`, data);
+      // Isi packing berlaku untuk SEMUA item (warna) di casing ini
+      await API.put(`${URL_ITEM}/casing/${casingDiubah}/isi-packing`, {
+        isi_packing: isiPacking,
+      });
       modalCasing.close();
       tampilkanPesan("pesan", "Casing berhasil diubah");
     } else {
       data.warna_ids = warnaTerpilih.map((w) => w.id);
-      data.isi_packing = document.getElementById("isi-packing").value || null;
+      data.isi_packing = isiPacking;
 
       if (data.warna_ids.length === 0) {
         tampilkanPesan("pesan", "Pilih minimal satu warna", "error");
@@ -258,7 +353,7 @@ async function simpanCasing(event) {
   }
 }
 
-// ========== 3b. PEMILIH WARNA (cari + klik) ==========
+// ========== 3b. PEMILIH WARNA (cari + klik, boleh lebih dari satu) ==========
 // Hasil pencarian: hanya muncul saat mengetik, maksimal 8 warna
 function tampilkanHasilWarna() {
   const kata = document
@@ -272,7 +367,11 @@ function tampilkanHasilWarna() {
   const idTerpilih = warnaTerpilih.map((w) => w.id);
   const hasil = semuaWarna
     .filter((w) => !idTerpilih.includes(w.id))
-    .filter((w) => w.warna.includes(kata) || w.kode_warna.includes(kata))
+    .filter((w) =>
+      `${w.warna} ${w.kode_warna} ${w.kode_masterbatch || ""}`
+        .toUpperCase()
+        .includes(kata),
+    )
     .slice(0, 8);
 
   if (hasil.length === 0) {
@@ -280,14 +379,18 @@ function tampilkanHasilWarna() {
     return;
   }
 
+  // Satu baris: nama warna, lalu kode warna + kode masterbatch abu-abu
   hasil.forEach((w) => {
     const baris = document.createElement("div");
     baris.className = "hasil-baris";
-    baris.append(w.warna);
-    const kode = document.createElement("span");
-    kode.className = "kode";
-    kode.textContent = w.kode_warna;
-    baris.appendChild(kode);
+    const nama = document.createElement("span");
+    nama.textContent = w.warna;
+    const info = document.createElement("span");
+    info.className = "hasil-info";
+    info.textContent = w.kode_masterbatch
+      ? `${w.kode_warna} · ${w.kode_masterbatch}`
+      : w.kode_warna;
+    baris.append(nama, info);
     baris.addEventListener("click", () => pilihWarna(w));
     wadah.appendChild(baris);
   });
@@ -307,51 +410,74 @@ function batalPilihWarna(w) {
   tampilkanWarnaTerpilih();
 }
 
-// Chip warna yang sudah dipilih, klik x untuk membatalkan
+// Satu sel teks untuk daftar warna terpilih
+function buatTeks(teks, kelas) {
+  const span = document.createElement("span");
+  span.className = kelas;
+  span.textContent = teks;
+  return span;
+}
+
+// Daftar warna yang sudah dipilih: nama, kode warna, kode masterbatch, ×
+// Kalau belum ada yang dipilih, daftar disembunyikan
 function tampilkanWarnaTerpilih() {
   const wadah = document.getElementById("warna-terpilih");
   wadah.innerHTML = "";
-  if (warnaTerpilih.length === 0) {
-    wadah.innerHTML =
-      '<span class="hasil-kosong">Belum ada warna dipilih</span>';
-    return;
-  }
+  wadah.hidden = warnaTerpilih.length === 0;
+  if (warnaTerpilih.length === 0) return;
+
+  // Baris judul kolom
+  const judul = document.createElement("div");
+  judul.className = "baris-warna-pilih judul";
+  judul.append(
+    buatTeks("Warna", ""),
+    buatTeks("Kode warna", ""),
+    buatTeks("Kode masterbatch", ""),
+    buatTeks("", ""),
+  );
+  wadah.appendChild(judul);
+
   warnaTerpilih.forEach((w) => {
-    const chip = document.createElement("span");
-    chip.className = "chip";
-    chip.append(`${w.warna} (${w.kode_warna})`);
-    chip.appendChild(buatTombol("×", () => batalPilihWarna(w)));
-    wadah.appendChild(chip);
+    const baris = document.createElement("div");
+    baris.className = "baris-warna-pilih";
+    const tombolHapus = buatTombol("×", () => batalPilihWarna(w));
+    tombolHapus.title = `Batal pilih ${w.warna}`;
+    baris.append(
+      buatTeks(w.warna, "nama-warna"),
+      buatTeks(w.kode_warna, "kode-teks"),
+      buatTeks(w.kode_masterbatch || "-", "kode-teks"),
+      tombolHapus,
+    );
+    wadah.appendChild(baris);
   });
 }
 
 // ========== 4. POP UP TAMBAH WARNA KE CASING ==========
+const inputCariWarnaItem = document.getElementById("cari-warna-item");
+const kotakWarnaDipilih = document.getElementById("warna-item-dipilih");
+const inputKodeItem = document.getElementById("pratinjau-kode");
+
+// Teks satu warna: "ORANGE RC · OR · TMO-1309-1061"
+function teksWarna(w) {
+  const bagian = [w.warna, w.kode_warna];
+  if (w.kode_masterbatch) bagian.push(w.kode_masterbatch);
+  return bagian.join(" · ");
+}
+
 function bukaModalItem(c) {
   casingDipilih = c;
-  warnaItemDipilih = null;
-  document.getElementById("judul-modal-item").textContent =
-    `Tambah Warna: ${c.nama_casing}`;
-  document.getElementById("cari-warna-item").value = "";
-  document.getElementById("hasil-warna-item").innerHTML = "";
-  document.getElementById("warna-item-dipilih").textContent = "-";
-  document.getElementById("pratinjau-kode").textContent = "-";
-
-  // Isi packing ikut item lain di casing yang sama
-  const itemLain = itemDariCasing(c.id)[0];
-  document.getElementById("isi-packing-item").value = itemLain
-    ? (itemLain.isi_packing ?? "")
-    : "";
+  document.getElementById("subjudul-modal-item").textContent = c.no_seri
+    ? `${c.nama_casing} · No seri ${c.no_seri}`
+    : c.nama_casing;
+  gantiWarnaItem(); // kosongkan pilihan warna
 
   modalItem.showModal();
-  document.getElementById("cari-warna-item").focus();
+  inputCariWarnaItem.focus();
 }
 
 // Hasil pencarian warna: hanya warna yang belum dipakai casing ini
 function tampilkanHasilWarnaItem() {
-  const kata = document
-    .getElementById("cari-warna-item")
-    .value.trim()
-    .toUpperCase();
+  const kata = inputCariWarnaItem.value.trim().toUpperCase();
   const wadah = document.getElementById("hasil-warna-item");
   wadah.innerHTML = "";
   if (!kata) return;
@@ -359,7 +485,11 @@ function tampilkanHasilWarnaItem() {
   const sudahAda = itemDariCasing(casingDipilih.id).map((i) => i.warna_id);
   const hasil = semuaWarna
     .filter((w) => !sudahAda.includes(w.id))
-    .filter((w) => w.warna.includes(kata) || w.kode_warna.includes(kata))
+    .filter((w) =>
+      `${w.warna} ${w.kode_warna} ${w.kode_masterbatch || ""}`
+        .toUpperCase()
+        .includes(kata),
+    )
     .slice(0, 8);
 
   if (hasil.length === 0) {
@@ -367,33 +497,48 @@ function tampilkanHasilWarnaItem() {
     return;
   }
 
+  // Satu baris: nama warna, lalu kode warna + kode masterbatch abu-abu
   hasil.forEach((w) => {
     const baris = document.createElement("div");
     baris.className = "hasil-baris";
-    baris.append(w.warna);
-    const kode = document.createElement("span");
-    kode.className = "kode";
-    kode.textContent = w.kode_warna;
-    baris.appendChild(kode);
+    const nama = document.createElement("span");
+    nama.textContent = w.warna;
+    const info = document.createElement("span");
+    info.className = "hasil-info";
+    info.textContent = w.kode_masterbatch
+      ? `${w.kode_warna} · ${w.kode_masterbatch}`
+      : w.kode_warna;
+    baris.append(nama, info);
     baris.addEventListener("click", () => pilihWarnaItem(w));
     wadah.appendChild(baris);
   });
 }
 
+// Setelah memilih: kotak cari diganti warna terpilih
 function pilihWarnaItem(w) {
   warnaItemDipilih = w;
-  document.getElementById("warna-item-dipilih").textContent =
-    `${w.warna} (${w.kode_warna})`;
-  document.getElementById("cari-warna-item").value = "";
+  document.getElementById("teks-warna-dipilih").textContent = teksWarna(w);
   document.getElementById("hasil-warna-item").innerHTML = "";
+  inputCariWarnaItem.value = "";
+  inputCariWarnaItem.hidden = true;
+  kotakWarnaDipilih.hidden = false;
   pratinjauKode();
+}
+
+// Klik × = batal pilih, kembali ke kotak cari
+function gantiWarnaItem() {
+  warnaItemDipilih = null;
+  inputCariWarnaItem.value = "";
+  inputCariWarnaItem.hidden = false;
+  kotakWarnaDipilih.hidden = true;
+  document.getElementById("hasil-warna-item").innerHTML = "";
+  inputKodeItem.value = "-";
 }
 
 // Tampilkan calon kode item sebelum disimpan
 async function pratinjauKode() {
-  const teks = document.getElementById("pratinjau-kode");
   if (!warnaItemDipilih) {
-    teks.textContent = "-";
+    inputKodeItem.value = "-";
     return;
   }
   try {
@@ -401,9 +546,9 @@ async function pratinjauKode() {
       casing_id: casingDipilih.id,
       warna_id: warnaItemDipilih.id,
     });
-    teks.textContent = hasil.kode_item;
+    inputKodeItem.value = hasil.kode_item;
   } catch (err) {
-    teks.textContent = "-";
+    inputKodeItem.value = "-";
   }
 }
 
@@ -417,7 +562,8 @@ async function simpanItem(event) {
     await API.post(URL_ITEM, {
       casing_id: casingDipilih.id,
       warna_id: warnaItemDipilih.id,
-      isi_packing: document.getElementById("isi-packing-item").value || null,
+      // Isi packing otomatis sama dengan warna lain di casing ini
+      isi_packing: isiPackingCasing(casingDipilih.id) || null,
     });
     modalItem.close();
     tampilkanPesan("pesan", "Warna berhasil ditambahkan");
@@ -459,6 +605,31 @@ async function hapusCasing(c) {
   }
 }
 
+// ========== 6. ENTER PINDAH KOLOM ==========
+// Enter di satu kolom = pindah ke kolom berikutnya yang tampil.
+// Di kolom terakhir, Enter = simpan form.
+// idDikecualikan: kolom yang punya aturan Enter sendiri (misal kotak cari warna)
+function enterPindahKolom(form, idDikecualikan = []) {
+  form.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.target.tagName !== "INPUT") return;
+    if (idDikecualikan.includes(e.target.id)) return;
+    e.preventDefault();
+
+    // Semua kolom yang sedang tampil dan bisa diisi, urut dari atas
+    const kolom = [...form.querySelectorAll("input")].filter(
+      (el) => el.offsetParent !== null && !el.readOnly && !el.disabled,
+    );
+    const berikutnya = kolom[kolom.indexOf(e.target) + 1];
+
+    if (berikutnya) {
+      berikutnya.focus();
+      berikutnya.select();
+    } else {
+      form.requestSubmit();
+    }
+  });
+}
+
 // ========== PASANG EVENT ==========
 document
   .getElementById("tombol-tambah")
@@ -471,24 +642,34 @@ document
     btn.addEventListener("click", () => btn.closest("dialog").close()),
   );
 inputCari.addEventListener("input", tampilkanDaftar);
+// Klik di luar menu "⋯" = tutup menu
+document.addEventListener("click", tutupSemuaMenu);
 
 // Kotak cari warna di pop up tambah casing
 document
   .getElementById("cari-pilih-warna")
   .addEventListener("input", tampilkanHasilWarna);
 // Enter di kotak cari warna = pilih hasil pertama (bukan menyimpan form)
+// Kalau kotak cari kosong (selesai memilih warna) = simpan casing
 document.getElementById("cari-pilih-warna").addEventListener("keydown", (e) => {
   if (e.key !== "Enter") return;
   e.preventDefault();
   const pertama = document.querySelector("#hasil-warna .hasil-baris");
   if (pertama) pertama.click();
+  else if (!e.target.value.trim()) e.target.form.requestSubmit();
 });
 
+// Enter di pop up casing = pindah ke kolom berikutnya,
+// baru menyimpan kalau sudah di kolom terakhir
+enterPindahKolom(document.getElementById("form-casing"), ["cari-pilih-warna"]);
+
 // Kotak cari warna di pop up tambah warna ke casing
-document
-  .getElementById("cari-warna-item")
-  .addEventListener("input", tampilkanHasilWarnaItem);
-document.getElementById("cari-warna-item").addEventListener("keydown", (e) => {
+inputCariWarnaItem.addEventListener("input", tampilkanHasilWarnaItem);
+document.getElementById("ganti-warna-item").addEventListener("click", () => {
+  gantiWarnaItem();
+  inputCariWarnaItem.focus();
+});
+inputCariWarnaItem.addEventListener("keydown", (e) => {
   if (e.key !== "Enter") return;
   e.preventDefault();
   const pertama = document.querySelector("#hasil-warna-item .hasil-baris");

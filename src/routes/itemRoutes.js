@@ -1,11 +1,13 @@
-const router = require("express").Router();
-const item = require("../controller/itemController");
+const express = require("express");
+const router = express.Router();
+const itemController = require("../controller/itemController");
 
-router.get("/", item.getAll);
-router.post("/preview", item.preview);
-router.post("/casing-baru", item.createDenganCasingBaru);
-router.post("/", item.create);
-router.put("/:id", item.update);
-router.delete("/:id", item.remove);
+router.get("/", itemController.getAll);
+router.post("/preview", itemController.preview);
+router.post("/casing-baru", itemController.createDenganCasingBaru);
+router.post("/", itemController.create);
+router.put("/casing/:casingId/isi-packing", itemController.ubahIsiPacking);
+router.put("/:id", itemController.update);
+router.delete("/:id", itemController.remove);
 
 module.exports = router;

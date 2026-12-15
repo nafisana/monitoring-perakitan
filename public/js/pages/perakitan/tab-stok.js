@@ -18,6 +18,16 @@ async function muatStok() {
   tampilkanStok();
 }
 
+// Buat kotak angka (dipakai untuk stok packing dan stok ecer)
+function buatInputStok(nilai) {
+  const input = document.createElement("input");
+  input.type = "number";
+  input.min = "0";
+  input.className = "input-stok";
+  input.value = nilai;
+  return input;
+}
+
 // ========== 2. TAMPILKAN TABEL ==========
 function tampilkanStok() {
   const kata = stokCari.value.trim().toUpperCase();
@@ -32,7 +42,7 @@ function tampilkanStok() {
 
   if (hasil.length === 0) {
     const td = tbody.insertRow().insertCell();
-    td.colSpan = 5;
+    td.colSpan = 6;
     td.className = "kosong";
     td.textContent = dataStok.length
       ? "Item tidak ditemukan"
@@ -46,52 +56,62 @@ function tampilkanStok() {
     const tdKode = buatSel(s.kode_item);
     tdKode.className = "kode-item";
 
-    // Kotak isi stok packing
-    const input = document.createElement("input");
-    input.type = "number";
-    input.min = "0";
-    input.className = "input-stok";
-    input.value = s.stok_packing;
-    const tdInput = document.createElement("td");
-    tdInput.appendChild(input);
+    // Kotak stok packing (ktg/box/kardus)
+    const inputPacking = buatInputStok(s.stok_packing);
+    const tdPacking = document.createElement("td");
+    tdPacking.appendChild(inputPacking);
+
+    // Kotak stok ecer (pcs lepas)
+    const inputEcer = buatInputStok(s.stok_ecer);
+    const tdEcer = document.createElement("td");
+    tdEcer.appendChild(inputEcer);
 
     const tdPcs = buatSel(angka(s.stok_pcs));
 
     // Simpan saat angka diubah (Enter atau pindah kotak)
-    input.addEventListener("change", () => simpanStok(s, input, tdPcs));
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") input.blur();
+    [inputPacking, inputEcer].forEach((input) => {
+      input.addEventListener("change", () =>
+        simpanStok(s, inputPacking, inputEcer, input, tdPcs),
+      );
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") input.blur();
+      });
     });
 
     tr.append(
       tdKode,
       buatSel(s.nama_item || "-"),
       buatSel(angka(s.isi_packing)),
-      tdInput,
+      tdPacking,
+      tdEcer,
       tdPcs,
     );
   });
 }
 
 // ========== 3. SIMPAN SATU BARIS ==========
-// ========== 3. SIMPAN SATU BARIS ==========
-async function simpanStok(s, input, tdPcs) {
-  const nilai = Number(input.value) || 0;
-  input.classList.remove("tersimpan", "gagal");
+// inputDiubah = kotak yang barusan diubah (yang diberi warna hijau/merah)
+async function simpanStok(s, inputPacking, inputEcer, inputDiubah, tdPcs) {
+  const packing = Number(inputPacking.value) || 0;
+  const ecer = Number(inputEcer.value) || 0;
+  inputDiubah.classList.remove("tersimpan", "gagal");
   try {
     stokSedangDisimpan = API.put(URL_STOK, {
       brand_id: BRAND_ID,
       item_id: s.item_id,
-      stok_packing: nilai,
+      stok_packing: packing,
+      stok_ecer: ecer,
     });
     await stokSedangDisimpan;
 
-    s.stok_packing = nilai;
-    s.stok_pcs = nilai * s.isi_packing;
+    s.stok_packing = packing;
+    s.stok_ecer = ecer;
+    // total pcs = packing x isi packing + ecer
+    s.stok_pcs = packing * (s.isi_packing || 0) + ecer;
     tdPcs.textContent = angka(s.stok_pcs);
-    input.classList.add("tersimpan");
+    inputDiubah.classList.add("tersimpan");
   } catch (err) {
-    input.classList.add("gagal");
+    inputDiubah.classList.add("gagal");
     tampilkanPesan("pesan", err.message, "error");
   }
 }

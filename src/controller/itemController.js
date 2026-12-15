@@ -157,6 +157,33 @@ exports.update = async (req, res) => {
   }
 };
 
+// ===== PUT /api/items/casing/:casingId/isi-packing =====
+// Ubah isi packing semua item (semua warna) dalam satu casing
+exports.ubahIsiPacking = async (req, res) => {
+  try {
+    const nilai = req.body.isi_packing;
+    const isiPacking = nilai === null || nilai === "" ? null : Number(nilai);
+
+    if (
+      isiPacking !== null &&
+      (!Number.isInteger(isiPacking) || isiPacking <= 0)
+    ) {
+      return res
+        .status(400)
+        .json({ pesan: "Isi packing harus angka bulat lebih dari 0" });
+    }
+
+    // Casing tanpa item = tidak ada yang diubah, tetap dianggap berhasil
+    const jumlah = await Item.ubahIsiPackingCasing(
+      req.params.casingId,
+      isiPacking,
+    );
+    res.json({ pesan: `Isi packing ${jumlah} item berhasil diubah` });
+  } catch (err) {
+    res.status(400).json({ pesan: err.message });
+  }
+};
+
 // ===== DELETE /api/items/:id =====
 // Hapus item
 exports.remove = async (req, res) => {
@@ -167,6 +194,11 @@ exports.remove = async (req, res) => {
     }
     res.json({ pesan: "Item dihapus" });
   } catch (err) {
+    if (err.code === "ER_ROW_IS_REFERENCED_2") {
+      return res.status(409).json({
+        pesan: "Item ini masih dipakai di komposisi produk",
+      });
+    }
     res.status(400).json({ pesan: err.message });
   }
 };

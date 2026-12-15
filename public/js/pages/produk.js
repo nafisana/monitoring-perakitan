@@ -10,7 +10,7 @@ let semuaItem = [];
 let komposisiPerProduk = {}; // { produk_id: [baris komposisi] }
 
 let produkDiubah = null; // null = tambah, berisi produk = ubah
-let barisKomposisi = []; // isi tabel komposisi di pop up
+let barisKomposisi = []; // isi daftar casing di pop up
 let komposisiAwal = []; // komposisi sebelum diubah (untuk dibandingkan)
 
 const modal = document.getElementById("modal-produk");
@@ -177,16 +177,16 @@ function bukaModal(p = null) {
   document.getElementById("isi-karton").value = p ? (p.isi_karton ?? "") : "";
   document.getElementById("cari-item").value = "";
 
-  // Salin komposisi lama ke tabel pop up
+  // Salin komposisi lama ke daftar di pop up
   komposisiAwal = p ? komposisiPerProduk[p.id] || [] : [];
   barisKomposisi = komposisiAwal.map((k) => ({ ...k }));
 
   tampilkanHasilItem();
-  tampilkanTabelKomposisi();
+  tampilkanDaftarKomposisi();
   modal.showModal();
 }
 
-// --- Pencarian item ---
+// --- Pencarian item (hasil melayang di bawah kotak cari) ---
 function tampilkanHasilItem() {
   const kata = document.getElementById("cari-item").value.trim().toUpperCase();
   const wadah = document.getElementById("hasil-item");
@@ -208,7 +208,9 @@ function tampilkanHasilItem() {
     baris.className = "hasil-baris";
     const kode = document.createElement("strong");
     kode.textContent = i.kode_item;
-    baris.append(kode, `  ${i.nama_item}`);
+    const nama = document.createElement("span");
+    nama.textContent = i.nama_item;
+    baris.append(kode, nama);
     baris.addEventListener("click", () => pilihItem(i));
     wadah.appendChild(baris);
   });
@@ -221,35 +223,46 @@ function pilihItem(i) {
     nama_item: i.nama_item,
     qty_per_karton: "",
   });
-  const input = document.getElementById("cari-item");
-  input.value = "";
+  document.getElementById("cari-item").value = "";
   tampilkanHasilItem();
-  tampilkanTabelKomposisi();
+  tampilkanDaftarKomposisi();
   // langsung fokus ke qty baris baru
-  const semuaQty = document.querySelectorAll("#tabel-komposisi .input-qty");
+  const semuaQty = document.querySelectorAll("#komposisi-terpilih .input-qty");
   semuaQty[semuaQty.length - 1].focus();
 }
 
-// --- Tabel komposisi di pop up ---
-function tampilkanTabelKomposisi() {
-  const tbody = document.getElementById("tabel-komposisi");
-  tbody.innerHTML = "";
+// --- Daftar casing yang sudah dipilih di pop up ---
+// Satu baris per item: Kode item | Nama item | Qty / karton | ×
+// Selama belum ada item, daftar disembunyikan.
+function tampilkanDaftarKomposisi() {
+  const wadah = document.getElementById("komposisi-terpilih");
+  wadah.innerHTML = "";
+  wadah.hidden = barisKomposisi.length === 0;
+  if (barisKomposisi.length === 0) return;
 
-  if (barisKomposisi.length === 0) {
-    const tr = tbody.insertRow();
-    const td = tr.insertCell();
-    td.colSpan = 4;
-    td.className = "kosong";
-    td.textContent = "Belum ada item. Cari item di atas.";
-    return;
-  }
+  // Baris judul kolom
+  const judul = document.createElement("div");
+  judul.className = "baris-komposisi judul";
+  ["Kode item", "Nama item", "Qty / karton", ""].forEach((t) => {
+    const span = document.createElement("span");
+    span.textContent = t;
+    judul.appendChild(span);
+  });
+  wadah.appendChild(judul);
 
   barisKomposisi.forEach((b) => {
-    const tr = tbody.insertRow();
-    const tdKode = buatSel(b.kode_item);
-    tdKode.className = "kode-item";
+    const baris = document.createElement("div");
+    baris.className = "baris-komposisi";
 
-    const tdQty = document.createElement("td");
+    const kode = document.createElement("span");
+    kode.className = "kode-item";
+    kode.textContent = b.kode_item;
+
+    const nama = document.createElement("span");
+    nama.className = "nama-item";
+    nama.textContent = b.nama_item;
+
+    const wadahQty = document.createElement("span");
     const qty = document.createElement("input");
     qty.type = "number";
     qty.min = "1";
@@ -257,22 +270,19 @@ function tampilkanTabelKomposisi() {
     qty.className = "input-qty";
     qty.value = b.qty_per_karton;
     qty.addEventListener("input", () => (b.qty_per_karton = qty.value));
-    tdQty.appendChild(qty);
+    wadahQty.appendChild(qty);
 
-    const tdAksi = document.createElement("td");
-    tdAksi.className = "aksi-item";
-    tdAksi.appendChild(
-      buatTombol(
-        "Hapus",
-        () => {
-          barisKomposisi = barisKomposisi.filter((x) => x !== b);
-          tampilkanTabelKomposisi();
-        },
-        "tolak kecil",
-      ),
-    );
+    const hapus = document.createElement("button");
+    hapus.type = "button";
+    hapus.textContent = "×";
+    hapus.title = "Hapus item";
+    hapus.addEventListener("click", () => {
+      barisKomposisi = barisKomposisi.filter((x) => x !== b);
+      tampilkanDaftarKomposisi();
+    });
 
-    tr.append(tdKode, buatSel(b.nama_item), tdQty, tdAksi);
+    baris.append(kode, nama, wadahQty, hapus);
+    wadah.appendChild(baris);
   });
 }
 
@@ -281,7 +291,7 @@ async function simpanProduk(event) {
   event.preventDefault();
 
   if (barisKomposisi.length === 0) {
-    tampilkanPesan("pesan", "Tambahkan minimal satu item komposisi", "error");
+    tampilkanPesan("pesan", "Tambahkan minimal satu casing", "error");
     return;
   }
 
@@ -309,7 +319,7 @@ async function simpanProduk(event) {
       produkId = baru.id;
     }
 
-    // b. Komposisi yang dihapus dari tabel
+    // b. Komposisi yang dihapus dari daftar
     const idMasih = barisKomposisi.filter((b) => b.id).map((b) => b.id);
     for (const lama of komposisiAwal) {
       if (!idMasih.includes(lama.id))
@@ -383,5 +393,11 @@ inputCariItem.addEventListener("keydown", (e) => {
   e.preventDefault();
   const pertama = document.querySelector("#hasil-item .hasil-baris");
   if (pertama) pertama.click();
+});
+// Klik di luar kotak cari → tutup hasil cari yang melayang
+modal.addEventListener("click", (e) => {
+  if (!e.target.closest(".pemilih-item")) {
+    document.getElementById("hasil-item").innerHTML = "";
+  }
 });
 muatData();

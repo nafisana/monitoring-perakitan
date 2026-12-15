@@ -19,13 +19,17 @@ exports.getAll = async (req, res) => {
   }
 };
 
-// GET /api/estimasi/:id  -> kepala + daftar produk
+// GET /api/estimasi/:id  -> kepala + daftar produk (+ produk versi sebelumnya kalau revisi)
 exports.getById = async (req, res) => {
   try {
     const estimasi = await EstimasiMarketing.getById(req.params.id);
     if (!estimasi)
       return res.status(404).json({ pesan: "Estimasi tidak ditemukan" });
     estimasi.produk = await EstimasiOrder.getByEstimasi(req.params.id);
+    // Untuk highlight perubahan: "Qty 5.000 -> 6.000"
+    estimasi.produk_sebelumnya = estimasi.revisi_dari_id
+      ? await EstimasiOrder.getByEstimasi(estimasi.revisi_dari_id)
+      : [];
     res.json(estimasi);
   } catch (err) {
     res.status(500).json({ pesan: err.message });
@@ -34,11 +38,33 @@ exports.getById = async (req, res) => {
 
 // POST /api/estimasi  -> buat estimasi baru (no. order otomatis)
 exports.create = async (req, res) => {
-  const { brand_id, periode } = req.body;
-  if (!brand_id || !periode) {
-    return res.status(400).json({ pesan: "brand_id dan periode wajib diisi" });
+  const { brand_id, periode, periode_selesai } = req.body;
+  if (!brand_id || !periode || !periode_selesai) {
+    return res
+      .status(400)
+      .json({ pesan: "Brand, periode dari dan sampai wajib diisi" });
+  }
+  if (periode_selesai < periode) {
+    return res
+      .status(400)
+      .json({ pesan: "Tanggal sampai tidak boleh sebelum tanggal dari" });
   }
   try {
+    // Satu periode, satu form aktif per brand
+    const aktif = await EstimasiMarketing.cariFormAktif(
+      brand_id,
+      periode,
+      periode_selesai,
+    );
+    if (aktif) {
+      return res.status(409).json({
+        pesan:
+          aktif.status === "dikirim"
+            ? `Periode ini sudah ada form terkirim (${aktif.no_order}). Buka form itu lalu klik Buat Revisi.`
+            : `Periode ini sudah ada draft (${aktif.no_order}). Lanjutkan draft itu.`,
+        estimasi_id: aktif.id,
+      });
+    }
     res.status(201).json(await EstimasiMarketing.create(req.body));
   } catch (err) {
     res.status(400).json({ pesan: err.message });
@@ -67,6 +93,49 @@ exports.tambahProduk = async (req, res) => {
     });
     res.status(201).json(baru);
   } catch (err) {
+    res.status(400).json({ pesan: err.message });
+  }
+};
+
+// POST /api/estimasi/:id/ppic  -> PPIC tambah produk yang tidak diisi marketing
+exports.tambahPpic = async (req, res) => {
+  try {
+    // 1. Hanya estimasi yang sudah dikirim
+    const estimasi = await EstimasiMarketing.getById(req.params.id);
+    if (!estimasi)
+      return res.status(404).json({ pesan: "Estimasi tidak ditemukan" });
+    if (estimasi.status !== "dikirim") {
+      return res
+        .status(400)
+        .json({
+          pesan: "Hanya form yang sedang berlaku yang bisa ditambah PPIC",
+        });
+    }
+
+    // 2. Produk wajib, dan minimal satu angka rakit diisi
+    const produk_id = req.body.produk_id;
+    const rakit_minggu_depan = Number(req.body.rakit_minggu_depan) || 0;
+    const rakit_sisa_minggu_ini = Number(req.body.rakit_sisa_minggu_ini) || 0;
+    if (!produk_id)
+      return res.status(400).json({ pesan: "Produk wajib dipilih" });
+    if (rakit_minggu_depan === 0 && rakit_sisa_minggu_ini === 0) {
+      return res.status(400).json({ pesan: "Isi minimal satu angka rakit" });
+    }
+
+    // 3. Simpan
+    const baru = await EstimasiOrder.tambahDariPpic({
+      estimasi_marketing_id: req.params.id,
+      produk_id,
+      rakit_minggu_depan,
+      rakit_sisa_minggu_ini,
+      keterangan: (req.body.keterangan || "").trim(),
+    });
+    res.status(201).json(baru);
+  } catch (err) {
+    // Produk sudah ada di form ini (UNIQUE estimasi_marketing_id + produk_id)
+    if (err.code === "ER_DUP_ENTRY") {
+      return res.status(409).json({ pesan: "Produk ini sudah ada di form" });
+    }
     res.status(400).json({ pesan: err.message });
   }
 };
@@ -165,6 +234,58 @@ exports.hapus = async (req, res) => {
     await cekMasihDraft(req.params.id);
     await EstimasiMarketing.remove(req.params.id);
     res.json({ pesan: "Estimasi dihapus" });
+  } catch (err) {
+    res.status(400).json({ pesan: err.message });
+  }
+};
+
+// POST /api/estimasi/:id/revisi  -> marketing buat revisi dari form yang sudah dikirim
+exports.buatRevisi = async (req, res) => {
+  try {
+    const asal = await EstimasiMarketing.getById(req.params.id);
+    if (!asal)
+      return res.status(404).json({ pesan: "Estimasi tidak ditemukan" });
+    if (asal.status !== "dikirim") {
+      return res
+        .status(400)
+        .json({ pesan: "Hanya form yang sudah dikirim yang bisa direvisi" });
+    }
+    const alasan = (req.body.alasan_revisi || "").trim();
+    if (!alasan)
+      return res.status(400).json({ pesan: "Alasan revisi wajib diisi" });
+
+    // Jangan sampai ada 2 draft revisi dari form yang sama
+    const draft = await EstimasiMarketing.cariDraftRevisi(asal.id);
+    if (draft) {
+      return res.status(409).json({
+        pesan: `Sudah ada draft revisi (${draft.no_order}). Lanjutkan draft itu.`,
+        estimasi_id: draft.id,
+      });
+    }
+
+    const baru = await EstimasiMarketing.buatRevisi(asal, alasan);
+    baru.peringatan = (await EstimasiMarketing.sudahDiprosesPpic(asal.id))
+      ? "PPIC sudah memproses form ini. Revisi akan berdampak ke rencana perakitan."
+      : null;
+    res.status(201).json(baru);
+  } catch (err) {
+    res.status(400).json({ pesan: err.message });
+  }
+};
+
+// PUT /api/estimasi/:id/terima  -> PPIC menandai form sudah diterima/dilihat
+exports.terima = async (req, res) => {
+  try {
+    const estimasi = await EstimasiMarketing.getById(req.params.id);
+    if (!estimasi)
+      return res.status(404).json({ pesan: "Estimasi tidak ditemukan" });
+    if (estimasi.status !== "dikirim") {
+      return res
+        .status(400)
+        .json({ pesan: "Hanya form yang sedang berlaku yang bisa diterima" });
+    }
+    await EstimasiMarketing.terima(req.params.id);
+    res.json({ pesan: "Form diterima PPIC" });
   } catch (err) {
     res.status(400).json({ pesan: err.message });
   }

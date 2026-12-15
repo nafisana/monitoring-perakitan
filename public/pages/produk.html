@@ -84,29 +84,24 @@
 
         <hr />
 
-        <!-- Komposisi: cari item lalu isi qty per karton -->
+        <!-- Casing: cari item lalu isi qty per karton -->
         <div class="field">
-          <label for="cari-item">Komposisi item produk *</label>
-          <input
-            type="search"
-            id="cari-item"
-            placeholder="Ketik kode item atau nama item..."
-            autocomplete="off"
-          />
-          <div id="hasil-item" class="hasil-cari"></div>
-        </div>
+          <label for="cari-item">Casing *</label>
+          <div class="pemilih-item">
+            <input
+              type="search"
+              id="cari-item"
+              placeholder="Ketik kode item atau nama item..."
+              autocomplete="off"
+            />
+            <!-- Hasil cari melayang di bawah kotak -->
+            <div id="hasil-item" class="hasil-cari hasil-melayang"></div>
+          </div>
 
-        <table class="tabel-item">
-          <thead>
-            <tr>
-              <th>Kode item</th>
-              <th>Nama item</th>
-              <th>Qty / karton</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody id="tabel-komposisi"></tbody>
-        </table>
+          <!-- Daftar item yang sudah dipilih (diisi produk.js).
+               Disembunyikan selama belum ada item. -->
+          <div id="komposisi-terpilih" class="daftar-komposisi" hidden></div>
+        </div>
 
         <div class="modal-aksi">
           <button type="button" class="sekunder tombol-batal">Batal</button>
@@ -117,6 +112,7 @@
 
     <!-- Urutan penting: api.js dan utils.js dulu, baru JS halaman -->
     <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
     <script src="/js/utils.js"></script>
     <script src="/js/pages/produk.js"></script>
   </body>

@@ -118,3 +118,31 @@ function mintaAngka(judulTeks, labelTeks, nilaiAwal = "") {
     input.select();
   });
 }
+
+// ===== Tandai menu nav halaman yang sedang dibuka =====
+(function tandaiMenuAktif() {
+  // Halaman per brand ikut menandai menu induknya
+  const halaman = location.pathname
+    .replace("perakitan-brand.html", "perakitan.html")
+    .replace("form-estimasi-brand.html", "form-estimasi.html");
+
+  document.querySelectorAll("nav a").forEach((a) => {
+    const link = a.getAttribute("href");
+    const cocok =
+      link === "/"
+        ? halaman === "/" || halaman === "/index.html"
+        : halaman === link;
+    if (cocok) a.classList.add("aktif");
+  });
+})();
+
+// ===== Bungkus setiap tabel supaya hanya tabelnya yang bisa digeser ke samping =====
+(function bungkusTabel() {
+  document.querySelectorAll("table.tabel-item").forEach((tabel) => {
+    if (tabel.parentElement.classList.contains("gulir-tabel")) return; // sudah dibungkus
+    const bungkus = document.createElement("div");
+    bungkus.className = "gulir-tabel";
+    tabel.before(bungkus);
+    bungkus.appendChild(tabel);
+  });
+})();

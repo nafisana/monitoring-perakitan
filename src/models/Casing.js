@@ -44,6 +44,7 @@ const Casing = {
   },
 
   // Ubah casing
+  // Ubah casing, sekaligus perbarui nama item milik casing ini
   async update(id, data) {
     const sql = `
       UPDATE casing SET
@@ -64,6 +65,16 @@ const Casing = {
       id,
     ];
     const [hasil] = await pool.query(sql, nilai);
+
+    // Nama item = nama casing + " " + nama warna
+    await pool.query(
+      `UPDATE item i
+         JOIN warna w ON w.id = i.warna_id
+          SET i.nama_item = CONCAT(?, ' ', w.warna)
+        WHERE i.casing_id = ?`,
+      [data.nama_casing, id],
+    );
+
     return hasil.affectedRows;
   },
 

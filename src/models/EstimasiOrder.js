@@ -40,6 +40,31 @@ const EstimasiOrder = {
     };
   },
 
+  // PPIC menambah produk yang tidak diisi marketing.
+  // Estimasi marketing = 0 (tampil "-"), langsung berstatus diterima.
+  async tambahDariPpic({
+    estimasi_marketing_id,
+    produk_id,
+    rakit_minggu_depan,
+    rakit_sisa_minggu_ini,
+    keterangan,
+  }) {
+    const [hasil] = await pool.query(
+      `INSERT INTO estimasi_order
+         (estimasi_marketing_id, produk_id, qty_marketing,
+          rakit_minggu_depan, rakit_sisa_minggu_ini, keterangan, status_ppic)
+       VALUES (?, ?, 0, ?, ?, ?, 'diterima')`,
+      [
+        estimasi_marketing_id,
+        produk_id,
+        rakit_minggu_depan,
+        rakit_sisa_minggu_ini,
+        keterangan || null,
+      ],
+    );
+    return { id: hasil.insertId, estimasi_marketing_id, produk_id };
+  },
+
   // Marketing mengubah angka (hanya saat draft)
   async updateMarketing(id, { qty_marketing }) {
     const [hasil] = await pool.query(

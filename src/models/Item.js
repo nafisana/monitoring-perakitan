@@ -49,6 +49,16 @@ const Item = {
     return hasil.affectedRows;
   },
 
+  // Ubah isi packing SEMUA item dalam satu casing
+  // (isi packing tiap warna sama, diubah lewat "Ubah casing")
+  async ubahIsiPackingCasing(casingId, isiPacking) {
+    const [hasil] = await pool.query(
+      "UPDATE item SET isi_packing = ? WHERE casing_id = ?",
+      [isiPacking, casingId],
+    );
+    return hasil.affectedRows; // jumlah item yang diubah
+  },
+
   // Hapus item
   async remove(id) {
     const [hasil] = await pool.query("DELETE FROM item WHERE id = ?", [id]);

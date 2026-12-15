@@ -16,6 +16,7 @@ const Monitoring = {
       `SELECT
          i.id AS item_id, i.kode_item, i.nama_item, i.isi_packing,
          COALESCE(s.stok_packing, 0)   AS stok_packing,
+         COALESCE(s.stok_ecer, 0)      AS stok_ecer,
          COALESCE(k.keb_eo, 0)         AS keb_eo,
          COALESCE(k.keb_minggu_ini, 0) AS keb_minggu_ini
        FROM (
@@ -44,7 +45,10 @@ const Monitoring = {
 
     // 3. Hitung stok pcs dan stok akhir
     return rows.map((r) => {
-      const stok_pcs = Number(r.stok_packing) * (Number(r.isi_packing) || 0);
+      // total pcs = packing x isi packing + ecer
+      const stok_pcs =
+        Number(r.stok_packing) * (Number(r.isi_packing) || 0) +
+        Number(r.stok_ecer);
       const keb_eo = Number(r.keb_eo);
       const keb_minggu_ini = Number(r.keb_minggu_ini);
       return {

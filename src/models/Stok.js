@@ -7,6 +7,7 @@ const Stok = {
       `SELECT DISTINCT
          i.id AS item_id, i.kode_item, i.nama_item, i.isi_packing,
          COALESCE(s.stok_packing, 0) AS stok_packing,
+         COALESCE(s.stok_ecer, 0)    AS stok_ecer,
          s.diubah_pada
        FROM produk p
        JOIN komposisi_produk kp ON kp.produk_id = p.id
@@ -18,17 +19,20 @@ const Stok = {
     );
     return rows.map((r) => ({
       ...r,
-      stok_pcs: r.stok_packing * r.isi_packing,
+      // total pcs = packing x isi packing + ecer
+      stok_pcs: r.stok_packing * (r.isi_packing || 0) + r.stok_ecer,
     }));
   },
 
   // Simpan stok sekarang (kalau sudah ada, diganti)
-  async simpan({ brand_id, item_id, stok_packing }) {
+  async simpan({ brand_id, item_id, stok_packing = 0, stok_ecer = 0 }) {
     await pool.query(
-      `INSERT INTO stok (brand_id, item_id, stok_packing)
-       VALUES (?, ?, ?)
-       ON DUPLICATE KEY UPDATE stok_packing = VALUES(stok_packing)`,
-      [brand_id, item_id, stok_packing],
+      `INSERT INTO stok (brand_id, item_id, stok_packing, stok_ecer)
+       VALUES (?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE
+         stok_packing = VALUES(stok_packing),
+         stok_ecer    = VALUES(stok_ecer)`,
+      [brand_id, item_id, stok_packing, stok_ecer],
     );
   },
 };

@@ -1,4 +1,5 @@
-// Halaman Warna: tampilkan, cari, tambah, ubah, hapus
+// Halaman Warna: tampilkan (tabel), cari, tambah, ubah, hapus
+// Simpan di: public/js/pages/warna.js
 const URL_WARNA = "/api/warna";
 
 let semuaWarna = []; // data dari server, disimpan untuk pencarian
@@ -7,56 +8,69 @@ let idDiubah = null; // null = mode tambah, berisi id = mode ubah
 const modal = document.getElementById("modal-warna");
 const inputNama = document.getElementById("nama-warna");
 const inputKode = document.getElementById("kode-warna");
+const inputMasterbatch = document.getElementById("kode-masterbatch");
 const inputCari = document.getElementById("cari-warna");
 
 // 1. Ambil data dari server
 async function muatWarna() {
   try {
     semuaWarna = await API.get(URL_WARNA);
-    tampilkanDaftar();
+    tampilkanTabel();
   } catch (err) {
     tampilkanPesan("pesan", err.message, "error");
   }
 }
 
-// 2. Tampilkan daftar (sudah difilter sesuai kotak cari)
-function tampilkanDaftar() {
+// Buat satu sel <td> berisi teks
+function buatSel(teks, kelas = "") {
+  const td = document.createElement("td");
+  td.textContent = teks;
+  if (kelas) td.className = kelas;
+  return td;
+}
+
+// 2. Tampilkan tabel (sudah difilter sesuai kotak cari)
+function tampilkanTabel() {
   const kataCari = inputCari.value.trim().toUpperCase();
   const hasil = semuaWarna.filter(
-    (w) => w.warna.includes(kataCari) || w.kode_warna.includes(kataCari),
+    (w) =>
+      w.warna.includes(kataCari) ||
+      w.kode_warna.includes(kataCari) ||
+      (w.kode_masterbatch || "").includes(kataCari),
   );
 
   document.getElementById("jumlah-warna").textContent =
     `${semuaWarna.length} warna`;
-  const ul = document.getElementById("daftar-warna");
-  ul.innerHTML = "";
+  const tbody = document.getElementById("isi-tabel-warna");
+  tbody.innerHTML = "";
 
   if (hasil.length === 0) {
-    ul.innerHTML = '<li class="kosong">Warna tidak ditemukan</li>';
+    tbody.innerHTML =
+      '<tr><td colspan="5" class="kosong">Warna tidak ditemukan</td></tr>';
     return;
   }
 
   hasil.forEach((w, index) => {
-    const li = document.createElement("li");
+    const tr = document.createElement("tr");
 
-    const kiri = document.createElement("span");
-    const nomor = document.createElement("span");
-    nomor.className = "nomor";
-    nomor.textContent = index + 1;
-    const kode = document.createElement("span");
-    kode.className = "kode";
-    kode.textContent = w.kode_warna;
-    kiri.appendChild(nomor);
-    kiri.append(w.warna);
-    kiri.appendChild(kode);
+    tr.appendChild(buatSel(index + 1));
+    tr.appendChild(buatSel(w.warna));
+    tr.appendChild(buatSel(w.kode_warna));
+    // Kode masterbatch boleh kosong, tampilkan "-"
+    tr.appendChild(buatSel(w.kode_masterbatch || "-"));
 
-    const kanan = document.createElement("span");
-    kanan.appendChild(buatTombol("Ubah", () => bukaModal(w)));
-    kanan.appendChild(buatTombol("Hapus", () => hapusWarna(w), "tolak"));
+    // Kolom aksi (class aksi-item otomatis disembunyikan untuk selain technician)
+    // Tombol dibungkus div supaya selalu sejajar dan sama lebar
+    const aksi = document.createElement("td");
+    aksi.className = "aksi-item";
+    const wadahTombol = document.createElement("div");
+    wadahTombol.className = "tombol-baris";
+    wadahTombol.appendChild(buatTombol("Ubah", () => bukaModal(w)));
+    wadahTombol.appendChild(buatTombol("Hapus", () => hapusWarna(w), "tolak"));
+    aksi.appendChild(wadahTombol);
+    tr.appendChild(aksi);
 
-    li.appendChild(kiri);
-    li.appendChild(kanan);
-    ul.appendChild(li);
+    tbody.appendChild(tr);
   });
 }
 
@@ -68,6 +82,7 @@ function bukaModal(w = null) {
     : "Tambah Warna Baru";
   inputNama.value = w ? w.warna : "";
   inputKode.value = w ? w.kode_warna : "";
+  inputMasterbatch.value = w ? w.kode_masterbatch || "" : "";
   modal.showModal();
   inputNama.focus();
 }
@@ -78,6 +93,7 @@ async function simpanWarna(event) {
   const data = {
     warna: inputNama.value.trim().toUpperCase(),
     kode_warna: inputKode.value.trim().toUpperCase(),
+    kode_masterbatch: inputMasterbatch.value.trim().toUpperCase(),
   };
   try {
     if (idDiubah) {
@@ -116,5 +132,5 @@ document
   .getElementById("tombol-batal")
   .addEventListener("click", () => modal.close());
 document.getElementById("form-warna").addEventListener("submit", simpanWarna);
-inputCari.addEventListener("input", tampilkanDaftar);
+inputCari.addEventListener("input", tampilkanTabel);
 muatWarna();
