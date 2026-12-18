@@ -2,10 +2,13 @@
 const URL_CASING = "/api/casing";
 const URL_ITEM = "/api/items";
 const URL_WARNA = "/api/warna";
+const URL_BRAND = "/api/brand";
 
 let semuaCasing = [];
 let semuaItem = [];
 let semuaWarna = [];
+let semuaBrand = [];
+let casingBrand = []; // pasangan { casing_id, brand_id } dari komposisi produk
 let casingDiubah = null; // null = tambah casing, berisi id = ubah casing
 let casingDipilih = null; // casing yang sedang ditambah warnanya
 let warnaTerpilih = []; // warna yang dipilih saat tambah casing
@@ -14,6 +17,7 @@ let warnaItemDipilih = null; // warna yang dipilih saat tambah warna ke casing
 const modalCasing = document.getElementById("modal-casing");
 const modalItem = document.getElementById("modal-item");
 const inputCari = document.getElementById("cari-casing");
+const filterBrand = document.getElementById("filter-brand");
 
 // Pasangan id input di HTML <-> nama kolom di database
 const KOLOM_CASING = {
@@ -31,17 +35,38 @@ const KOLOM_CASING = {
 // ========== 1. AMBIL DATA ==========
 async function muatData() {
   try {
-    [semuaCasing, semuaItem, semuaWarna] = await Promise.all([
-      API.get(URL_CASING),
-      API.get(URL_ITEM),
-      API.get(URL_WARNA),
-    ]);
+    [semuaCasing, semuaItem, semuaWarna, semuaBrand, casingBrand] =
+      await Promise.all([
+        API.get(URL_CASING),
+        API.get(URL_ITEM),
+        API.get(URL_WARNA),
+        API.get(URL_BRAND),
+        API.get(`${URL_ITEM}/casing-brand`),
+      ]);
     // Urutkan kartu casing sesuai abjad nama casing
     semuaCasing.sort((a, b) => a.nama_casing.localeCompare(b.nama_casing));
+    isiPilihanBrand();
     tampilkanDaftar();
   } catch (err) {
     tampilkanPesan("pesan", err.message, "error");
   }
+}
+
+// Isi dropdown filter brand (pilihan lama tetap dipertahankan)
+function isiPilihanBrand() {
+  const pilihanLama = filterBrand.value;
+  filterBrand.innerHTML = "";
+  filterBrand.add(new Option("Semua brand", ""));
+  semuaBrand.forEach((b) => filterBrand.add(new Option(b.nama_brand, b.id)));
+  filterBrand.value = pilihanLama;
+}
+
+// Apakah casing ini dipakai di produk milik brand tersebut?
+// (casing dipakai bersama antar brand, jadi dilihat dari komposisi produk)
+function casingDipakaiBrand(casingId, brandId) {
+  return casingBrand.some(
+    (x) => x.casing_id === casingId && x.brand_id === Number(brandId),
+  );
 }
 
 // Item milik satu casing, diurutkan abjad nama item
@@ -68,8 +93,10 @@ function kodeMasterbatch(item) {
 // Satu casing = satu kartu: kepala, spesifikasi, tabel item
 function tampilkanDaftar() {
   const kataCari = inputCari.value.trim().toUpperCase();
+  const brandId = filterBrand.value;
 
   const hasil = semuaCasing.filter((c) => {
+    if (brandId && !casingDipakaiBrand(c.id, brandId)) return false;
     const isiItem = itemDariCasing(c.id)
       .map((i) => `${i.kode_item} ${i.warna} ${kodeMasterbatch(i)}`)
       .join(" ");
@@ -642,6 +669,7 @@ document
     btn.addEventListener("click", () => btn.closest("dialog").close()),
   );
 inputCari.addEventListener("input", tampilkanDaftar);
+filterBrand.addEventListener("change", tampilkanDaftar);
 // Klik di luar menu "⋯" = tutup menu
 document.addEventListener("click", tutupSemuaMenu);
 

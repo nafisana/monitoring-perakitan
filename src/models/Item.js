@@ -49,6 +49,19 @@ const Item = {
     return hasil.affectedRows;
   },
 
+  // Casing apa saja yang dipakai tiap brand
+  // (dilihat dari komposisi produk: produk punya brand, komposisi punya item)
+  async getCasingBrand() {
+    const sql = `
+      SELECT DISTINCT item.casing_id, produk.brand_id
+      FROM komposisi_produk
+      JOIN item   ON item.id   = komposisi_produk.item_id
+      JOIN produk ON produk.id = komposisi_produk.produk_id
+    `;
+    const [rows] = await pool.query(sql);
+    return rows;
+  },
+
   // Ubah isi packing SEMUA item dalam satu casing
   // (isi packing tiap warna sama, diubah lewat "Ubah casing")
   async ubahIsiPackingCasing(casingId, isiPacking) {

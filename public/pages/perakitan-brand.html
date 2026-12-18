@@ -13,8 +13,9 @@
     <link rel="stylesheet" href="/css/components.css" />
     <link rel="stylesheet" href="/css/pages/perakitan-brand.css" />
     <link rel="stylesheet" href="/css/pages/perakitan/tab-estimasi.css" />
+    <link rel="stylesheet" href="/css/pages/perakitan/tab-keluar-masuk.css" />
     <link rel="stylesheet" href="/css/pages/perakitan/tab-stok.css" />
-    <link rel="stylesheet" href="/css/pages/perakitan/tab-monitoring.css" />
+    <link rel="stylesheet" href="/css/pages/perakitan/tab-kekurangan.css" />
   </head>
   <body>
     <nav>
@@ -40,9 +41,12 @@
           <button type="button" class="tab" data-tab="estimasi">
             Estimasi Order
           </button>
-          <button type="button" class="tab" data-tab="stok">Stok</button>
-          <button type="button" class="tab" data-tab="monitoring">
-            Monitoring
+          <button type="button" class="tab" data-tab="keluar-masuk">
+            Keluar Masuk Casing
+          </button>
+          <button type="button" class="tab" data-tab="stok">Stok Casing</button>
+          <button type="button" class="tab" data-tab="kekurangan">
+            Kekurangan Casing
           </button>
         </div>
 
@@ -100,64 +104,144 @@
           </div>
         </section>
 
-        <!-- ===== TAB STOK (stok sekarang, tanpa pilihan tanggal) ===== -->
-        <section id="tab-stok" class="isi-tab">
+        <!-- ===== TAB KELUAR MASUK CASING ===== -->
+        <section id="tab-keluar-masuk" class="isi-tab">
           <div class="baris-filter">
+            <button type="button" id="km-minggu-lalu" class="sekunder">
+              ‹
+            </button>
+            <span id="km-periode" class="km-periode">-</span>
+            <button type="button" id="km-minggu-depan" class="sekunder">
+              ›
+            </button>
+            <div class="km-jenis">
+              <button type="button" data-jenis="terima" class="aktif">
+                Penerimaan
+              </button>
+              <button type="button" data-jenis="pakai">Penggunaan</button>
+            </div>
             <input
               type="search"
-              id="stok-cari"
+              id="km-cari"
               placeholder="Cari kode atau nama item..."
               autocomplete="off"
             />
-            <span id="stok-jumlah" class="info-jumlah">0 item</span>
+            <button type="button" id="km-simpan">Simpan</button>
           </div>
 
-          <table class="tabel-item tabel-stok">
-            <thead>
-              <tr>
-                <th>Kode item</th>
-                <th>Nama item</th>
-                <th>Isi packing</th>
-                <th>
-                  Stok casing<br /><span class="sub-th">(ktg/box/kardus)</span>
-                </th>
-                <th>Stok ecer<br /><span class="sub-th">(pcs)</span></th>
-                <th>Stok casing<br /><span class="sub-th">(pcs)</span></th>
-              </tr>
-            </thead>
-            <tbody id="stok-tabel"></tbody>
-          </table>
+          <div class="tabel-beku">
+            <table class="tabel-item tabel-km">
+              <thead id="km-kepala"></thead>
+              <tbody id="km-tabel"></tbody>
+            </table>
+          </div>
         </section>
 
-        <!-- ===== TAB MONITORING ===== -->
-        <section id="tab-monitoring" class="isi-tab">
+        <!-- ===== TAB STOK CASING ===== -->
+        <section id="tab-stok" class="isi-tab">
+          <!-- Tampilan 1: stok saat ini (lihat saja) -->
+          <div id="stok-lihat">
+            <div class="baris-filter">
+              <input
+                type="search"
+                id="stok-cari"
+                placeholder="Cari kode atau nama item..."
+                autocomplete="off"
+              />
+              <button type="button" id="stok-input-so">Input SO</button>
+            </div>
+
+            <div class="tabel-beku">
+              <table class="tabel-item tabel-stok">
+                <thead>
+                  <tr>
+                    <th>Kode item</th>
+                    <th>Nama item</th>
+                    <th>Isi packing<span class="sub-th">(pcs)</span></th>
+                    <th>
+                      Stok casing<span class="sub-th" id="stok-th-so"
+                        >(pcs)</span
+                      >
+                    </th>
+                    <th>Penerimaan<span class="sub-th">(pcs)</span></th>
+                    <th>Penggunaan<span class="sub-th">(pcs)</span></th>
+                    <th>Stok akhir<span class="sub-th">(pcs)</span></th>
+                  </tr>
+                </thead>
+                <tbody id="stok-tabel"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tampilan 2: input SO (satu halaman penuh) -->
+          <div id="stok-so" hidden>
+            <div class="baris-filter so-atas">
+              <button type="button" id="so-kembali" class="sekunder">
+                &larr; Kembali
+              </button>
+              <label class="so-label"
+                >Tanggal input SO <input type="date" id="so-tanggal"
+              /></label>
+              <input
+                type="search"
+                id="so-cari"
+                placeholder="Cari kode atau nama item..."
+                autocomplete="off"
+              />
+              <span class="so-belum" hidden></span>
+              <button type="button" class="so-simpan">Simpan SO</button>
+            </div>
+
+            <div class="tabel-beku">
+              <table class="tabel-item tabel-so">
+                <thead>
+                  <tr>
+                    <th>Kode item</th>
+                    <th>Nama item</th>
+                    <th>Isi packing<span class="sub-th">(pcs)</span></th>
+                    <th>
+                      Stok casing<span class="sub-th">(box/ktg/kardus)</span>
+                    </th>
+                    <th>Stok casing ecer<span class="sub-th">(pcs)</span></th>
+                  </tr>
+                </thead>
+                <tbody id="so-tabel"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== TAB KEKURANGAN CASING ===== -->
+        <section id="tab-kekurangan" class="isi-tab">
           <div class="baris-filter">
-            <select id="mon-estimasi"></select>
+            <select id="kc-tahun" title="Tahun"></select>
+            <select id="kc-estimasi" title="Estimasi order"></select>
+            <label class="cek-kurang"
+              ><input type="checkbox" id="kc-kurang" /> Hanya yang kurang</label
+            >
             <input
               type="search"
-              id="mon-cari"
+              id="kc-cari"
               placeholder="Cari kode atau nama item..."
               autocomplete="off"
             />
-            <label class="cek-kurang"
-              ><input type="checkbox" id="mon-kurang" /> Stok Akhir (-)</label
-            >
-            <span id="mon-jumlah" class="info-jumlah">0 item</span>
           </div>
 
-          <table class="tabel-item tabel-monitoring">
-            <thead>
-              <tr>
-                <th>Kode item</th>
-                <th>Nama item</th>
-                <th>Kebutuhan casing</th>
-                <th>Kebutuhan minggu ini</th>
-                <th>Stok casing<br /><span class="sub-th">(pcs)</span></th>
-                <th>Stok akhir<br /><span class="sub-th">(pcs)</span></th>
-              </tr>
-            </thead>
-            <tbody id="mon-tabel"></tbody>
-          </table>
+          <div class="tabel-beku">
+            <table class="tabel-item tabel-kekurangan">
+              <thead>
+                <tr>
+                  <th>Kode item</th>
+                  <th>Nama item</th>
+                  <th>Stok saat ini<span class="sub-th">(pcs)</span></th>
+                  <th>Kebutuhan minggu ini<span class="sub-th">(pcs)</span></th>
+                  <th>Kebutuhan EO<span class="sub-th">(pcs)</span></th>
+                  <th>Kekurangan casing<span class="sub-th">(pcs)</span></th>
+                </tr>
+              </thead>
+              <tbody id="kc-tabel"></tbody>
+            </table>
+          </div>
         </section>
       </div>
     </main>
@@ -168,7 +252,8 @@
     <script src="/js/utils.js"></script>
     <script src="/js/pages/perakitan-brand.js"></script>
     <script src="/js/pages/perakitan/tab-estimasi.js"></script>
+    <script src="/js/pages/perakitan/tab-keluar-masuk.js"></script>
     <script src="/js/pages/perakitan/tab-stok.js"></script>
-    <script src="/js/pages/perakitan/tab-monitoring.js"></script>
+    <script src="/js/pages/perakitan/tab-kekurangan.js"></script>
   </body>
 </html>

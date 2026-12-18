@@ -38,6 +38,17 @@ exports.getAll = async (req, res) => {
   }
 };
 
+// ===== GET /api/items/casing-brand =====
+// Pasangan casing_id + brand_id (untuk filter brand di halaman Casing)
+exports.getCasingBrand = async (req, res) => {
+  try {
+    const rows = await Item.getCasingBrand();
+    res.json(rows);
+  } catch (err) {
+    res.status(500).json({ pesan: err.message });
+  }
+};
+
 // ===== POST /api/items/preview =====
 // Hitung kode item saja, tidak disimpan
 exports.preview = async (req, res) => {

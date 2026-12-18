@@ -13,7 +13,8 @@ let produkDiubah = null; // null = tambah, berisi produk = ubah
 let barisKomposisi = []; // isi daftar casing di pop up
 let komposisiAwal = []; // komposisi sebelum diubah (untuk dibandingkan)
 
-const modal = document.getElementById("modal-produk");
+const tampilanDaftar = document.getElementById("produk-daftar");
+const formProduk = document.getElementById("form-produk");
 const inputCari = document.getElementById("cari-produk");
 const filterBrand = document.getElementById("filter-brand");
 
@@ -98,7 +99,7 @@ function buatSpek(label, nilai) {
 }
 
 function buatKartuProduk(p) {
-  const komposisi = komposisiPerProduk[p.id] || [];
+  const komposisi = urutAbjad([...(komposisiPerProduk[p.id] || [])]);
   const kartu = document.createElement("div");
   kartu.className = "kartu-data";
 
@@ -116,7 +117,7 @@ function buatKartuProduk(p) {
 
   const aksi = document.createElement("div");
   aksi.className = "aksi-kartu";
-  aksi.appendChild(buatTombol("Ubah", () => bukaModal(p)));
+  aksi.appendChild(buatTombol("Ubah", () => bukaForm(p)));
   aksi.appendChild(buatTombol("Hapus", () => hapusProduk(p), "tolak"));
   kepala.append(judul, aksi);
 
@@ -165,10 +166,17 @@ function buatKartuProduk(p) {
   return kartu;
 }
 
-// ========== 3. POP UP PRODUK ==========
-function bukaModal(p = null) {
+// ========== 3. HALAMAN TAMBAH / UBAH PRODUK ==========
+// Daftar disembunyikan, form tampil satu halaman penuh (seperti Input SO)
+function tampilkanForm(tampil) {
+  tampilanDaftar.hidden = tampil;
+  formProduk.hidden = !tampil;
+  window.scrollTo(0, 0);
+}
+
+function bukaForm(p = null) {
   produkDiubah = p;
-  document.getElementById("judul-modal").textContent = p
+  document.getElementById("judul-form").textContent = p
     ? "Ubah Produk"
     : "Tambah Produk Baru";
   document.getElementById("brand").value = p ? p.brand_id : filterBrand.value;
@@ -179,56 +187,159 @@ function bukaModal(p = null) {
 
   // Salin komposisi lama ke daftar di pop up
   komposisiAwal = p ? komposisiPerProduk[p.id] || [] : [];
-  barisKomposisi = komposisiAwal.map((k) => ({ ...k }));
+  barisKomposisi = urutAbjad(komposisiAwal.map((k) => ({ ...k })));
 
   tampilkanHasilItem();
+  tutupPanelWarna();
   tampilkanDaftarKomposisi();
-  modal.showModal();
+  tampilkanForm(true);
 }
 
-// --- Pencarian item (hasil melayang di bawah kotak cari) ---
+// --- Pencarian casing (hasil melayang di bawah kotak cari) ---
+// Item dikelompokkan per casing, jadi yang muncul di hasil cari
+// adalah casing-nya, bukan tiap warna.
+function kelompokkanPerCasing() {
+  const peta = {};
+  semuaItem.forEach((i) => {
+    if (!peta[i.casing_id]) {
+      peta[i.casing_id] = {
+        casing_id: i.casing_id,
+        no_seri: i.no_seri,
+        nama_casing: i.nama_casing,
+        items: [],
+      };
+    }
+    peta[i.casing_id].items.push(i);
+  });
+  return Object.values(peta);
+}
+
 function tampilkanHasilItem() {
   const kata = document.getElementById("cari-item").value.trim().toUpperCase();
   const wadah = document.getElementById("hasil-item");
   wadah.innerHTML = "";
   if (!kata) return;
 
-  const sudahAda = barisKomposisi.map((b) => b.item_id);
-  const hasil = semuaItem
-    .filter((i) => !sudahAda.includes(i.id))
-    .filter((i) => `${i.kode_item} ${i.nama_item}`.toUpperCase().includes(kata))
+  const hasil = kelompokkanPerCasing()
+    .filter((c) => {
+      const kodeItem = c.items.map((i) => i.kode_item).join(" ");
+      const teks = `${c.no_seri || ""} ${c.nama_casing} ${kodeItem}`;
+      return teks.toUpperCase().includes(kata);
+    })
     .slice(0, 8);
 
   if (hasil.length === 0) {
-    wadah.innerHTML = '<div class="hasil-kosong">Item tidak ditemukan</div>';
+    wadah.innerHTML = '<div class="hasil-kosong">Casing tidak ditemukan</div>';
     return;
   }
-  hasil.forEach((i) => {
+  hasil.forEach((c) => {
     const baris = document.createElement("div");
     baris.className = "hasil-baris";
     const kode = document.createElement("strong");
-    kode.textContent = i.kode_item;
+    kode.textContent = c.no_seri || "-";
     const nama = document.createElement("span");
-    nama.textContent = i.nama_item;
-    baris.append(kode, nama);
-    baris.addEventListener("click", () => pilihItem(i));
+    nama.textContent = c.nama_casing;
+    const jumlah = document.createElement("span");
+    jumlah.className = "jumlah-warna";
+    jumlah.textContent = `${c.items.length} warna`;
+    baris.append(kode, nama, jumlah);
+    baris.addEventListener("click", () => pilihCasing(c));
     wadah.appendChild(baris);
   });
 }
 
-function pilihItem(i) {
+// --- Panel warna: muncul setelah casing dipilih ---
+let casingDipilih = null;
+
+function pilihCasing(c) {
+  document.getElementById("cari-item").value = "";
+  document.getElementById("hasil-item").innerHTML = "";
+
+  // Casing dengan satu warna saja: langsung masuk daftar, tanpa kotak warna
+  if (c.items.length === 1) {
+    const item = c.items[0];
+    tutupPanelWarna();
+    if (!barisKomposisi.some((b) => b.item_id === item.id)) tambahBaris(item);
+  } else {
+    casingDipilih = c;
+    tampilkanPanelWarna();
+  }
+
+  // Kursor kembali ke kotak cari casing (qty diisi belakangan)
+  document.getElementById("cari-item").focus();
+}
+
+function tutupPanelWarna() {
+  casingDipilih = null;
+  document.getElementById("panel-warna").hidden = true;
+}
+
+function tampilkanPanelWarna() {
+  const panel = document.getElementById("panel-warna");
+  if (!casingDipilih) {
+    panel.hidden = true;
+    return;
+  }
+  panel.hidden = false;
+  document.getElementById("panel-no-seri").textContent =
+    casingDipilih.no_seri || "";
+  document.getElementById("panel-nama-casing").textContent =
+    casingDipilih.nama_casing;
+
+  const wadah = document.getElementById("daftar-warna");
+  wadah.innerHTML = "";
+
+  casingDipilih.items.forEach((i) => {
+    const sudahAda = barisKomposisi.some((b) => b.item_id === i.id);
+
+    // Satu kotak per warna; klik di mana saja pada kotak = centang
+    const kotak = document.createElement("label");
+    kotak.className = "pilihan-warna" + (sudahAda ? " terpilih" : "");
+
+    const centang = document.createElement("input");
+    centang.type = "checkbox";
+    centang.checked = sudahAda;
+    centang.addEventListener("change", () => {
+      if (centang.checked) tambahBaris(i);
+      else hapusBaris(i.id);
+      kotak.classList.toggle("terpilih", centang.checked);
+    });
+
+    const teks = document.createElement("span");
+    teks.className = "teks-warna";
+    const nama = document.createElement("span");
+    nama.className = "nama-warna";
+    nama.textContent = i.warna;
+    const kode = document.createElement("span");
+    kode.className = "kode-warna";
+    kode.textContent = i.kode_item;
+    teks.append(nama, kode);
+
+    kotak.append(centang, teks);
+    wadah.appendChild(kotak);
+  });
+}
+
+// Tambah satu warna ke daftar komposisi, lalu urutkan abjad nama item
+function tambahBaris(i) {
   barisKomposisi.push({
     item_id: i.id,
     kode_item: i.kode_item,
     nama_item: i.nama_item,
     qty_per_karton: "",
   });
-  document.getElementById("cari-item").value = "";
-  tampilkanHasilItem();
+  urutAbjad(barisKomposisi);
   tampilkanDaftarKomposisi();
-  // langsung fokus ke qty baris baru
-  const semuaQty = document.querySelectorAll("#komposisi-terpilih .input-qty");
-  semuaQty[semuaQty.length - 1].focus();
+}
+
+// Urutkan daftar item A–Z berdasarkan nama item
+function urutAbjad(daftar) {
+  return daftar.sort((a, b) => a.nama_item.localeCompare(b.nama_item, "id"));
+}
+
+function hapusBaris(itemId) {
+  barisKomposisi = barisKomposisi.filter((b) => b.item_id !== itemId);
+  tampilkanDaftarKomposisi();
 }
 
 // --- Daftar casing yang sudah dipilih di pop up ---
@@ -270,6 +381,24 @@ function tampilkanDaftarKomposisi() {
     qty.className = "input-qty";
     qty.value = b.qty_per_karton;
     qty.addEventListener("input", () => (b.qty_per_karton = qty.value));
+    // Enter / panah bawah = pindah ke kotak qty di bawahnya
+    // Panah atas = pindah ke kotak qty di atasnya
+    // (angka tidak ikut naik/turun, form tidak tersimpan)
+    qty.addEventListener("keydown", (e) => {
+      let arah = 0;
+      if (e.key === "Enter" || e.key === "ArrowDown") arah = 1;
+      if (e.key === "ArrowUp") arah = -1;
+      if (arah === 0) return;
+      e.preventDefault();
+      const semuaQty = [
+        ...document.querySelectorAll("#komposisi-terpilih .input-qty"),
+      ];
+      const tujuan = semuaQty[semuaQty.indexOf(qty) + arah];
+      if (tujuan) {
+        tujuan.focus();
+        tujuan.select(); // isi lama langsung terseleksi, tinggal ketik
+      }
+    });
     wadahQty.appendChild(qty);
 
     const hapus = document.createElement("button");
@@ -277,8 +406,8 @@ function tampilkanDaftarKomposisi() {
     hapus.textContent = "×";
     hapus.title = "Hapus item";
     hapus.addEventListener("click", () => {
-      barisKomposisi = barisKomposisi.filter((x) => x !== b);
-      tampilkanDaftarKomposisi();
+      hapusBaris(b.item_id);
+      tampilkanPanelWarna(); // centang di panel ikut hilang
     });
 
     baris.append(kode, nama, wadahQty, hapus);
@@ -343,7 +472,7 @@ async function simpanProduk(event) {
       }
     }
 
-    modal.close();
+    tampilkanForm(false);
     tampilkanPesan(
       "pesan",
       produkDiubah ? "Produk berhasil diubah" : "Produk berhasil ditambahkan",
@@ -377,25 +506,43 @@ async function hapusProduk(p) {
 // ========== PASANG EVENT ==========
 document
   .getElementById("tombol-tambah")
-  .addEventListener("click", () => bukaModal());
-document.getElementById("form-produk").addEventListener("submit", simpanProduk);
+  .addEventListener("click", () => bukaForm());
+formProduk.addEventListener("submit", simpanProduk);
 document
-  .querySelectorAll(".tombol-batal")
-  .forEach((btn) =>
-    btn.addEventListener("click", () => btn.closest("dialog").close()),
-  );
+  .getElementById("tombol-kembali")
+  .addEventListener("click", () => tampilkanForm(false));
 inputCari.addEventListener("input", tampilkanDaftar);
 filterBrand.addEventListener("change", tampilkanDaftar);
 const inputCariItem = document.getElementById("cari-item");
 inputCariItem.addEventListener("input", tampilkanHasilItem);
+// Keyboard di kotak cari casing:
+// panah bawah/atas = pindah pilihan, Enter = pilih yang disorot (default paling atas)
 inputCariItem.addEventListener("keydown", (e) => {
-  if (e.key !== "Enter") return;
-  e.preventDefault();
-  const pertama = document.querySelector("#hasil-item .hasil-baris");
-  if (pertama) pertama.click();
+  const semuaHasil = [...document.querySelectorAll("#hasil-item .hasil-baris")];
+  const aktif = semuaHasil.findIndex((b) => b.classList.contains("aktif"));
+
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    if (semuaHasil.length === 0) return;
+    e.preventDefault();
+    let baru = e.key === "ArrowDown" ? aktif + 1 : aktif - 1;
+    if (baru < 0) baru = semuaHasil.length - 1;
+    if (baru >= semuaHasil.length) baru = 0;
+    semuaHasil.forEach((b, i) => b.classList.toggle("aktif", i === baru));
+    return;
+  }
+
+  if (e.key === "Enter") {
+    e.preventDefault(); // jangan sampai form tersimpan
+    const dipilih = semuaHasil[aktif] || semuaHasil[0];
+    if (dipilih) dipilih.click();
+  }
+});
+document.getElementById("tutup-panel-warna").addEventListener("click", () => {
+  tutupPanelWarna();
+  inputCariItem.focus();
 });
 // Klik di luar kotak cari → tutup hasil cari yang melayang
-modal.addEventListener("click", (e) => {
+formProduk.addEventListener("click", (e) => {
   if (!e.target.closest(".pemilih-item")) {
     document.getElementById("hasil-item").innerHTML = "";
   }

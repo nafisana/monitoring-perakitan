@@ -29,17 +29,65 @@
   text-align: center;
 }
 
-/* ---------- Pop up Tambah / Ubah Produk ---------- */
+/* ---------- Halaman Tambah / Ubah Produk ---------- */
+#produk-daftar[hidden],
+#form-produk[hidden] {
+  display: none;
+}
 
-/* Pop up lebih lebar */
-#modal-produk {
-  width: 860px;
-  max-width: calc(100vw - 32px);
+/* Bar atas: link Kembali di atas, lalu judul besar + Simpan di kanan.
+   Tetap terlihat saat digulir. */
+.bar-form {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  margin: -4px 0 16px;
+  padding: 8px 0 14px;
+  background: inherit; /* ikut warna kartu, bukan putih */
+  border-bottom: 1px solid #dde3ea;
+}
+.bar-form .tombol-simpan {
+  margin: 0 0 0 auto; /* dorong ke kanan, sejajar judul */
+}
+
+/* "‹ Kembali ke daftar produk": tulisan biru kecil, seperti "‹ Semua brand" */
+#tombol-kembali {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #1864ab;
+  font-size: 14px;
+}
+#tombol-kembali:hover {
+  text-decoration: underline;
+}
+
+/* Isian produk dalam satu baris (turun otomatis kalau layar sempit) */
+.baris-isian {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.isian-brand,
+.isian-kode {
+  flex: 1 1 180px;
+}
+.isian-nama {
+  flex: 3 1 280px;
+}
+.isian-karton {
+  flex: 1 1 130px;
 }
 
 /* Kotak cari item: hasil cari melayang di bawah kotak */
 .pemilih-item {
   position: relative;
+}
+.pemilih-item input {
+  width: 100%;
+  box-sizing: border-box;
 }
 .pemilih-item .hasil-melayang {
   position: absolute;
@@ -54,6 +102,10 @@
 .pemilih-item .hasil-baris {
   display: flex;
   gap: 12px;
+}
+/* Hasil yang disorot dengan panah atas/bawah */
+.pemilih-item .hasil-baris.aktif {
+  background: #e7f1fb;
 }
 .pemilih-item .hasil-baris strong {
   min-width: 90px;
@@ -109,6 +161,13 @@
   height: 32px;
   margin: 0;
   text-align: center;
+  -moz-appearance: textfield; /* tanpa panah naik/turun */
+  appearance: textfield;
+}
+.baris-komposisi .input-qty::-webkit-outer-spin-button,
+.baris-komposisi .input-qty::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 /* Tombol × kecil abu-abu, merah saat disorot */
 .baris-komposisi button {
@@ -125,16 +184,104 @@
   color: #c92a2a;
 }
 
-/* Pop up produk lebih tinggi, supaya hasil cari tidak terpotong */
-#modal-produk {
-  min-height: 80vh;
-  max-height: 92vh;
+/* Jumlah warna di hasil cari casing (kanan, abu-abu) */
+.pemilih-item .hasil-baris .jumlah-warna {
+  margin-left: auto;
+  font-size: 13px;
+  color: #868e96;
 }
-#modal-produk form {
-  min-height: calc(80vh - 64px);
+
+/* ---------- Panel pilih warna (setelah casing dipilih) ---------- */
+.panel-warna {
+  margin-top: 8px;
+  border: 1px solid #dde3ea;
+  border-radius: 6px;
+  background: #f8f9fa;
+  padding: 12px;
+}
+.panel-warna[hidden] {
+  display: none;
+}
+.kepala-panel-warna {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.panel-no-seri {
+  font-weight: 700;
+  color: #1864ab;
+  margin-right: 8px;
+}
+.panel-nama-casing {
+  font-weight: 600;
+  color: #222;
+}
+.kepala-panel-warna button {
+  margin: 0;
+  height: 32px;
+  padding: 0 14px;
+}
+/* Tombol Selesai: garis biru tema, bukan abu-abu */
+#tutup-panel-warna {
+  background: #fff;
+  color: #1864ab;
+  border: 1px solid #1864ab;
+  font-weight: 600;
+}
+#tutup-panel-warna:hover {
+  background: #e7f1fb;
+}
+.petunjuk-warna {
+  margin: 6px 0 10px;
+  font-size: 12px;
+  color: #868e96;
+}
+
+/* Kotak warna: berjajar, satu kotak per warna */
+.grid-warna {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+}
+.pilihan-warna {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid #dde3ea;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+.pilihan-warna:hover {
+  border-color: #a5c3e0;
+}
+.pilihan-warna.terpilih {
+  border-color: #1864ab;
+  background: #eef5fc;
+}
+/* Kotak centang: tidak ikut tinggi input biasa (38px) */
+.pilihan-warna input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+  accent-color: #1864ab;
+}
+.teks-warna {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
-#modal-produk .modal-aksi {
-  margin-top: auto;
+.nama-warna {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222;
+}
+.kode-warna {
+  font-size: 12px;
+  color: #1864ab;
 }

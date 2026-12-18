@@ -321,3 +321,18 @@ body.hanya-lihat .tabel-item-casing th:nth-child(7),
 body.hanya-lihat .tabel-item-casing td:nth-child(7) {
   display: none;
 }
+
+/* ---------- 8. Filter brand di samping kotak cari ---------- */
+/* Sama seperti di halaman Produk */
+.baris-filter {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.baris-filter select {
+  margin: 12px 0 4px;
+  width: 180px;
+}
+.baris-filter .input-cari {
+  flex: 1;
+}

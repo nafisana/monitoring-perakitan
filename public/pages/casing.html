@@ -33,13 +33,16 @@
           <button id="tombol-tambah">+ Tambah Casing</button>
         </div>
 
-        <!-- Pencarian -->
-        <input
-          type="search"
-          id="cari-casing"
-          class="input-cari"
-          placeholder="Cari no seri, nama casing, atau kode item..."
-        />
+        <!-- Filter brand + pencarian -->
+        <div class="baris-filter">
+          <select id="filter-brand"></select>
+          <input
+            type="search"
+            id="cari-casing"
+            class="input-cari"
+            placeholder="Cari no seri, nama casing, atau kode item..."
+          />
+        </div>
 
         <!-- Daftar casing (diisi oleh casing.js) -->
         <div id="daftar-casing"></div>

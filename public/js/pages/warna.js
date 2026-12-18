@@ -134,3 +134,17 @@ document
 document.getElementById("form-warna").addEventListener("submit", simpanWarna);
 inputCari.addEventListener("input", tampilkanTabel);
 muatWarna();
+
+// Enter di pop up warna: pindah ke kotak berikutnya, bukan langsung simpan.
+// Di kotak terakhir, Enter baru menyimpan.
+document.getElementById("form-warna").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" || e.target.tagName !== "INPUT") return;
+  const kotak = [
+    ...e.currentTarget.querySelectorAll("input:not([type=hidden])"),
+  ];
+  const i = kotak.indexOf(e.target);
+  if (i < kotak.length - 1) {
+    e.preventDefault();
+    kotak[i + 1].focus();
+  }
+});

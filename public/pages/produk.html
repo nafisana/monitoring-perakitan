@@ -2,6 +2,7 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Produk</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,6 +13,7 @@
     <link rel="stylesheet" href="/css/base.css" />
     <link rel="stylesheet" href="/css/components.css" />
     <link rel="stylesheet" href="/css/pages/produk.css" />
+    <link rel="stylesheet" href="/css/hp.css" />
   </head>
   <body>
     <nav>
@@ -25,7 +27,8 @@
     </nav>
 
     <main class="lebar">
-      <div class="kartu">
+      <!-- ===== Tampilan 1: daftar produk ===== -->
+      <div id="produk-daftar" class="kartu">
         <!-- Judul + jumlah + tombol tambah -->
         <div class="kepala-daftar">
           <h1>Produk</h1>
@@ -47,19 +50,28 @@
         <!-- Daftar produk (diisi oleh produk.js) -->
         <div id="daftar-produk"></div>
       </div>
-    </main>
 
-    <!-- Pop up tambah / ubah produk + komposisi -->
-    <dialog id="modal-produk" class="modal modal-lebar">
-      <form id="form-produk">
-        <h3 id="judul-modal">Tambah Produk Baru</h3>
+      <!-- ===== Tampilan 2: tambah / ubah produk (satu halaman penuh) ===== -->
+      <form id="form-produk" class="kartu" hidden>
+        <!-- Bar atas: tetap terlihat saat digulir -->
+        <div class="bar-form">
+          <button type="button" id="tombol-kembali" class="link-kembali">
+            &lsaquo; Kembali ke daftar produk
+          </button>
+          <!-- Judul sama besar dengan judul halaman "Produk" -->
+          <div class="kepala-daftar">
+            <h1 id="judul-form">Tambah Produk Baru</h1>
+            <button type="submit" class="tombol-simpan">Simpan</button>
+          </div>
+        </div>
 
-        <div class="grid-2">
-          <div class="field">
+        <!-- Data produk -->
+        <div class="baris-isian">
+          <div class="field isian-brand">
             <label for="brand">Brand *</label>
             <select id="brand" required></select>
           </div>
-          <div class="field">
+          <div class="field isian-kode">
             <label for="kode-produk">Kode produk</label>
             <input
               type="text"
@@ -67,7 +79,7 @@
               placeholder="Contoh: JSP T-74"
             />
           </div>
-          <div class="field">
+          <div class="field isian-nama">
             <label for="nama-produk">Nama produk *</label>
             <input
               type="text"
@@ -76,7 +88,7 @@
               required
             />
           </div>
-          <div class="field">
+          <div class="field isian-karton">
             <label for="isi-karton">Isi karton (pcs)</label>
             <input type="number" id="isi-karton" placeholder="37" />
           </div>
@@ -84,31 +96,43 @@
 
         <hr />
 
-        <!-- Casing: cari item lalu isi qty per karton -->
+        <!-- Casing: cari casing → centang warnanya → isi qty per karton -->
         <div class="field">
           <label for="cari-item">Casing *</label>
           <div class="pemilih-item">
             <input
               type="search"
               id="cari-item"
-              placeholder="Ketik kode item atau nama item..."
+              placeholder="Ketik no seri, nama casing, atau kode item..."
               autocomplete="off"
             />
-            <!-- Hasil cari melayang di bawah kotak -->
+            <!-- Hasil cari casing melayang di bawah kotak -->
             <div id="hasil-item" class="hasil-cari hasil-melayang"></div>
+          </div>
+
+          <!-- Pilihan warna dari casing yang dipilih (diisi produk.js) -->
+          <div id="panel-warna" class="panel-warna" hidden>
+            <div class="kepala-panel-warna">
+              <div>
+                <span id="panel-no-seri" class="panel-no-seri"></span>
+                <span id="panel-nama-casing" class="panel-nama-casing"></span>
+              </div>
+              <button type="button" class="sekunder" id="tutup-panel-warna">
+                Selesai
+              </button>
+            </div>
+            <div class="petunjuk-warna">
+              Centang warna yang dipakai produk ini
+            </div>
+            <div id="daftar-warna" class="grid-warna"></div>
           </div>
 
           <!-- Daftar item yang sudah dipilih (diisi produk.js).
                Disembunyikan selama belum ada item. -->
           <div id="komposisi-terpilih" class="daftar-komposisi" hidden></div>
         </div>
-
-        <div class="modal-aksi">
-          <button type="button" class="sekunder tombol-batal">Batal</button>
-          <button type="submit">Simpan</button>
-        </div>
       </form>
-    </dialog>
+    </main>
 
     <!-- Urutan penting: api.js dan utils.js dulu, baru JS halaman -->
     <script src="/js/api.js"></script>
