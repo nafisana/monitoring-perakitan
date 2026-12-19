@@ -24,10 +24,6 @@ function hapusFile(alamat) {
   fs.unlink(path.join(__dirname, "../../public", alamat), () => {});
 }
 
-function pesanDuplikat(res) {
-  return res.status(409).json({ pesan: "Kode sparepart sudah dipakai" });
-}
-
 // GET /api/sparepart
 exports.getAll = async (req, res) => {
   try {
@@ -64,7 +60,6 @@ exports.create = async (req, res) => {
     res.status(201).json({ pesan: "Sparepart ditambahkan", id });
   } catch (err) {
     hapusFile(gambarBaru);
-    if (err.code === "ER_DUP_ENTRY") return pesanDuplikat(res);
     res.status(500).json({ pesan: err.message });
   }
 };
@@ -101,7 +96,6 @@ exports.update = async (req, res) => {
     res.json({ pesan: "Sparepart diubah" });
   } catch (err) {
     hapusFile(gambarBaru);
-    if (err.code === "ER_DUP_ENTRY") return pesanDuplikat(res);
     res.status(500).json({ pesan: err.message });
   }
 };
