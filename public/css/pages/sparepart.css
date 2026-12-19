@@ -1,0 +1,191 @@
+/* ============================================
+   Halaman Sparepart (khusus halaman ini)
+   Simpan di: public/css/pages/sparepart.css
+   Gaya kartu dasar ada di components/kartu.css
+   ============================================ */
+
+/* ---------- 1. Grid kartu: satu baris bisa beberapa sparepart ---------- */
+#daftar-sparepart {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+#daftar-sparepart .kosong {
+  grid-column: 1 / -1;
+}
+
+/* Satu kartu kecil */
+.kartu-sparepart {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #dde3ea;
+  border-top: 4px solid #1864ab;
+  border-radius: 10px;
+  overflow: visible;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Teks di bawah gambar */
+.info-sparepart {
+  padding: 10px 12px 12px;
+}
+.kode-sparepart {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1864ab;
+}
+.nama-sparepart {
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #222;
+  word-break: break-word;
+}
+.ukuran-sparepart {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #666;
+}
+
+/* ---------- 2. Kotak gambar ---------- */
+/* Di kartu: kotak persegi selebar kartu */
+.kartu-sparepart .kotak-gambar {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border: none;
+  border-bottom: 1px solid #eef1f4;
+  border-radius: 6px 6px 0 0;
+}
+/* Di pop up: kotak kecil */
+.kotak-gambar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  height: 110px;
+  overflow: hidden;
+  background: #f5f7fa;
+  border: 1px solid #dde3ea;
+  border-radius: 8px;
+}
+.kotak-gambar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+a.kotak-gambar:hover img {
+  opacity: 0.85;
+}
+.tanpa-gambar {
+  padding: 8px;
+  font-size: 12px;
+  text-align: center;
+  color: #adb5bd;
+}
+
+/* Menu ⋯ melayang di pojok kanan atas gambar */
+.kartu-sparepart .aksi-kartu {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+/* ---------- 3. Menu "⋯" di kanan atas kartu (sama seperti Casing) ---------- */
+.menu-kartu {
+  position: relative;
+}
+.aksi-kartu .tombol-menu {
+  min-width: 0;
+  width: 36px;
+  height: 32px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  background: #fff;
+  color: #555;
+  border: 1px solid #dde3ea;
+  border-radius: 6px;
+}
+.aksi-kartu .tombol-menu:hover {
+  background: #f1f3f5;
+}
+.daftar-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 50;
+  min-width: 170px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid #dde3ea;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+.daftar-menu[hidden] {
+  display: none;
+}
+.aksi-kartu .daftar-menu button {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 14px;
+  background: none;
+  color: #333;
+  border: none;
+  border-radius: 6px;
+}
+.aksi-kartu .daftar-menu button:hover {
+  background: #f1f3f5;
+}
+.aksi-kartu .daftar-menu .menu-bahaya {
+  color: #c92a2a;
+}
+.aksi-kartu .daftar-menu .menu-bahaya:hover {
+  background: #fff5f5;
+}
+
+/* ---------- 4. Pop up: pilih gambar ---------- */
+.pilih-gambar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.tombol-gambar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.tombol-gambar button {
+  margin: 0;
+}
+/* "Pilih gambar": garis biru, seperti tombol "+ Warna" */
+.tombol-gambar .tombol-garis {
+  display: inline-block;
+  padding: 7px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  background: #fff;
+  color: #1864ab;
+  border: 1px solid #1864ab;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.tombol-gambar .tombol-garis:hover {
+  background: #e7f5ff;
+}
+.tombol-gambar button[hidden] {
+  display: none;
+}
+.info-gambar {
+  font-size: 12px;
+  color: #868e96;
+}

@@ -24,6 +24,7 @@ const estimasiRoutes = require("./routes/estimasiRoutes");
 const stokRoutes = require("./routes/stokRoutes");
 const monitoringRoutes = require("./routes/monitoringRoutes");
 const kebutuhanRoutes = require("./routes/kebutuhanRoutes");
+const sparepartRoutes = require("./routes/sparepartRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -36,16 +37,17 @@ app.use(express.static(path.join(__dirname, "../public")));
 connectDB();
 
 // ===== API =====
-// Login / logout: tanpa penjaga (harus bisa dibuka sebelum login)
+// Login Logout
 app.use("/api/auth", authRoutes);
 
-// Data master: semua yang login boleh lihat, hanya admin boleh ubah
+// Data master: semua boleh lihat, hanya admin boleh ubah
 app.use("/api/brand", wajibLogin, lihatSemuaUbahAdmin, brandRoutes);
 app.use("/api/warna", wajibLogin, lihatSemuaUbahAdmin, warnaRoutes);
 app.use("/api/casing", wajibLogin, lihatSemuaUbahAdmin, casingRoutes);
 app.use("/api/items", wajibLogin, lihatSemuaUbahAdmin, itemRoutes);
 app.use("/api/produk", wajibLogin, lihatSemuaUbahAdmin, produkRoutes);
 app.use("/api/komposisi", wajibLogin, lihatSemuaUbahAdmin, komposisiRoutes);
+app.use("/api/sparepart", wajibLogin, lihatSemuaUbahAdmin, sparepartRoutes);
 
 // Form estimasi: marketing & perakitan
 app.use("/api/form-estimasi", wajibLogin, aksesEstimasi, estimasiRoutes);

@@ -20,6 +20,7 @@ const HALAMAN_MASTER = [
   "/pages/brand.html",
   "/pages/warna.html",
   "/pages/casing.html",
+  "/pages/sparepart.html",
   "/pages/produk.html",
 ];
 
