@@ -46,7 +46,11 @@ function tampilkanDaftar() {
   hasil.forEach((s) => wadah.appendChild(buatKartu(s)));
 }
 
-// Kotak gambar: gambar kalau ada, tulisan "Tanpa gambar" kalau kosong
+// Ikon gambar (pemandangan) untuk sparepart yang belum punya gambar
+const IKON_GAMBAR =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>';
+
+// Kotak gambar: gambar kalau ada, ikon gambar kalau kosong
 function isiKotakGambar(kotak, alamat) {
   kotak.innerHTML = "";
   if (alamat) {
@@ -55,10 +59,11 @@ function isiKotakGambar(kotak, alamat) {
     img.alt = "Gambar sparepart";
     kotak.appendChild(img);
   } else {
-    const teks = document.createElement("span");
-    teks.className = "tanpa-gambar";
-    teks.textContent = "Tanpa gambar";
-    kotak.appendChild(teks);
+    const ikon = document.createElement("span");
+    ikon.className = "tanpa-gambar";
+    ikon.title = "Belum ada gambar";
+    ikon.innerHTML = IKON_GAMBAR;
+    kotak.appendChild(ikon);
   }
 }
 

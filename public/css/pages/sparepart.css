@@ -81,11 +81,16 @@
 a.kotak-gambar:hover img {
   opacity: 0.85;
 }
+/* Ikon gambar abu-abu saat belum ada gambar */
 .tanpa-gambar {
-  padding: 8px;
-  font-size: 12px;
-  text-align: center;
-  color: #adb5bd;
+  display: flex;
+  width: 40%;
+  max-width: 64px;
+  color: #ced4da;
+}
+.tanpa-gambar svg {
+  width: 100%;
+  height: auto;
 }
 
 /* Menu ⋯ melayang di pojok kanan atas gambar */
