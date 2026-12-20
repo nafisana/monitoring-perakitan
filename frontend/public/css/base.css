@@ -1,0 +1,186 @@
+/* ---------- 1. Warna dasar (dipakai semua halaman) ---------- */
+:root {
+  --biru: #228be6; /* biru utama (navbar, tombol) */
+  --biru-tua: #1864ab; /* judul, link, teks penting */
+  --biru-muda: #e7f5ff; /* latar sorotan biru */
+  --merah: #c92a2a; /* error, hapus, kurang */
+  --merah-muda: #fff5f5; /* latar sorotan merah */
+  --hijau: #2b8a3e; /* berhasil, cukup */
+  --teks: #222; /* teks utama */
+  --teks-redup: #868e96; /* teks keterangan */
+  --garis: #dde3ea; /* garis dan border */
+  --latar: #f8f9fa; /* latar halaman */
+  --latar-abu: #f1f3f5; /* latar abu kepala tabel */
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: "Open Sans", sans-serif;
+  margin: 0;
+  background: var(--latar);
+  color: var(--teks);
+}
+
+/* ---------- 2. Navbar ---------- */
+/* Menu atas: rata kanan, menempel di atas saat di-scroll,
+   turun ke baris berikutnya kalau tidak muat */
+nav {
+  background: var(--biru);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+nav a:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+/* Menu halaman yang sedang dibuka */
+nav a.aktif {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- 3. Isi halaman ---------- */
+main {
+  padding: 20px;
+}
+/* Kartu putih pembungkus isi; tidak boleh melebar keluar layar */
+.kartu {
+  background: #fff;
+  padding: 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+main .kartu,
+.kartu-data {
+  min-width: 0;
+  max-width: 100%;
+}
+/* Kepala kartu: judul dan lencana/tombol turun ke bawah kalau tidak muat */
+.kepala-kartu {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- 4. Tabel ---------- */
+/* Pembungkus tabel (div.gulir-tabel): hanya tabel yang bisa digeser */
+.gulir-tabel {
+  overflow-x: auto;
+  max-width: 100%;
+}
+/* Lebar minimal tabel, supaya kolomnya tidak terjepit */
+.tabel-item {
+  min-width: 900px;
+}
+
+/* ---------- 5. Tombol & lencana ---------- */
+/* Tulisan tidak dipecah jadi dua baris */
+button,
+.lencana-status,
+.lencana-progres,
+.lencana-perlu-dicek,
+.lencana-diterima {
+  white-space: nowrap;
+}
+
+/* ---------- 6. Menu user (kanan navbar) ---------- */
+.menu-user {
+  position: relative;
+  margin-left: 12px;
+}
+
+/* Tombol: lingkaran inisial + nama */
+.tombol-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 10px 4px 4px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.tombol-user:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+.inisial-user {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--biru);
+  font-weight: 700;
+}
+
+/* Kotak turun: nama, peran, tombol Keluar */
+.kotak-user {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 180px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  z-index: 200;
+}
+.kotak-user[hidden] {
+  display: none;
+}
+.kotak-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #eee;
+  color: var(--teks);
+  font-size: 14px;
+}
+.kotak-user-info span {
+  color: var(--teks-redup);
+  font-size: 12px;
+}
+.tombol-keluar {
+  width: 100%;
+  margin: 0;
+  background: var(--merah-muda);
+  color: var(--merah);
+  border: none;
+}
+.tombol-keluar:hover {
+  background: #ffe3e3;
+}
+
+/* ---------- 7. Selain admin: data master hanya bisa dilihat ----------
+   Tombol tambah, ubah, hapus, dan simpan disembunyikan.
+   Server juga menolak perubahan, jadi ini hanya untuk tampilan. */
+body.hanya-lihat .kepala-daftar button,
+body.hanya-lihat .aksi-item,
+body.hanya-lihat .aksi-kartu button,
+body.hanya-lihat .daftar button,
+body.hanya-lihat .kepala-item button,
+body.hanya-lihat .tabel-item button,
+body.hanya-lihat dialog button[type="submit"] {
+  display: none;
+}

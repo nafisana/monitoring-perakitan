@@ -1,0 +1,234 @@
+/* ============================================
+   Halaman Form Estimasi (khusus halaman ini)
+   Gaya kartu, tabel, pop up, pencarian ada di components/kartu.css
+   ============================================ */
+
+/* ---------- 1. Tata letak halaman ---------- */
+/* Halaman lebih lebar karena kolom tabelnya banyak */
+main.lebar {
+  max-width: 1300px;
+}
+
+/* Link "‹ Semua brand" kembali ke kartu brand */
+.link-kembali {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: #2f6db5;
+  text-decoration: none;
+  font-size: 14px;
+}
+.link-kembali:hover {
+  text-decoration: underline;
+}
+
+/* Tombol "← Kembali ke daftar" di halaman detail */
+#tombol-kembali {
+  margin: 0 0 4px;
+}
+
+/* ---------- 2. Daftar estimasi ---------- */
+/* Filter periode & status di atas daftar */
+.baris-filter {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+.baris-filter select {
+  width: 180px;
+  margin: 0;
+}
+
+/* Kartu estimasi bisa diklik */
+.kartu-estimasi {
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+.kartu-estimasi:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+}
+
+/* Kartu form yang sudah digantikan revisi: pudar */
+.kartu-estimasi.digantikan {
+  opacity: 0.6;
+  border-left-color: #adb5bd;
+}
+
+/* Teks "· Revisi ke-1" di samping nomor order */
+.teks-revisi {
+  color: #e67700;
+  font-weight: 600;
+}
+
+/* Alasan revisi di bawah judul kartu */
+.alasan-kartu {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #666;
+}
+
+/* ---------- 3. Lencana status & tombol di kanan kartu ---------- */
+/* Lencana status dan tombol sejajar, rata tengah */
+.aksi-kartu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.aksi-kartu button {
+  margin: 0;
+}
+
+/* Bentuk dasar lencana status */
+.lencana-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 14px;
+  line-height: 1;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Warna per status: draft → dikirim → diterima PPIC / digantikan */
+.status-draft {
+  background: #fff4e6;
+  color: #d9480f;
+}
+.status-dikirim {
+  background: #e6fcf5;
+  color: #087f5b;
+}
+.status-diterima {
+  background: var(--hijau);
+  color: #fff;
+}
+.status-digantikan {
+  background: var(--latar-abu);
+  color: var(--teks-redup);
+}
+
+/* Tombol "Buat Revisi" */
+#tombol-revisi {
+  background: #1971c2;
+  color: var(--biru-muda);
+  border: none;
+}
+#tombol-revisi:hover {
+  background: #1c7ed6;
+}
+
+/* ---------- 4. Halaman detail ---------- */
+/* Kotak alasan revisi (kuning) / catatan digantikan (abu-abu) */
+.catatan-revisi {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #fff9db;
+  border-left: 4px solid #fab005;
+  font-size: 14px;
+}
+.catatan-revisi.abu {
+  background: var(--latar-abu);
+  border-left-color: #adb5bd;
+}
+
+/* Kotak info (Periode, Jumlah produk, dll.): lebar tetap, rata kiri */
+#detail-info {
+  grid-template-columns: repeat(auto-fill, 240px);
+}
+
+/* ---------- 5. Tabel produk ---------- */
+/* Kode produk, angka, dan status rata tengah; nama & keterangan rata kiri */
+#kepala-tabel-detail th:nth-child(1),
+#tabel-detail td:nth-child(1),
+#kepala-tabel-detail th:nth-child(n + 3):nth-child(-n + 6),
+#tabel-detail td:nth-child(n + 3):nth-child(-n + 6) {
+  text-align: center;
+}
+
+/* Kotak isian qty: di tengah, tanpa panah atas-bawah */
+.input-qty {
+  width: 100px;
+  height: 32px;
+  display: block;
+  margin: 0 auto;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.input-qty::-webkit-outer-spin-button,
+.input-qty::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Status PPIC per baris */
+.ppic-menunggu {
+  color: var(--teks-redup);
+}
+.ppic-diterima {
+  color: var(--hijau);
+  font-weight: 600;
+}
+.ppic-ditolak {
+  color: var(--merah);
+  font-weight: 600;
+}
+
+/* ---------- 6. Tanda perubahan pada revisi ---------- */
+/* "Sebelumnya: 30" kecil di bawah angka / kotak estimasi pada revisi */
+td .qty-sebelumnya {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--teks-redup);
+  white-space: nowrap; /* satu baris, tidak turun ke bawah */
+}
+
+/* Warna baris: kuning = qty berubah, hijau = produk baru, abu-abu = dihapus */
+.tabel-item tr.baris-berubah td {
+  background: #fff9db;
+}
+.tabel-item tr.baris-baru td {
+  background: #ebfbee;
+}
+.tabel-item tr.baris-dihapus td {
+  background: var(--latar);
+  color: var(--teks-redup);
+}
+
+/* Keterangan kecil di bawah nama produk: "Produk baru / Dihapus pada revisi ini" */
+.tanda-perubahan {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 400;
+}
+.tanda-perubahan.baru {
+  color: var(--hijau);
+}
+.tanda-perubahan.dihapus {
+  color: var(--merah);
+}
+
+/* ---------- 7. Pop up Buat Revisi ---------- */
+/* Teks penjelasan di atas isian alasan */
+.teks-modal {
+  font-size: 14px;
+  color: #555;
+  margin: 0 0 12px;
+}
+/* Kotak isian alasan revisi */
+.modal textarea {
+  width: 100%;
+  font: inherit;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  resize: vertical;
+}

@@ -1,0 +1,338 @@
+/* ============================================
+   Halaman Casing & Item (khusus halaman ini)
+   Gaya kartu, tabel, pop up, dan pencarian ada di
+   components/kartu.css
+   ============================================ */
+
+/* ---------- 1. Kotak spesifikasi ---------- */
+/* 7 kotak spesifikasi selalu dalam satu baris */
+.spek-grid {
+  grid-template-columns: repeat(7, 1fr);
+}
+
+@media (max-width: 800px) {
+  .spek-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---------- 2. Tabel item di kartu casing ---------- */
+/* Jarak kiri-kanan di setiap sel */
+.tabel-item-casing th,
+.tabel-item-casing td {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Lebar kolom sama di semua kartu (total 100%) */
+.tabel-item-casing th:nth-child(1) {
+  width: 12%;
+} /* Kode item */
+.tabel-item-casing th:nth-child(2) {
+  width: 12%;
+} /* Warna */
+.tabel-item-casing th:nth-child(3) {
+  width: 12%;
+} /* Kode warna */
+.tabel-item-casing th:nth-child(4) {
+  width: 15%;
+} /* Kode masterbatch */
+.tabel-item-casing th:nth-child(5) {
+  width: 30%;
+} /* Nama item */
+.tabel-item-casing th:nth-child(6) {
+  width: 10%;
+} /* Isi packing */
+.tabel-item-casing th:nth-child(7) {
+  width: 9%;
+} /* Ikon */
+
+/* Judul kolom, kode, warna, dan isi packing tidak dipecah jadi dua baris */
+.tabel-item-casing th,
+.tabel-item-casing td:nth-child(1),
+.tabel-item-casing td:nth-child(2),
+.tabel-item-casing td:nth-child(3),
+.tabel-item-casing td:nth-child(4),
+.tabel-item-casing td:nth-child(6),
+.tabel-item-casing .aksi-item {
+  white-space: nowrap;
+}
+
+/* Perataan: teks & kode rata kiri, angka & ikon rata kanan */
+.kartu-data table.tabel-item-casing th,
+.kartu-data table.tabel-item-casing td {
+  text-align: left;
+}
+.kartu-data table.tabel-item-casing th:nth-child(6),
+.kartu-data table.tabel-item-casing td:nth-child(6),
+.kartu-data table.tabel-item-casing td:nth-child(7) {
+  text-align: right;
+}
+
+/* Kolom ikon diberi jarak dari Isi packing */
+.tabel-item-casing td.aksi-item,
+.tabel-item-casing th:last-child {
+  padding-left: 40px;
+  padding-right: 16px;
+}
+
+/* Ikon ubah & hapus: abu-abu, tanpa kotak */
+.tabel-item .tombol-ikon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--teks-redup);
+  border: none;
+  border-radius: 6px;
+}
+.tabel-item .tombol-ikon:hover {
+  background: var(--biru-muda);
+  color: var(--biru-tua);
+}
+.tabel-item .tombol-ikon.ikon-hapus:hover {
+  background: var(--merah-muda);
+  color: var(--merah);
+}
+
+/* Tombol "+ Warna": garis biru, bukan blok biru */
+.kepala-item .tombol-garis {
+  background: #fff;
+  color: var(--biru-tua);
+  border: 1px solid var(--biru-tua);
+}
+.kepala-item .tombol-garis:hover {
+  background: var(--biru-muda);
+}
+
+/* ---------- 3. Menu "⋯" di kanan atas kartu ---------- */
+.menu-kartu {
+  position: relative;
+}
+.aksi-kartu .tombol-menu {
+  min-width: 0;
+  width: 36px;
+  height: 32px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  background: #fff;
+  color: #555;
+  border: 1px solid var(--garis);
+  border-radius: 6px;
+}
+.aksi-kartu .tombol-menu:hover {
+  background: var(--latar-abu);
+}
+
+/* Kotak pilihan yang turun di bawah tombol "⋯" */
+.daftar-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 50;
+  min-width: 160px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+.daftar-menu[hidden] {
+  display: none;
+}
+.aksi-kartu .daftar-menu button {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 14px;
+  background: none;
+  color: #333;
+  border: none;
+  border-radius: 6px;
+}
+.aksi-kartu .daftar-menu button:hover {
+  background: var(--latar-abu);
+}
+.aksi-kartu .daftar-menu .menu-bahaya {
+  color: var(--merah);
+}
+.aksi-kartu .daftar-menu .menu-bahaya:hover {
+  background: var(--merah-muda);
+}
+
+/* ---------- 4. Pencarian warna di pop up ---------- */
+/* Hasil cari melayang di bawah kotak */
+.pemilih-warna {
+  position: relative;
+}
+.pemilih-warna input[hidden] {
+  display: none;
+}
+.hasil-melayang {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 20;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+.hasil-melayang .hasil-baris {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hasil-info {
+  color: var(--teks-redup);
+  font-size: 13px;
+}
+
+/* ---------- 5. Pop up Tambah Casing Baru ---------- */
+/* Daftar warna yang dipilih: satu baris per warna */
+.daftar-warna-pilih {
+  margin-top: 8px;
+  border: 1px solid var(--garis);
+  border-radius: 6px;
+  font-size: 14px;
+}
+.daftar-warna-pilih[hidden] {
+  display: none;
+}
+.baris-warna-pilih {
+  display: grid;
+  grid-template-columns: 1fr 140px 180px 60px; /* warna, kode warna, masterbatch, × */
+  align-items: center;
+  gap: 8px;
+  padding: 7px 4px 7px 12px;
+  border-bottom: 1px solid #eef1f4;
+}
+.baris-warna-pilih:last-child {
+  border-bottom: none;
+}
+/* Kode warna & kode masterbatch rata tengah */
+.baris-warna-pilih > span:nth-child(2),
+.baris-warna-pilih > span:nth-child(3) {
+  text-align: center;
+}
+/* Baris judul kolom: huruf kecil abu-abu */
+.baris-warna-pilih.judul {
+  padding-top: 6px;
+  padding-bottom: 6px;
+  background: var(--latar);
+  border-radius: 6px 6px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--teks-redup);
+}
+.baris-warna-pilih .nama-warna {
+  font-weight: 600;
+  color: var(--teks);
+}
+.baris-warna-pilih .kode-teks {
+  color: #555;
+}
+/* Tombol × kecil abu-abu, merah saat disorot */
+.baris-warna-pilih button {
+  min-width: 0;
+  margin: 0;
+  padding: 2px 8px;
+  font-size: 18px;
+  line-height: 1;
+  background: none;
+  color: var(--teks-redup);
+  border: none;
+}
+.baris-warna-pilih button:hover {
+  color: var(--merah);
+}
+
+/* ---------- 6. Pop up Tambah Warna ---------- */
+#modal-item {
+  width: 520px;
+  max-width: calc(100vw - 32px);
+}
+/* Nama casing kecil abu-abu di bawah judul */
+.subjudul-modal {
+  margin: -6px 0 16px;
+  font-size: 14px;
+  color: var(--teks-redup);
+}
+/* Warna yang sudah dipilih: tampil di dalam kotak seperti isian */
+.warna-terpilih-kotak {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 6px 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: var(--latar);
+  font-weight: 600;
+  color: var(--teks);
+}
+.warna-terpilih-kotak[hidden] {
+  display: none;
+}
+#modal-item .warna-terpilih-kotak {
+  font-weight: 500;
+  font-size: 15px;
+}
+.warna-terpilih-kotak button {
+  min-width: 0;
+  margin: 0;
+  padding: 2px 10px;
+  font-size: 18px;
+  line-height: 1;
+  background: none;
+  color: var(--teks-redup);
+  border: none;
+}
+.warna-terpilih-kotak button:hover {
+  color: var(--merah);
+}
+/* Kode item: isian hanya-baca, abu-abu */
+#pratinjau-kode {
+  background: var(--latar-abu);
+  color: var(--biru-tua);
+  font-weight: 600;
+  cursor: default;
+}
+
+/* ---------- 7. Pop up Ubah Isi Packing ---------- */
+#modal-packing {
+  width: 420px;
+  max-width: calc(100vw - 32px);
+}
+
+/* Akun lihat saja (marketing, perakitan): kolom ikon disembunyikan seluruhnya */
+body.hanya-lihat .tabel-item-casing th:nth-child(7),
+body.hanya-lihat .tabel-item-casing td:nth-child(7) {
+  display: none;
+}
+
+/* ---------- 8. Filter brand di samping kotak cari ---------- */
+/* Sama seperti di halaman Produk */
+.baris-filter {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.baris-filter select {
+  margin: 12px 0 4px;
+  width: 180px;
+}
+.baris-filter .input-cari {
+  flex: 1;
+}

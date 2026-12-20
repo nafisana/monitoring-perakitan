@@ -1,0 +1,21 @@
+/* Semua tombol */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-family: inherit;
+  background: var(--biru-tua); /* warna tombol utama (Tambah, Ubah, Simpan) */
+  color: var(--biru-muda); /* warna teks tombol */
+}
+button.terima {
+  background: #2e7d32;
+}
+button.tolak {
+  background: #e03131;
+  color: #ffe3e3;
+} /* Hapus */
+button.sekunder {
+  background: #e0e0e0;
+  color: #333;
+} /* Batal */

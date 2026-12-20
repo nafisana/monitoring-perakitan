@@ -1,0 +1,70 @@
+/* Pakai gaya tabel bersama (tabel-item) yang sama dengan Form Estimasi & Perakitan */
+@import url("../components/kartu.css");
+
+/* Lebar halaman sama seperti halaman lain */
+main.lebar {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Gaya tabel seperti Monitoring: tanpa garis tegak, judul huruf besar */
+.tabel-warna {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tabel-warna th,
+.tabel-warna td {
+  border: none;
+  border-bottom: 1px solid #eee;
+  padding: 10px 12px;
+  vertical-align: middle;
+}
+.tabel-warna th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: #444;
+}
+
+/* No, Kode Warna, Kode Masterbatch, Aksi rata tengah */
+.tabel-warna th:nth-child(1),
+.tabel-warna td:nth-child(1),
+.tabel-warna th:nth-child(n + 3),
+.tabel-warna td:nth-child(n + 3) {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Kolom aksi cukup lebar untuk 2 tombol */
+.tabel-warna th.aksi-item,
+.tabel-warna td.aksi-item {
+  width: 200px;
+}
+
+/* Tombol Ubah & Hapus: sejajar, sama lebar, ada jarak */
+.tabel-warna .tombol-baris {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.tabel-warna .tombol-baris button {
+  width: 80px;
+  min-width: 80px;
+  margin: 0;
+  padding: 5px 0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Tabel warna menyesuaikan lebar halaman, tanpa geser */
+.tabel-warna {
+  min-width: 0;
+}
+.tabel-warna th.aksi-item,
+.tabel-warna td.aksi-item {
+  width: 1%;
+}
+.tabel-warna .tombol-baris button {
+  width: 72px;
+  min-width: 72px;
+}

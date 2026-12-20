@@ -1,0 +1,111 @@
+/* Tab Stok Casing + halaman Input SO (halaman perakitan-brand) */
+
+#stok-cari,
+#so-cari {
+  flex: 1;
+}
+
+/* Semua judul kolom dan isi rata tengah */
+.tabel-stok th,
+.tabel-stok td,
+.tabel-so th,
+.tabel-so td {
+  text-align: center;
+  vertical-align: middle;
+}
+.tabel-stok th,
+.tabel-so th {
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+.tabel-stok td:nth-child(n + 3),
+.tabel-so td:nth-child(3) {
+  white-space: nowrap;
+}
+
+/* Nama item tetap rata kiri */
+.tabel-stok td:nth-child(2),
+.tabel-so td:nth-child(2) {
+  text-align: left;
+}
+
+/* Baris input SO dibuat rapat */
+.tabel-so td {
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
+.tabel-stok .sub-th,
+.tabel-so .sub-th {
+  display: block;
+  margin-top: -2px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: none;
+  color: #888;
+  line-height: 1.2;
+}
+
+td.tebal {
+  font-weight: 700;
+}
+td.minus {
+  color: var(--merah);
+}
+
+/* ---------- Halaman Input SO ---------- */
+.so-atas {
+  margin-bottom: 8px;
+}
+.so-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.so-label input {
+  width: 170px;
+  margin: 0;
+}
+
+.tabel-so input.input-so {
+  width: 80px;
+  height: 28px;
+  padding: 2px 6px;
+  margin: 0;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.tabel-so input.input-so::-webkit-outer-spin-button,
+.tabel-so input.input-so::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ---------- Judul tabel tetap terlihat saat digulir ---------- */
+.tabel-beku {
+  max-height: calc(100vh - 230px);
+  overflow: auto;
+}
+/* bungkus .gulir-tabel di dalam .tabel-beku tidak boleh memotong */
+.tabel-beku .gulir-tabel {
+  overflow: visible;
+}
+.tabel-beku thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* ---------- Pengingat simpan ---------- */
+.so-belum {
+  color: #b35c00;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tabel-so tr.diubah td {
+  background: #fff8e6;
+}
