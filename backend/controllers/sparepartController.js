@@ -110,6 +110,12 @@ exports.hapus = async (req, res) => {
     hapusFile(lama.gambar);
     res.json({ pesan: "Sparepart dihapus" });
   } catch (err) {
+    // Masih tercatat di komposisi produk
+    if (err.code === "ER_ROW_IS_REFERENCED_2") {
+      return res.status(400).json({
+        pesan: "Sparepart masih dipakai di produk. Hapus dulu dari produknya.",
+      });
+    }
     balasError(res, err);
   }
 };

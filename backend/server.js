@@ -29,6 +29,7 @@ const casingRoutes = require("./routes/casingRoutes");
 const itemRoutes = require("./routes/itemRoutes");
 const produkRoutes = require("./routes/produkRoutes");
 const komposisiRoutes = require("./routes/komposisiRoutes");
+const komposisiSparepartRoutes = require("./routes/komposisiSparepartRoutes");
 const estimasiRoutes = require("./routes/estimasiRoutes");
 const stokRoutes = require("./routes/stokRoutes");
 const monitoringRoutes = require("./routes/monitoringRoutes");
@@ -83,6 +84,12 @@ app.use("/api/casing", wajibLogin, lihatSemuaUbahAdmin, casingRoutes);
 app.use("/api/items", wajibLogin, lihatSemuaUbahAdmin, itemRoutes);
 app.use("/api/produk", wajibLogin, lihatSemuaUbahAdmin, produkRoutes);
 app.use("/api/komposisi", wajibLogin, lihatSemuaUbahAdmin, komposisiRoutes);
+app.use(
+  "/api/komposisi-sparepart",
+  wajibLogin,
+  lihatSemuaUbahAdmin,
+  komposisiSparepartRoutes,
+);
 app.use("/api/sparepart", wajibLogin, lihatSemuaUbahAdmin, sparepartRoutes);
 
 // Form estimasi: marketing & perakitan

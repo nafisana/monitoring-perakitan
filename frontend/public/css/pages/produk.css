@@ -29,6 +29,28 @@
   text-align: center;
 }
 
+/* Casing di kiri (lebih lebar, nama item panjang), sparepart di kanan.
+   Dipakai di kartu produk dan di form */
+.dua-kolom {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 14px 20px;
+  align-items: start;
+}
+.dua-kolom > div {
+  min-width: 0; /* isi kolom tidak boleh melebar keluar kartu */
+}
+.dua-kolom .tabel-item {
+  min-width: 0; /* tabel cukup 3 kolom, ikut lebar kolomnya */
+  width: 100%;
+}
+/* Layar sempit: atas-bawah */
+@media (max-width: 900px) {
+  .dua-kolom {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Halaman Tambah / Ubah Produk ---------- */
 #produk-daftar[hidden],
 #form-produk[hidden] {
@@ -59,7 +81,7 @@
   text-decoration: underline;
 }
 
-/* Brand, kode, nama, isi karton + cari casing: tetap terlihat saat digulir,
+/* Brand, kode, nama, isi karton + kotak cari: tetap terlihat saat digulir,
    berhenti tepat di bawah menu atas (--tinggi-nav dari NavAtas.vue) */
 .isian-tetap {
   position: sticky;
@@ -74,12 +96,10 @@
   margin-bottom: 0;
   padding-bottom: 12px;
 }
-.isian-tetap > .field {
-  padding-bottom: 8px; /* jarak kotak cari casing ke tabel item */
+.isian-tetap .dua-kolom > .field {
+  padding-bottom: 8px; /* jarak kotak cari ke daftar di bawahnya */
 }
-.isian-tetap + .field .daftar-komposisi {
-  margin-top: 0;
-}
+
 /* Di HP isiannya bertumpuk 4 baris, kalau menempel layar habis: ikut tergulir */
 @media (max-width: 640px) {
   .isian-tetap {
@@ -145,6 +165,10 @@
 .daftar-komposisi[hidden] {
   display: none;
 }
+/* Di form, daftar langsung di bawah kotak cari yang menempel */
+.daftar-dua .daftar-komposisi {
+  margin-top: 0;
+}
 .baris-komposisi {
   display: grid;
   grid-template-columns: 110px 1fr 110px 36px;
@@ -152,6 +176,10 @@
   gap: 8px;
   padding: 7px 4px 7px 12px;
   border-bottom: 1px solid #eef1f4;
+}
+/* Kolom kiri-kanan lebih sempit: qty dan tombol × diperkecil */
+.daftar-dua .baris-komposisi {
+  grid-template-columns: 110px 1fr 80px 30px;
 }
 .baris-komposisi:last-child {
   border-bottom: none;
