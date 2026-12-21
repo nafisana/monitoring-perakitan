@@ -40,6 +40,9 @@
   min-width: 100px;
   height: 36px;
 }
+.dialog-pesan button:focus {
+  outline: none;
+}
 
 /* Pop up konfirmasi & isian angka */
 .dialog-tanya .dialog-ikon {

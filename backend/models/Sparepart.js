@@ -18,6 +18,18 @@ const Sparepart = {
     return rows[0];
   },
 
+  // Sparepart apa saja yang dipakai tiap brand
+  // (dilihat dari komposisi sparepart: produk punya brand)
+  async ambilSparepartBrand() {
+    const sql = `
+      SELECT DISTINCT komposisi_sparepart.sparepart_id, produk.brand_id
+      FROM komposisi_sparepart
+      JOIN produk ON produk.id = komposisi_sparepart.produk_id
+    `;
+    const [rows] = await pool.query(sql);
+    return rows;
+  },
+
   async tambah({ kode, nama_barang, ukuran, gambar }) {
     const [hasil] = await pool.query(
       "INSERT INTO sparepart (kode, nama_barang, ukuran, gambar) VALUES (?, ?, ?, ?)",

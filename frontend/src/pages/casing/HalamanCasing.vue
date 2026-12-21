@@ -391,7 +391,7 @@ onMounted(muatData);
               :nilai="keAngka(c.berat_pcs)"
               satuan=" g"
             />
-            <KotakSpek label="Sablon / cat / UV" :nilai="c.sablon_cat_uv" />
+            <KotakSpek label="SECONDARY PROCESS" :nilai="c.sablon_cat_uv" />
           </div>
 
           <div class="bagian-item">
@@ -535,7 +535,7 @@ onMounted(muatData);
           />
         </div>
         <div class="field">
-          <label for="sablon">Sablon / cat / UV</label>
+          <label for="sablon">SECONDARY PROCESS</label>
           <input
             id="sablon"
             v-model="isianCasing.sablon_cat_uv"
@@ -600,9 +600,8 @@ onMounted(muatData);
                 :key="w.id"
                 class="baris-warna-pilih"
               >
-                <span class="nama-warna">{{ w.warna }}</span><span
-                  class="kode-teks"
-                  >{{ w.kode_warna }}</span
+                <span class="nama-warna">{{ w.warna }}</span
+                ><span class="kode-teks">{{ w.kode_warna }}</span
                 ><span class="kode-teks">{{ w.kode_masterbatch || "-" }}</span
                 ><button
                   type="button"

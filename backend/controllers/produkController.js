@@ -4,7 +4,10 @@ const { balasError } = require("../utils/balasError");
 // Cek isian wajib
 function cekIsian(body) {
   if (!body.brand_id) return "brand_id wajib diisi";
+  if (!body.kode_produk) return "kode_produk wajib diisi";
   if (!body.nama_produk) return "nama_produk wajib diisi";
+  if (!(Number(body.isi_karton) >= 1))
+    return "isi_karton wajib diisi, minimal 1";
   return null;
 }
 

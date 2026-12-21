@@ -1,0 +1,34 @@
+/* Loading di tengah layar saat menunggu server (lihat src/utils/memuat.js) */
+.dialog-memuat {
+  border: none;
+  outline: none;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+.dialog-memuat::backdrop {
+  background: rgba(0, 0, 0, 0.04);
+  cursor: progress;
+}
+.dialog-memuat p {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--teks-redup);
+}
+
+/* Lingkaran berputar */
+.dialog-memuat .putar {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto;
+  border: 4px solid var(--biru-muda);
+  border-top-color: var(--biru);
+  border-radius: 50%;
+  animation: putar 0.8s linear infinite;
+}
+@keyframes putar {
+  to {
+    transform: rotate(360deg);
+  }
+}

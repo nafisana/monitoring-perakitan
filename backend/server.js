@@ -105,6 +105,11 @@ app.use(
 );
 app.use("/api/kebutuhan", wajibLogin, bolehPeran("perakitan"), kebutuhanRoutes);
 
+// ===== Frontend hasil build (Vite) =====
+const folderDist = path.join(__dirname, "../dist");
+app.use(express.static(folderDist));
+app.get("/", (req, res) => res.redirect("/pages/login.html"));
+
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });

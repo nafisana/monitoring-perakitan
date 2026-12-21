@@ -1,4 +1,4 @@
-<!-- Halaman Sparepart: kartu bergambar, cari, tambah, ubah, hapus -->
+<!-- Halaman Sparepart: kartu bergambar, filter brand, cari, tambah, ubah, hapus -->
 <script setup>
 import { computed, nextTick, onMounted, ref } from "vue";
 import NavAtas from "../../components/NavAtas.vue";
@@ -8,9 +8,13 @@ import { konfirmasi, tampilkanPesan } from "../../utils/pesan.js";
 import { pakaiMenuKartu } from "../../utils/menu.js";
 
 const URL_SPAREPART = "/api/sparepart";
+const URL_BRAND = "/api/brand";
 const MAKS_GAMBAR = 2 * 1024 * 1024; // 2 MB, sama dengan batas di backend
 
 const semuaSparepart = ref([]);
+const semuaBrand = ref([]);
+const sparepartBrand = ref([]); // pasangan { sparepart_id, brand_id } dari komposisi produk
+const filterBrand = ref("");
 const kataCari = ref("");
 const sparepartDiubah = ref(null); // null = tambah, berisi data = ubah
 const isian = ref({ kode: "", nama_barang: "", ukuran: "" });
@@ -22,11 +26,23 @@ const inputKode = ref(null);
 const inputFile = ref(null);
 const { menuTerbuka, bukaTutupMenu, tutupSemuaMenu } = pakaiMenuKartu();
 
+// Apakah sparepart ini dipakai di produk milik brand tersebut?
+// (sparepart dipakai bersama antar brand, jadi dilihat dari komposisi produk)
+function sparepartDipakaiBrand(sparepartId, brandId) {
+  return sparepartBrand.value.some(
+    (x) => x.sparepart_id === sparepartId && x.brand_id === Number(brandId),
+  );
+}
+
 const hasil = computed(() => {
   const kata = kataCari.value.trim().toUpperCase();
-  return semuaSparepart.value.filter((s) =>
-    `${s.kode} ${s.nama_barang} ${s.ukuran || ""}`.toUpperCase().includes(kata),
-  );
+  return semuaSparepart.value.filter((s) => {
+    if (filterBrand.value && !sparepartDipakaiBrand(s.id, filterBrand.value))
+      return false;
+    return `${s.kode} ${s.nama_barang} ${s.ukuran || ""}`
+      .toUpperCase()
+      .includes(kata);
+  });
 });
 
 // Pratinjau gambar di pop up: file baru > gambar lama > kosong
@@ -39,7 +55,14 @@ const alamatPratinjau = computed(() => {
 
 async function muatData() {
   try {
-    semuaSparepart.value = await API.get(URL_SPAREPART);
+    const [sparepart, brand, pasangan] = await Promise.all([
+      API.get(URL_SPAREPART),
+      API.get(URL_BRAND),
+      API.get(`${URL_SPAREPART}/brand`),
+    ]);
+    semuaSparepart.value = sparepart;
+    semuaBrand.value = brand;
+    sparepartBrand.value = pasangan;
   } catch (err) {
     tampilkanPesan(err.message, "error");
   }
@@ -96,13 +119,6 @@ function enterPindahKolom(e) {
 
 // ========== SIMPAN ==========
 // Data dikirim sebagai FormData (bukan JSON) karena ada file gambar
-async function kirimFormData(url, method, formData) {
-  const res = await fetch(url, { method, body: formData });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.pesan || "Terjadi kesalahan");
-  return data;
-}
-
 async function simpanSparepart() {
   const fd = new FormData();
   fd.append("kode", isian.value.kode.trim());
@@ -113,14 +129,10 @@ async function simpanSparepart() {
 
   try {
     if (sparepartDiubah.value) {
-      await kirimFormData(
-        `${URL_SPAREPART}/${sparepartDiubah.value.id}`,
-        "PUT",
-        fd,
-      );
+      await API.put(`${URL_SPAREPART}/${sparepartDiubah.value.id}`, fd);
       tampilkanPesan("Sparepart berhasil diubah");
     } else {
-      await kirimFormData(URL_SPAREPART, "POST", fd);
+      await API.post(URL_SPAREPART, fd);
       tampilkanPesan("Sparepart berhasil disimpan");
     }
     modal.value.close();
@@ -155,13 +167,21 @@ onMounted(muatData);
         <button @click="bukaModal()">+ Tambah Sparepart</button>
       </div>
 
-      <input
-        id="cari-sparepart"
-        v-model="kataCari"
-        type="search"
-        class="input-cari"
-        placeholder="Cari kode, nama barang, atau ukuran..."
-      />
+      <div class="baris-filter">
+        <select id="filter-brand" v-model="filterBrand">
+          <option value="">Semua brand</option>
+          <option v-for="b in semuaBrand" :key="b.id" :value="String(b.id)">
+            {{ b.nama_brand }}
+          </option>
+        </select>
+        <input
+          id="cari-sparepart"
+          v-model="kataCari"
+          type="search"
+          class="input-cari"
+          placeholder="Cari kode, nama barang, atau ukuran..."
+        />
+      </div>
 
       <div id="daftar-sparepart">
         <p v-if="hasil.length === 0" class="kosong">

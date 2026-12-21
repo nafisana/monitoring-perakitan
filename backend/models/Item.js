@@ -8,7 +8,7 @@ const Item = {
       FROM item
       JOIN casing ON casing.id = item.casing_id
       JOIN warna  ON warna.id  = item.warna_id
-      ORDER BY item.id
+      ORDER BY warna.warna
     `;
     const [rows] = await pool.query(sql);
     return rows;

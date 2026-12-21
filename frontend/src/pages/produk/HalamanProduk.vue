@@ -341,7 +341,7 @@ async function simpanProduk() {
     brand_id: Number(isian.value.brand_id),
     kode_produk: isian.value.kode_produk.trim().toUpperCase(),
     nama_produk: isian.value.nama_produk.trim().toUpperCase(),
-    isi_karton: isian.value.isi_karton || null,
+    isi_karton: Number(isian.value.isi_karton),
   };
 
   try {
@@ -595,12 +595,13 @@ onMounted(muatData);
             </select>
           </div>
           <div class="field isian-kode">
-            <label for="kode-produk">Kode produk</label>
+            <label for="kode-produk">Kode produk *</label>
             <input
               id="kode-produk"
               v-model="isian.kode_produk"
               type="text"
               placeholder="Contoh: JSP T-74"
+              required
             />
           </div>
           <div class="field isian-nama">
@@ -614,12 +615,14 @@ onMounted(muatData);
             />
           </div>
           <div class="field isian-karton">
-            <label for="isi-karton">Isi karton (pcs)</label>
+            <label for="isi-karton">Isi karton (pcs) *</label>
             <input
               id="isi-karton"
               v-model="isian.isi_karton"
               type="number"
+              min="1"
               placeholder="37"
+              required
             />
           </div>
         </div>

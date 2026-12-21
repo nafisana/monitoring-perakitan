@@ -45,6 +45,16 @@ exports.ambilSatu = async (req, res) => {
   }
 };
 
+// GET /api/sparepart/brand
+// Pasangan sparepart_id + brand_id (untuk filter brand di halaman Sparepart)
+exports.ambilSparepartBrand = async (req, res) => {
+  try {
+    res.json(await Sparepart.ambilSparepartBrand());
+  } catch (err) {
+    balasError(res, err);
+  }
+};
+
 // POST /api/sparepart  (form-data: kode, nama_barang, ukuran, gambar[file])
 exports.tambah = async (req, res) => {
   const gambarBaru = alamatGambar(req.file);
