@@ -4,7 +4,13 @@ import { computed, nextTick, onMounted, ref } from "vue";
 import KotakSpek from "../../components/KotakSpek.vue";
 import { API } from "../../api.js";
 import { tampilkanPesan } from "../../utils/pesan.js";
-import { formatPeriode, formatWaktu } from "../../utils/format.js";
+import {
+  formatPeriode,
+  formatWaktu,
+  hariIni,
+  keSenin,
+  tambahHari,
+} from "../../utils/format.js";
 
 const props = defineProps({
   brandId: { type: Number, required: true },
@@ -14,6 +20,7 @@ const props = defineProps({
 const URL_ESTIMASI = "/api/form-estimasi";
 
 const eoSemua = ref(null); // null = belum dimuat
+const filterPeriode = ref("4minggu");
 const eoAktif = ref(null); // estimasi yang sedang dibuka (lengkap dengan produk)
 const eoProdukBrand = ref([]); // semua produk brand ini (supaya PPIC bisa menambah rakit)
 const barisEo = ref([]); // isi tabel detail
@@ -46,6 +53,19 @@ const teksJumlah = computed(() => {
     `${semua.length} estimasi` +
     (perluDicek ? ` · ${perluDicek} perlu dicek` : "")
   );
+});
+
+const eoTampil = computed(() => {
+  const semua = eoSemua.value || [];
+  if (filterPeriode.value === "semua") return semua;
+  // 4 minggu: 2 minggu lalu, minggu ini, dan minggu depan
+  const senin = keSenin(hariIni());
+  const awal = tambahHari(senin, -14);
+  const akhir = tambahHari(senin, 7);
+  return semua.filter((e) => {
+    const periode = String(e.periode).slice(0, 10);
+    return periode >= awal && periode <= akhir;
+  });
 });
 
 // ========== 3. TAMPILAN DETAIL ==========
@@ -268,14 +288,21 @@ onMounted(muatEstimasi);
     <!-- Tampilan 1: daftar estimasi yang sudah dikirim -->
     <div id="eo-daftar" :hidden="!!eoAktif">
       <div class="baris-filter">
+        <select id="eo-filter-periode" v-model="filterPeriode">
+          <option value="4minggu">4 minggu</option>
+          <option value="semua">Semua periode</option>
+        </select>
         <span id="eo-jumlah" class="info-jumlah">{{ teksJumlah }}</span>
       </div>
       <div v-if="eoSemua" id="eo-daftar-estimasi">
         <p v-if="eoSemua.length === 0" class="kosong">
           Belum ada estimasi yang dikirim marketing
         </p>
+        <p v-else-if="eoTampil.length === 0" class="kosong">
+          Tidak ada estimasi dalam 4 minggu ini
+        </p>
         <div
-          v-for="e in eoSemua"
+          v-for="e in eoTampil"
           :key="e.id"
           :class="[
             'kartu-data',

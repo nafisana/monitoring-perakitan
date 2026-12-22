@@ -62,6 +62,10 @@ main.lebar {
   align-items: center;
   margin-bottom: 12px;
 }
+.baris-filter select {
+  width: 180px;
+  margin: 0;
+}
 .baris-filter input[type="date"] {
   width: 170px;
   margin: 0;

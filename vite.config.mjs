@@ -30,6 +30,8 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    // Izinkan dibuka lewat link ngrok
+    allowedHosts: [".ngrok-free.dev"],
     // Saat dev: API dan gambar upload diambil dari server Express
     proxy: {
       "/api": "http://localhost:3000",
