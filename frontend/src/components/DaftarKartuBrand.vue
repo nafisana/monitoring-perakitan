@@ -10,6 +10,7 @@ const props = defineProps({
 });
 
 const semuaBrand = ref([]);
+const sudahDimuat = ref(false); // agar "tidak ditemukan" tidak muncul saat loading
 const kataCari = ref("");
 
 const hasil = computed(() =>
@@ -23,6 +24,7 @@ onMounted(async () => {
     const data = await API.get("/api/brand");
     data.sort((a, b) => a.nama_brand.localeCompare(b.nama_brand));
     semuaBrand.value = data;
+    sudahDimuat.value = true;
   } catch (err) {
     tampilkanPesan(err.message, "error");
   }
@@ -45,10 +47,10 @@ onMounted(async () => {
       placeholder="Cari brand..."
       autocomplete="off"
     />
-    <div id="daftar-brand" class="grid-brand">
-      <p v-if="hasil.length === 0" class="kosong-brand">
-        Brand tidak ditemukan
-      </p>
+    <p v-if="sudahDimuat && hasil.length === 0" class="kosong-brand">
+      Brand tidak ditemukan
+    </p>
+    <div v-else id="daftar-brand" class="grid-brand">
       <!-- Id brand dibawa lewat alamat (?brand=) -->
       <a
         v-for="b in hasil"

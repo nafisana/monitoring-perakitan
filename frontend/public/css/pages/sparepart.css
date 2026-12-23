@@ -183,25 +183,38 @@ a.kotak-gambar:hover img {
   align-items: flex-start;
   gap: 8px;
 }
-.tombol-gambar button {
+/* "Pilih gambar" dan "Hapus gambar": ukuran dan tulisan sama, beda warna saja */
+.tombol-gambar .tombol-garis,
+.tombol-gambar #hapus-gambar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 136px;
+  height: 36px;
   margin: 0;
-}
-/* "Pilih gambar": garis biru, seperti tombol "+ Warna" */
-.tombol-gambar .tombol-garis {
-  display: inline-block;
-  padding: 7px 14px;
+  padding: 0;
   font-size: 14px;
   font-weight: 500;
+  line-height: 1;
   background: #fff;
-  color: var(--biru-tua);
-  border: 1px solid var(--biru-tua);
+  border: 1px solid currentColor;
   border-radius: 6px;
   cursor: pointer;
+}
+.tombol-gambar .tombol-garis {
+  color: var(--biru-tua);
 }
 .tombol-gambar .tombol-garis:hover {
   background: var(--biru-muda);
 }
-.tombol-gambar button[hidden] {
+.tombol-gambar #hapus-gambar {
+  color: var(--merah);
+}
+.tombol-gambar #hapus-gambar:hover {
+  background: var(--merah-muda);
+}
+.tombol-gambar #hapus-gambar[hidden] {
   display: none;
 }
 .info-gambar {

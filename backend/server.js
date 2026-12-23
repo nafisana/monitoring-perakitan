@@ -48,7 +48,8 @@ app.use(
   helmet({
     contentSecurityPolicy: {
       directives: {
-        "img-src": ["'self'", "data:", "blob:"], // blob: untuk pratinjau gambar
+        // blob: untuk pratinjau gambar, res.cloudinary.com untuk gambar sparepart
+        "img-src": ["'self'", "data:", "blob:", "https://res.cloudinary.com"],
         "upgrade-insecure-requests": PAKAI_HTTPS ? [] : null,
       },
     },
@@ -58,7 +59,7 @@ app.use(
 
 app.use(express.json());
 app.use(cookieParser());
-// Tampilan hasil build Vue (npm run build) + gambar upload
+// Tampilan hasil build Vue (npm run build) + gambar lama di uploads/
 app.use(express.static(path.join(__dirname, "../dist")));
 app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 
@@ -104,11 +105,6 @@ app.use(
   monitoringRoutes,
 );
 app.use("/api/kebutuhan", wajibLogin, bolehPeran("perakitan"), kebutuhanRoutes);
-
-// ===== Frontend hasil build (Vite) =====
-const folderDist = path.join(__dirname, "../dist");
-app.use(express.static(folderDist));
-app.get("/", (req, res) => res.redirect("/pages/login.html"));
 
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);

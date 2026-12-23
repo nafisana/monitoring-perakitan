@@ -8,13 +8,20 @@
   text-align: center;
 }
 .dialog-memuat::backdrop {
-  background: rgba(0, 0, 0, 0.04);
+  background: rgba(0, 0, 0, 0.01);
   cursor: progress;
 }
 .dialog-memuat p {
   margin: 12px 0 0;
   font-size: 14px;
   color: var(--teks-redup);
+}
+
+/* Tulisan "tidak ditemukan" / "belum ada" baru tampil setelah loading selesai */
+.sedang-memuat .kosong,
+.sedang-memuat .kosong-brand,
+.sedang-memuat .hasil-kosong {
+  visibility: hidden;
 }
 
 /* Lingkaran berputar */

@@ -27,12 +27,16 @@ function tampilkan() {
 
 export function mulaiMemuat() {
   jumlahProses++;
-  if (jumlahProses === 1) pengatur = setTimeout(tampilkan, JEDA_TAMPIL);
+  if (jumlahProses > 1) return;
+  // Tulisan "tidak ditemukan" disembunyikan dulu (lihat memuat.css)
+  document.body.classList.add("sedang-memuat");
+  pengatur = setTimeout(tampilkan, JEDA_TAMPIL);
 }
 
 export function selesaiMemuat() {
   jumlahProses = Math.max(0, jumlahProses - 1);
   if (jumlahProses > 0) return;
+  document.body.classList.remove("sedang-memuat");
   clearTimeout(pengatur);
   if (dialog?.open) dialog.close();
 }
