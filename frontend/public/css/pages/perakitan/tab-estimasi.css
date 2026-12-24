@@ -15,7 +15,7 @@
 
 /* Kartu yang belum diterima PPIC: garis kiri merah */
 .kartu-estimasi.perlu-dicek {
-  border-left-color: #e03131;
+  border-left: 4px solid #e03131;
 }
 
 /* Teks "· Revisi ke-1" di samping nomor order */
@@ -28,7 +28,7 @@
 .alasan-kartu {
   margin-top: 4px;
   font-size: 13px;
-  color: #666;
+  color: var(--teks-redup);
 }
 
 /* ---------- 2. Lencana & tombol di kanan kepala kartu ---------- */
@@ -105,7 +105,7 @@
 /* Teks petunjuk di atas tabel */
 .petunjuk {
   font-size: 14px;
-  color: #555;
+  color: var(--teks-redup);
   margin: 0 0 12px;
 }
 

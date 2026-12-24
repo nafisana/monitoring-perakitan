@@ -17,13 +17,12 @@ main.lebar > .kartu {
 
 /* Satu kartu data */
 .kartu-data {
-  background: #fff;
+  background: var(--muka);
   border: 1px solid var(--garis);
-  border-left: 5px solid var(--biru-tua);
-  border-radius: 10px;
+  border-radius: 14px;
   padding: 20px 24px;
   margin-top: 20px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px rgba(20, 30, 50, 0.05);
 }
 
 /* Kepala kartu: subjudul + judul di kiri, tombol di kanan */
@@ -61,28 +60,28 @@ main.lebar > .kartu {
   margin: 14px 0 18px;
 }
 .spek-kotak {
-  background: #f5f7fa;
-  border-radius: 6px;
-  padding: 8px 10px;
+  background: var(--latar-abu);
+  border-radius: 9px;
+  padding: 8px 12px;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 .spek-label {
   font-size: 10px;
-  color: #888;
+  color: var(--teks-redup);
   text-transform: uppercase;
   letter-spacing: 0.3px;
 }
 .spek-nilai {
   font-size: 14px;
   font-weight: 600;
-  color: #333;
+  color: var(--teks);
 }
 
 /* Bagian tabel di bawah kartu */
 .bagian-item {
-  border-top: 1px solid #eef1f4;
+  border-top: 1px solid var(--garis);
   padding-top: 14px;
 }
 .kepala-item {
@@ -102,17 +101,15 @@ main.lebar > .kartu {
   font-size: 14px;
 }
 .tabel-item th {
-  font-size: 14px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #444;
-  letter-spacing: 0.4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teks-redup);
 }
 
 .tabel-item th,
 .tabel-item td {
   border: none;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--garis);
   padding: 8px 12px;
 }
 
@@ -150,7 +147,7 @@ button.kecil {
 /* Pemilih dengan pencarian (cari + klik) */
 .hasil-cari {
   border: 1px solid var(--garis);
-  border-radius: 6px;
+  border-radius: 9px;
   margin-top: 4px;
   max-height: 220px;
   overflow-y: auto;
@@ -164,12 +161,12 @@ button.kecil {
   font-size: 14px;
 }
 .hasil-baris:hover {
-  background: #e3f0fc;
+  background: var(--biru-muda);
 }
 .hasil-kosong {
   padding: 8px 12px;
   font-size: 13px;
-  color: #999;
+  color: var(--teks-redup);
   display: block;
 }
 
@@ -187,8 +184,8 @@ button.kecil {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: #e3f0fc;
-  color: #1f3a5f;
+  background: var(--biru-muda);
+  color: var(--biru-tua);
   border-radius: 12px;
   padding: 3px 4px 3px 10px;
   font-size: 12px;
@@ -199,14 +196,14 @@ button.kecil {
   margin: 0;
   padding: 0 6px;
   background: transparent;
-  color: #c62828;
+  color: var(--merah);
   font-weight: bold;
 }
 
 /* Pratinjau kecil di pop up */
 .pratinjau {
   font-size: 14px;
-  color: #555;
+  color: var(--teks-redup);
 }
 
 /* Layar sempit */

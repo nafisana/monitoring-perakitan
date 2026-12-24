@@ -11,9 +11,14 @@ main.sempit {
 }
 .kepala-daftar h1 {
   margin: 0;
-  font-size: 32px;
+  font-size: 24px;
   color: var(--teks);
-  font-weight: 700;
+  font-weight: 600;
+}
+.kepala-daftar button {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
 }
 .kepala-daftar .info-jumlah {
   margin-left: auto;
@@ -21,7 +26,7 @@ main.sempit {
 }
 .info-jumlah {
   font-size: 13px;
-  color: #888;
+  color: var(--teks-redup);
 }
 
 /* Daftar baris */
@@ -35,45 +40,42 @@ main.sempit {
   justify-content: space-between;
   align-items: center;
   padding: 10px 4px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--garis);
   font-size: 15px;
-  color: #333;
+  color: var(--teks);
 }
 .daftar li:last-child {
   border-bottom: none;
 }
 .daftar li:hover {
-  background: #f7f9fb;
+  background: var(--latar-abu);
 }
 .daftar .nomor {
   display: inline-block;
   width: 28px;
-  color: #999;
+  color: var(--teks-redup);
 }
 .daftar button {
   min-width: 70px;
   margin-left: 6px;
 }
 .kosong {
-  color: #999;
+  color: var(--teks-redup);
   text-align: center;
   padding: 16px;
 }
 
 /* Label kode kecil (misalnya kode warna) */
 .kode {
-  background: #e3f0fc;
-  color: #1f3a5f;
-  border-radius: 4px;
-  padding: 1px 8px;
-  margin-left: 8px;
+  color: var(--biru-tua);
+  margin-left: 10px;
   font-size: 12px;
   font-weight: 600;
 }
 
 /* Teks keterangan kecil di bawah judul */
 .keterangan {
-  color: #666;
+  color: var(--teks-redup);
   margin-top: -8px;
   font-size: 14px;
 }

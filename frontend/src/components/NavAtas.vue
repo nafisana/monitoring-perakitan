@@ -1,26 +1,31 @@
-<!-- Menu atas semua halaman: link sesuai peran + menu user (nama, Keluar) -->
+<!-- Kerangka semua halaman: menu samping + bar atas (judul halaman, menu user) -->
 <script setup>
-import { computed, inject, onBeforeUnmount, onMounted, ref } from "vue";
-import { DAFTAR_MENU, NAMA_PERAN, bolehBuka } from "../akses.js";
+import { inject, onBeforeUnmount, onMounted, ref, watchEffect } from "vue";
+import { NAMA_PERAN, cariMenuAktif } from "../akses.js";
+import MenuSamping from "./MenuSamping.vue";
 
 const user = inject("user");
 const kotakTerbuka = ref(false);
 
-// Halaman per brand ikut menandai menu induknya
-const halaman = location.pathname
-  .replace("perakitan-brand.html", "perakitan.html")
-  .replace("form-estimasi-brand.html", "form-estimasi.html");
+// Judul di bar atas: "Database / Brand" atau "Perakitan"
+const { induk, menu } = cariMenuAktif(location.pathname);
+const judul = menu?.label ?? document.title;
 
-const menu = computed(() =>
-  DAFTAR_MENU.filter((m) => bolehBuka(m.href, user.peran)),
+// ========== MENU SAMPING ==========
+// Selalu mulai tertutup, dan tertutup lagi setelah satu halaman dipilih.
+// Layar lebar: menu mendorong halaman. Layar sempit: menu melayang (laci).
+const layarSempit = matchMedia("(max-width: 900px)"); // sama dengan base.css
+const laci = ref(layarSempit.matches);
+const menuTerbuka = ref(false);
+
+const sesuaikanLayar = () => (laci.value = layarSempit.matches);
+
+// Kelas di body: isi halaman bergeser saat menu terbuka (lihat base.css)
+watchEffect(() =>
+  document.body.classList.toggle("menu-terbuka", menuTerbuka.value),
 );
 
-function aktif(href) {
-  return href === "/"
-    ? halaman === "/" || halaman === "/index.html"
-    : halaman === href;
-}
-
+// ========== MENU USER ==========
 async function keluar() {
   await fetch("/api/auth/logout", { method: "POST" });
   location.href = "/pages/login.html";
@@ -29,35 +34,35 @@ async function keluar() {
 // Klik di luar menu user -> kotak tertutup
 const tutupKotak = () => (kotakTerbuka.value = false);
 
-// Tinggi menu disimpan di --tinggi-nav, supaya bar yang menempel (sticky)
-// berhenti tepat di bawah menu, tidak tertutup (menu bisa 2 baris di HP)
-const elNav = ref(null);
-const pantauTinggi = new ResizeObserver(() =>
-  document.documentElement.style.setProperty(
-    "--tinggi-nav",
-    `${elNav.value.offsetHeight}px`,
-  ),
-);
-
 onMounted(() => {
   document.addEventListener("click", tutupKotak);
-  pantauTinggi.observe(elNav.value);
+  layarSempit.addEventListener("change", sesuaikanLayar);
 });
 onBeforeUnmount(() => {
   document.removeEventListener("click", tutupKotak);
-  pantauTinggi.disconnect();
+  layarSempit.removeEventListener("change", sesuaikanLayar);
 });
 </script>
 
 <template>
-  <nav ref="elNav">
-    <a
-      v-for="m in menu"
-      :key="m.href"
-      :href="m.href"
-      :class="{ aktif: aktif(m.href) }"
-      >{{ m.label }}</a
+  <MenuSamping v-if="menuTerbuka" :laci="laci" @tutup="menuTerbuka = false" />
+
+  <header class="bar-atas">
+    <button
+      type="button"
+      class="tombol-ikon"
+      title="Buka / tutup menu"
+      aria-label="Buka atau tutup menu"
+      :aria-expanded="menuTerbuka"
+      @click="menuTerbuka = !menuTerbuka"
     >
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+    </button>
+    <div class="judul-bar">
+      <span v-if="induk">{{ induk.label }} / </span>
+      <strong>{{ judul }}</strong>
+    </div>
+
     <div class="menu-user">
       <button
         type="button"
@@ -67,7 +72,13 @@ onBeforeUnmount(() => {
         <span class="inisial-user">{{
           user.nama.charAt(0).toUpperCase()
         }}</span>
-        <span>{{ user.nama }}</span>
+        <span class="nama-user"
+          >{{ user.nama }}
+          <small>{{ NAMA_PERAN[user.peran] || user.peran }}</small></span
+        >
+        <svg class="panah-user" viewBox="0 0 24 24">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
       </button>
       <div class="kotak-user" :hidden="!kotakTerbuka">
         <div class="kotak-user-info">
@@ -79,5 +90,5 @@ onBeforeUnmount(() => {
         </button>
       </div>
     </div>
-  </nav>
+  </header>
 </template>

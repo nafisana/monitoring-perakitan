@@ -89,7 +89,7 @@
   background: none;
   color: var(--teks-redup);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--sudut-tombol);
 }
 .tabel-item .tombol-ikon:hover {
   background: var(--biru-muda);
@@ -102,7 +102,7 @@
 
 /* Tombol "+ Warna": garis biru, bukan blok biru */
 .kepala-item .tombol-garis {
-  background: #fff;
+  background: var(--muka);
   color: var(--biru-tua);
   border: 1px solid var(--biru-tua);
 }
@@ -121,10 +121,10 @@
   padding: 0;
   font-size: 20px;
   line-height: 1;
-  background: #fff;
-  color: #555;
+  background: var(--muka);
+  color: var(--teks-redup);
   border: 1px solid var(--garis);
-  border-radius: 6px;
+  border-radius: var(--sudut-tombol);
 }
 .aksi-kartu .tombol-menu:hover {
   background: var(--latar-abu);
@@ -138,10 +138,10 @@
   z-index: 50;
   min-width: 160px;
   padding: 4px;
-  background: #fff;
+  background: var(--muka);
   border: 1px solid var(--garis);
   border-radius: 8px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 24px rgba(20, 30, 50, 0.14);
 }
 .daftar-menu[hidden] {
   display: none;
@@ -155,7 +155,7 @@
   text-align: left;
   font-size: 14px;
   background: none;
-  color: #333;
+  color: var(--teks);
   border: none;
   border-radius: 6px;
 }
@@ -183,8 +183,8 @@
   right: 0;
   top: calc(100% + 4px);
   z-index: 20;
-  background: #fff;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  background: var(--muka);
+  box-shadow: 0 8px 24px rgba(20, 30, 50, 0.14);
 }
 .hasil-melayang .hasil-baris {
   display: flex;
@@ -213,7 +213,7 @@
   align-items: center;
   gap: 8px;
   padding: 7px 4px 7px 12px;
-  border-bottom: 1px solid #eef1f4;
+  border-bottom: 1px solid var(--garis);
 }
 .baris-warna-pilih:last-child {
   border-bottom: none;
@@ -240,7 +240,7 @@
   color: var(--teks);
 }
 .baris-warna-pilih .kode-teks {
-  color: #555;
+  color: var(--teks-redup);
 }
 /* Tombol × kecil abu-abu, merah saat disorot */
 .baris-warna-pilih button {
@@ -276,7 +276,7 @@
   gap: 8px;
   min-height: 40px;
   padding: 6px 6px 6px 12px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--garis);
   border-radius: 6px;
   background: var(--latar);
   font-weight: 600;

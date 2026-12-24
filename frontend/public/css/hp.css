@@ -27,27 +27,17 @@
     padding: 12px;
   }
 
-  /* ---------- 2. Navbar ---------- */
-  /* Menu rata kiri dan turun baris, menu user tetap di ujung */
-  nav {
-    justify-content: flex-start;
-    padding: 6px 8px;
-    gap: 2px;
-  }
-  nav a {
-    font-size: 13px;
-    padding: 6px 8px;
-  }
-  .menu-user {
-    margin-left: auto;
+  /* ---------- 2. Bar atas ---------- */
+  .bar-atas {
+    padding: 0 12px;
   }
   /* Di HP cukup lingkaran inisial, nama disembunyikan */
   .tombol-user {
     padding: 2px;
-    font-size: 0;
   }
-  .inisial-user {
-    font-size: 14px;
+  .nama-user,
+  .menu-user .panah-user {
+    display: none;
   }
 
   /* ---------- 3. Judul & kepala ---------- */

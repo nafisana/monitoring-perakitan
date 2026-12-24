@@ -57,7 +57,7 @@ main.lebar {
 /* Kalimat petunjuk di atas tabel */
 .petunjuk {
   font-size: 14px;
-  color: #555;
+  color: var(--teks-redup);
   margin: 0 0 12px;
 }
 

@@ -7,24 +7,24 @@
   white-space: nowrap;
 }
 
-/* Pilihan Penerimaan / Penggunaan: dua tombol menyatu, gaya netral */
+/* Pilihan Penerimaan / Penggunaan: dua tombol dalam satu bingkai */
 .km-jenis {
   display: flex;
-  border: 1px solid #adb5bd;
-  border-radius: 4px;
-  overflow: hidden;
+  gap: 2px;
+  height: 40px;
+  padding: 3px;
+  border: 1px solid var(--garis);
+  border-radius: var(--sudut-tombol);
+  background: var(--muka);
 }
 .km-jenis button {
-  border-radius: 0;
-  background: #fff;
-  color: #333;
-  padding: 7px 16px;
-}
-.km-jenis button + button {
-  border-left: 1px solid #adb5bd;
+  height: 100%;
+  padding: 0 16px;
+  border-radius: var(--sudut-tombol);
+  background: none;
+  color: var(--teks-redup);
 }
 .km-jenis button.aktif {
-  background: #495057;
   color: #fff;
 }
 
@@ -33,7 +33,7 @@
 }
 
 /* ================= GRID KELUAR MASUK (gaya spreadsheet) =================
-   - sel rapat 64 × 28 px (muat angka 6 digit), input tanpa kotak (cukup garis tabel tipis)
+   - sel rapat 64 × 31 px (muat angka 6 digit), input tanpa kotak (cukup garis tabel tipis)
    - garis tebal pemisah antar hari
    - judul (2 baris) membeku di atas, Kode + Nama membeku di kiri */
 
@@ -49,33 +49,27 @@
 .tabel-km th,
 .tabel-km td {
   border: none;
-  border-right: 1px solid #dde3ec;
-  border-bottom: 1px solid #dde3ec;
-  background: #fff;
+  border-right: 1px solid var(--garis);
+  border-bottom: 1px solid var(--garis);
+  background: var(--muka);
   white-space: nowrap;
   text-align: center;
   vertical-align: middle;
 }
-.tabel-km tr > :first-child {
-  border-left: 1px solid #dde3ec;
-}
 
 /* ---------- Judul ---------- */
 .tabel-km th {
-  background: #e9eef5;
-  color: #444;
-  font-weight: 700;
-  text-transform: uppercase;
+  background: var(--latar-abu);
+  color: var(--teks-redup);
+  font-size: 12px;
+  font-weight: 600;
   padding: 0 6px;
-  height: 28px;
+  height: 30px;
   box-sizing: border-box;
-}
-.tabel-km thead tr:first-child th {
-  border-top: 1px solid #dde3ec;
 }
 .tabel-km th.km-shift {
   font-weight: 600;
-  color: #666;
+  color: var(--teks-redup);
 }
 
 /* Freeze judul: baris hari di top 0, baris P/S/M tepat di bawahnya */
@@ -85,7 +79,7 @@
   z-index: 2;
 }
 .tabel-beku .tabel-km thead tr:nth-child(2) th {
-  top: 28px;
+  top: 30px;
 }
 
 /* ---------- Kolom Kode & Nama (membeku di kiri) ---------- */
@@ -110,7 +104,7 @@
   text-align: left;
   overflow: hidden;
   text-overflow: ellipsis; /* nama panjang dipotong "..." */
-  box-shadow: 2px 0 0 #c5cfdd; /* garis batas kolom beku */
+  box-shadow: 1px 0 0 #c5cedb; /* garis batas kolom beku */
 }
 /* Pojok kiri atas di atas segalanya */
 .tabel-beku .tabel-km thead th.km-kode,
@@ -124,7 +118,7 @@
 
 /* ---------- Sel angka ---------- */
 .tabel-km td {
-  height: 28px;
+  height: 31px;
   padding: 0;
 }
 .tabel-km td.km-sel {
@@ -138,7 +132,7 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  height: 27px;
+  height: 30px;
   margin: 0;
   padding: 0 2px;
   border: none;
@@ -157,9 +151,9 @@
 }
 /* Sel yang sedang diisi: garis biru di dalam sel */
 .tabel-km input.input-km:focus {
-  outline: 2px solid #1c7ed6;
+  outline: 2px solid var(--biru);
   outline-offset: -2px;
-  background: #fff;
+  background: var(--muka);
 }
 /* Angka yang diubah tapi belum disimpan */
 .tabel-km input.input-km.diubah {
@@ -168,7 +162,7 @@
 
 /* Pemisah antar hari */
 .tabel-km .awal-hari {
-  border-left: 2px solid #b4c0d1;
+  border-left: 1px solid #c5cedb;
 }
 
 /* Kolom total */
@@ -180,7 +174,7 @@
 
 /* Baris disorot saat kursor lewat */
 .tabel-km tbody tr:hover td {
-  background: #f4f7fb;
+  background: var(--latar-abu);
 }
 .tabel-km tbody tr:hover td input.input-km:not(.diubah) {
   background: transparent;
@@ -191,25 +185,28 @@
   font-size: 10px;
   font-weight: 500;
   text-transform: none;
-  color: #888;
+  color: var(--teks-redup);
 }
 
 /* Tombol minggu ‹ › kecil */
 #km-minggu-lalu,
 #km-minggu-depan {
   min-width: 0;
+  width: 40px;
   margin: 0;
-  padding: 6px 12px;
+  padding: 0;
+  border: 1px solid var(--garis);
+  background: var(--muka);
 }
 
 /* ============ TANDA PENERIMAAN / PENGGUNAAN ============
    Penerimaan = sage, Penggunaan = terracotta.
    Dipakai di tombol aktif dan kepala tabel. */
 .km-mode-terima .km-jenis button.aktif {
-  background: #5f7d63;
+  background: #4f7a5b;
 }
 .km-mode-terima .tabel-km th {
-  background: #e8efe8;
+  background: #eaf0ec;
   color: #44594a;
 }
 

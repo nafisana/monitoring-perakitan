@@ -1,15 +1,17 @@
 /* Pop up pesan Berhasil / Gagal */
 .dialog-pesan {
   border: none;
-  border-radius: 8px;
+  border-radius: 14px;
   padding: 28px 32px 24px;
+  background: var(--muka);
+  color: var(--teks);
   width: 340px;
   max-width: 90vw;
   text-align: center;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 12px 36px rgba(20, 30, 50, 0.22);
 }
 .dialog-pesan::backdrop {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(17, 26, 43, 0.5);
 }
 .dialog-ikon {
   width: 48px;
@@ -22,10 +24,10 @@
   color: #fff;
 }
 .dialog-sukses .dialog-ikon {
-  background: #2e7d32;
+  background: var(--hijau);
 }
 .dialog-error .dialog-ikon {
-  background: #c62828;
+  background: var(--merah);
 }
 .dialog-pesan h3 {
   margin: 0 0 8px;
@@ -34,7 +36,7 @@
 .dialog-pesan p {
   margin: 0 0 20px;
   font-size: 14px;
-  color: #555;
+  color: var(--teks-redup);
 }
 .dialog-pesan button {
   min-width: 100px;

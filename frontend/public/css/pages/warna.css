@@ -7,7 +7,7 @@ main.lebar {
   margin: 0 auto;
 }
 
-/* Gaya tabel seperti Monitoring: tanpa garis tegak, judul huruf besar */
+/* Tabel tanpa garis tegak */
 .tabel-warna {
   width: 100%;
   border-collapse: collapse;
@@ -15,15 +15,14 @@ main.lebar {
 .tabel-warna th,
 .tabel-warna td {
   border: none;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--garis);
   padding: 10px 12px;
   vertical-align: middle;
 }
 .tabel-warna th {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-  color: #444;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teks-redup);
 }
 
 /* No, Kode Warna, Kode Masterbatch, Aksi rata tengah */

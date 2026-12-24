@@ -2,15 +2,16 @@
    Halaman Perakitan per brand (tab)
    ============================================ */
 
+/* Selebar layar, supaya tabel Keluar Masuk Casing muat lebih banyak hari */
 main.lebar {
-  max-width: 1300px;
+  max-width: none;
 }
 
 /* Link kembali ke daftar brand */
 .link-kembali {
   display: inline-block;
   margin-bottom: 6px;
-  color: #2f6db5;
+  color: var(--biru);
   text-decoration: none;
   font-size: 14px;
 }
@@ -23,28 +24,30 @@ main.lebar {
   display: flex;
   gap: 4px;
   margin: 16px 0 20px;
-  border-bottom: 2px solid var(--garis);
+  border-bottom: 1px solid var(--garis);
 }
 
 .tab-bar .tab {
-  margin: 0 0 -2px;
+  margin: 0 0 -1px;
   padding: 10px 18px;
   border: none;
   border-bottom: 2px solid transparent;
   border-radius: 0;
   background: none;
-  color: #666;
-  font-weight: 600;
+  color: var(--teks-redup);
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .tab-bar .tab:hover {
-  color: #2f6db5;
+  color: var(--biru);
 }
 
 .tab-bar .tab.aktif {
-  color: #2f6db5;
-  border-bottom-color: #2f6db5;
+  color: var(--biru);
+  border-bottom-color: var(--biru);
+  font-weight: 600;
 }
 
 /* Hanya tab aktif yang tampil */
@@ -74,8 +77,13 @@ main.lebar {
   flex: 1;
   margin: 0;
 }
+.baris-filter button {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+}
 .teks-periode {
   min-width: 150px;
-  color: #555;
+  color: var(--teks-redup);
   font-weight: 600;
 }

@@ -1,11 +1,22 @@
 /* Isian form */
 input,
 select {
-  height: 38px;
-  padding: 6px 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  height: 40px;
+  padding: 6px 12px;
+  border: 1px solid #cdd5df;
+  border-radius: 9px;
+  background-color: var(--muka);
+  color: var(--teks);
   font-family: inherit;
+}
+/* Isian yang sedang dipakai: garis biru */
+input:focus,
+select:focus {
+  outline: 2px solid var(--biru);
+  outline-offset: -1px;
+}
+input::placeholder {
+  color: var(--teks-redup);
 }
 
 /* Satu isian = label di atas + input di bawah */
@@ -28,6 +39,15 @@ select {
   width: 100%;
   margin: 12px 0 4px;
 }
+/* Ikon kaca pembesar di kiri kotak pencarian */
+.input-cari,
+.baris-filter input[type="search"] {
+  padding-left: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6b7a' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.8-3.8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 13px center;
+  background-size: 17px;
+}
 
 /* Form satu baris: input + tombol (dipakai halaman Brand lama) */
 .form-baris {
@@ -40,7 +60,7 @@ select {
   margin-bottom: 0;
 }
 .form-baris button {
-  height: 38px;
+  height: 40px;
   padding: 0 16px;
 }
 
@@ -48,7 +68,6 @@ select {
 select {
   appearance: none;
   -webkit-appearance: none;
-  background-color: #fff;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23555' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 16px center; /* jarak panah dari garis kanan */

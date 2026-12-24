@@ -13,7 +13,7 @@ main.lebar {
 .link-kembali {
   display: inline-block;
   margin-bottom: 6px;
-  color: #2f6db5;
+  color: var(--biru);
   text-decoration: none;
   font-size: 14px;
 }
@@ -50,7 +50,6 @@ main.lebar {
 /* Kartu form yang sudah digantikan revisi: pudar */
 .kartu-estimasi.digantikan {
   opacity: 0.6;
-  border-left-color: #adb5bd;
 }
 
 /* Teks "· Revisi ke-1" di samping nomor order */
@@ -63,7 +62,7 @@ main.lebar {
 .alasan-kartu {
   margin-top: 4px;
   font-size: 13px;
-  color: #666;
+  color: var(--teks-redup);
 }
 
 /* ---------- 3. Lencana status & tombol di kanan kartu ---------- */
@@ -111,13 +110,8 @@ main.lebar {
 }
 
 /* Tombol "Buat Revisi" */
-#tombol-revisi {
-  background: #1971c2;
-  color: var(--biru-muda);
-  border: none;
-}
 #tombol-revisi:hover {
-  background: #1c7ed6;
+  background: var(--biru-tua);
 }
 
 /* ---------- 4. Halaman detail ---------- */
@@ -220,7 +214,7 @@ td .qty-sebelumnya {
 /* Teks penjelasan di atas isian alasan */
 .teks-modal {
   font-size: 14px;
-  color: #555;
+  color: var(--teks-redup);
   margin: 0 0 12px;
 }
 /* Kotak isian alasan revisi */
@@ -228,7 +222,7 @@ td .qty-sebelumnya {
   width: 100%;
   font: inherit;
   padding: 8px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--garis);
   border-radius: 6px;
   resize: vertical;
 }

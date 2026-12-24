@@ -1,67 +1,193 @@
 /* ---------- 1. Warna dasar (dipakai semua halaman) ---------- */
 :root {
-  --biru: #228be6; /* biru utama (navbar, tombol) */
-  --biru-tua: #1864ab; /* judul, link, teks penting */
-  --biru-muda: #e7f5ff; /* latar sorotan biru */
+  --biru: #2563eb; /* biru utama (tombol, link, tab) */
+  --biru-tua: #1d4fd0; /* kode barang, tombol saat disorot */
+  --biru-muda: #e3ebfd; /* latar sorotan biru */
   --merah: #c92a2a; /* error, hapus, kurang */
   --merah-muda: #fff5f5; /* latar sorotan merah */
   --hijau: #2b8a3e; /* berhasil, cukup */
-  --teks: #222; /* teks utama */
-  --teks-redup: #868e96; /* teks keterangan */
-  --garis: #dde3ea; /* garis dan border */
-  --latar: #f8f9fa; /* latar halaman */
-  --latar-abu: #f1f3f5; /* latar abu kepala tabel */
+  --teks: #1c2534; /* teks utama */
+  --teks-redup: #5f6b7a; /* teks keterangan */
+  --garis: #dfe4eb; /* garis dan border */
+  --latar: #edf0f5; /* latar halaman */
+  --latar-abu: #e9eef5; /* latar abu kepala tabel */
+  --muka: #fbfcfe; /* kartu, tabel, isian, pop up (bukan putih murni) */
+  --menu: #111a2b; /* latar menu samping */
+
+  --sudut-tombol: 4px; /* lengkung sudut semua tombol */
+
+  --tinggi-nav: 60px; /* tinggi bar atas (dipakai juga bar yang menempel) */
+  --lebar-menu: 248px; /* lebar menu samping */
 }
 
 * {
   box-sizing: border-box;
 }
 body {
-  font-family: "Open Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   margin: 0;
   background: var(--latar);
   color: var(--teks);
 }
 
-/* ---------- 2. Navbar ---------- */
-/* Menu atas: rata kanan, menempel di atas saat di-scroll,
-   turun ke baris berikutnya kalau tidak muat */
-nav {
-  background: var(--biru);
+/* ---------- 2. Bar atas ---------- */
+/* Tipis dan menempel di atas saat di-scroll: tombol menu, judul, menu user */
+.bar-atas {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
   align-items: center;
-  gap: 4px;
-  padding: 6px 20px;
+  gap: 12px;
+  height: var(--tinggi-nav);
+  padding: 0 24px 0 20px;
+  background: var(--muka);
+  border-bottom: 1px solid var(--garis);
   position: sticky;
   top: 0;
   z-index: 100;
 }
-nav a {
-  color: #fff;
-  text-decoration: none;
+.judul-bar {
   font-size: 14px;
-  padding: 6px 12px;
-  border-radius: 8px;
+  color: var(--teks-redup);
 }
-nav a:hover {
-  background: rgba(0, 0, 0, 0.08);
-}
-/* Menu halaman yang sedang dibuka */
-nav a.aktif {
-  background: rgba(0, 0, 0, 0.18);
+.judul-bar strong {
+  font-weight: 600;
+  color: var(--teks);
 }
 
-/* ---------- 3. Isi halaman ---------- */
+/* Tombol ☰ di bar atas */
+.bar-atas .tombol-ikon {
+  display: flex;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--garis);
+  border-radius: var(--sudut-tombol);
+  background: var(--latar);
+  color: var(--teks);
+}
+.bar-atas .tombol-ikon:hover {
+  background: var(--garis);
+}
+.bar-atas svg,
+.menu-samping svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- 3. Menu samping ---------- */
+/* Terbuka: menempel di kiri dan isi halaman bergeser selebar menu */
+.menu-samping {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 300;
+  width: var(--lebar-menu);
+  overflow-y: auto;
+  background: var(--menu);
+}
+body.menu-terbuka {
+  padding-left: var(--lebar-menu);
+}
+.kepala-menu {
+  display: flex;
+  align-items: center;
+  height: var(--tinggi-nav);
+  padding: 0 22px; /* sejajar dengan tulisan menu */
+  color: #fff;
+  font-size: 18px;
+}
+
+/* Satu baris menu */
+.isi-menu {
+  padding: 12px;
+}
+.baris-menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 42px;
+  margin: 0 0 3px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  color: #c3ccd9;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+.baris-menu:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+/* Menu halaman yang sedang dibuka */
+.baris-menu.aktif {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Dropdown: panah berputar ke bawah saat terbuka, isinya menjorok ke dalam */
+.baris-menu.terbuka {
+  color: #fff;
+}
+.baris-menu.terbuka svg {
+  transform: rotate(90deg);
+}
+.anak-menu {
+  margin-bottom: 4px;
+  padding-left: 20px;
+}
+.anak-menu .baris-menu {
+  height: 38px;
+}
+
+/* Layar sempit (HP, tablet): menu melayang di atas halaman yang digelapkan.
+   Batas 900px sama dengan NavAtas.vue */
+@media (max-width: 900px) {
+  body.menu-terbuka {
+    padding-left: 0;
+    overflow: hidden;
+  }
+  .menu-samping {
+    width: 272px;
+    max-width: 85vw;
+  }
+  .tirai-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 290;
+    background: rgba(0, 0, 0, 0.45);
+  }
+  .tutup-menu {
+    display: flex;
+    margin: 0 -8px 0 auto;
+    padding: 8px;
+    background: none;
+    color: #c3ccd9;
+  }
+  .baris-menu,
+  .anak-menu .baris-menu {
+    height: 44px;
+    font-size: 15px;
+  }
+}
+
+/* ---------- 4. Isi halaman ---------- */
 main {
-  padding: 20px;
+  padding: 24px;
 }
 /* Kartu putih pembungkus isi; tidak boleh melebar keluar layar */
 .kartu {
-  background: #fff;
-  padding: 16px;
-  border-radius: 6px;
+  background: var(--muka);
+  padding: 20px;
+  border-radius: 14px;
   margin-bottom: 16px;
 }
 main .kartu,
@@ -75,18 +201,19 @@ main .kartu,
   gap: 12px;
 }
 
-/* ---------- 4. Tabel ---------- */
+/* ---------- 5. Tabel ---------- */
 /* Pembungkus tabel (div.gulir-tabel): hanya tabel yang bisa digeser */
 .gulir-tabel {
   overflow-x: auto;
   max-width: 100%;
+  border-radius: 10px;
 }
 /* Lebar minimal tabel, supaya kolomnya tidak terjepit */
 .tabel-item {
   min-width: 900px;
 }
 
-/* ---------- 5. Tombol & lencana ---------- */
+/* ---------- 6. Tombol & lencana ---------- */
 /* Tulisan tidak dipecah jadi dua baris */
 button,
 .lencana-status,
@@ -96,40 +223,57 @@ button,
   white-space: nowrap;
 }
 
-/* ---------- 6. Menu user (kanan navbar) ---------- */
+/* ---------- 7. Menu user (kanan bar atas) ---------- */
 .menu-user {
   position: relative;
-  margin-left: 12px;
+  margin-left: auto;
 }
 
-/* Tombol: lingkaran inisial + nama */
+/* Tombol: lingkaran inisial, nama + peran, panah */
 .tombol-user {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
-  padding: 4px 10px 4px 4px;
+  padding: 5px 8px;
   border: none;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.15);
-  color: #fff;
+  border-radius: var(--sudut-tombol);
+  background: none;
+  color: var(--teks);
   font: inherit;
   font-size: 14px;
   cursor: pointer;
 }
 .tombol-user:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: var(--latar-abu);
 }
 .inisial-user {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: #fff;
-  color: var(--biru);
-  font-weight: 700;
+  background: var(--biru);
+  color: #fff;
+  font-weight: 600;
+}
+.nama-user {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+}
+.nama-user small {
+  color: var(--teks-redup);
+  font-size: 12px;
+  font-weight: 400;
+}
+.menu-user .panah-user {
+  width: 16px;
+  height: 16px;
+  color: var(--teks-redup);
 }
 
 /* Kotak turun: nama, peran, tombol Keluar */
@@ -139,9 +283,9 @@ button,
   top: calc(100% + 8px);
   min-width: 180px;
   padding: 12px;
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  background: var(--muka);
+  box-shadow: 0 8px 24px rgba(20, 30, 50, 0.14);
   z-index: 200;
 }
 .kotak-user[hidden] {
@@ -153,7 +297,7 @@ button,
   gap: 2px;
   padding-bottom: 10px;
   margin-bottom: 10px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--garis);
   color: var(--teks);
   font-size: 14px;
 }
@@ -172,7 +316,7 @@ button,
   background: #ffe3e3;
 }
 
-/* ---------- 7. Selain admin: data master hanya bisa dilihat ----------
+/* ---------- 8. Selain admin: data master hanya bisa dilihat ----------
    Tombol tambah, ubah, hapus, dan simpan disembunyikan.
    Server juga menolak perubahan, jadi ini hanya untuk tampilan. */
 body.hanya-lihat .kepala-daftar button,

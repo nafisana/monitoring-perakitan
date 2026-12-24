@@ -44,5 +44,5 @@ main.lebar {
 .tabel-kebutuhan tfoot td {
   font-weight: 700;
   border-top: 2px solid var(--garis);
-  background: #f5f7fa;
+  background: var(--latar-abu);
 }

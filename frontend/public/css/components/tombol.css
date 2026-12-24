@@ -2,20 +2,21 @@
 button {
   cursor: pointer;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--sudut-tombol);
   padding: 6px 14px;
   font-family: inherit;
-  background: var(--biru-tua); /* warna tombol utama (Tambah, Ubah, Simpan) */
-  color: var(--biru-muda); /* warna teks tombol */
+  font-weight: 500;
+  background: var(--biru); /* warna tombol utama (Tambah, Ubah, Simpan) */
+  color: #fff; /* warna teks tombol */
 }
 button.terima {
-  background: #2e7d32;
+  background: var(--hijau);
 }
 button.tolak {
   background: #e03131;
-  color: #ffe3e3;
+  color: #fff;
 } /* Hapus */
 button.sekunder {
-  background: #e0e0e0;
-  color: #333;
+  background: #dbe1ea;
+  color: var(--teks);
 } /* Batal */

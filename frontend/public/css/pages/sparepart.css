@@ -34,34 +34,34 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--muka);
   border: 1px solid var(--garis);
-  border-top: 4px solid var(--biru-tua);
-  border-radius: 10px;
+  border-radius: 14px;
   overflow: visible;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  padding: 8px;
+  box-shadow: 0 1px 3px rgba(20, 30, 50, 0.05);
 }
 
 /* Teks di bawah gambar */
 .info-sparepart {
-  padding: 10px 12px 12px;
+  padding: 12px 6px 6px;
 }
 .kode-sparepart {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--biru-tua);
 }
 .nama-sparepart {
-  margin-top: 2px;
+  margin-top: 4px;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--teks);
   word-break: break-word;
 }
 .ukuran-sparepart {
   margin-top: 4px;
   font-size: 13px;
-  color: #666;
+  color: var(--teks-redup);
 }
 
 /* ---------- 3. Kotak gambar ---------- */
@@ -71,8 +71,7 @@
   height: auto;
   aspect-ratio: 1 / 1;
   border: none;
-  border-bottom: 1px solid #eef1f4;
-  border-radius: 6px 6px 0 0;
+  border-radius: 9px;
 }
 /* Di pop up: kotak kecil */
 .kotak-gambar {
@@ -83,7 +82,7 @@
   width: 110px;
   height: 110px;
   overflow: hidden;
-  background: #f5f7fa;
+  background: var(--latar-abu);
   border: 1px solid var(--garis);
   border-radius: 8px;
 }
@@ -100,7 +99,7 @@ a.kotak-gambar:hover img {
   display: flex;
   width: 40%;
   max-width: 64px;
-  color: #ced4da;
+  color: #b2bdcb;
 }
 .tanpa-gambar svg {
   width: 100%;
@@ -110,8 +109,8 @@ a.kotak-gambar:hover img {
 /* Menu ⋯ melayang di pojok kanan atas gambar */
 .kartu-sparepart .aksi-kartu {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 14px;
+  right: 14px;
 }
 
 /* ---------- 4. Menu "⋯" di kanan atas kartu (sama seperti Casing) ---------- */
@@ -125,10 +124,10 @@ a.kotak-gambar:hover img {
   padding: 0;
   font-size: 20px;
   line-height: 1;
-  background: #fff;
-  color: #555;
+  background: var(--muka);
+  color: var(--teks-redup);
   border: 1px solid var(--garis);
-  border-radius: 6px;
+  border-radius: var(--sudut-tombol);
 }
 .aksi-kartu .tombol-menu:hover {
   background: var(--latar-abu);
@@ -140,10 +139,10 @@ a.kotak-gambar:hover img {
   z-index: 50;
   min-width: 170px;
   padding: 4px;
-  background: #fff;
+  background: var(--muka);
   border: 1px solid var(--garis);
   border-radius: 8px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 24px rgba(20, 30, 50, 0.14);
 }
 .daftar-menu[hidden] {
   display: none;
@@ -157,7 +156,7 @@ a.kotak-gambar:hover img {
   text-align: left;
   font-size: 14px;
   background: none;
-  color: #333;
+  color: var(--teks);
   border: none;
   border-radius: 6px;
 }
@@ -197,9 +196,9 @@ a.kotak-gambar:hover img {
   font-size: 14px;
   font-weight: 500;
   line-height: 1;
-  background: #fff;
+  background: var(--muka);
   border: 1px solid currentColor;
-  border-radius: 6px;
+  border-radius: var(--sudut-tombol);
   cursor: pointer;
 }
 .tombol-gambar .tombol-garis {

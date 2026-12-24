@@ -2,16 +2,16 @@
 table {
   width: 100%;
   border-collapse: collapse;
-  background: #fff;
+  background: var(--muka);
 }
 th,
 td {
-  border: 1px solid #ccc;
+  border: 1px solid var(--garis);
   padding: 6px 10px;
   text-align: left;
 }
 th {
-  background: #e8edf3;
+  background: var(--latar-abu);
 }
 td.angka {
   text-align: right;
