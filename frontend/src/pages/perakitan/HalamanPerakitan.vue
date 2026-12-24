@@ -7,6 +7,6 @@ import DaftarKartuBrand from "../../components/DaftarKartuBrand.vue";
 <template>
   <NavAtas />
   <main class="lebar">
-    <DaftarKartuBrand judul="Perakitan" tujuan="/pages/perakitan-brand.html" />
+    <DaftarKartuBrand tujuan="/pages/perakitan-brand.html" />
   </main>
 </template>

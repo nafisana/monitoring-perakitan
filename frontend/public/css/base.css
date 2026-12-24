@@ -10,7 +10,8 @@
   --teks-redup: #5f6b7a; /* teks keterangan */
   --garis: #dfe4eb; /* garis dan border */
   --latar: #edf0f5; /* latar halaman */
-  --latar-abu: #e9eef5; /* latar abu kepala tabel */
+  --latar-abu: #e9eef5; /* latar abu kotak info, baris saat disorot */
+  --kepala-tabel: #e9eef5; /* latar kepala semua tabel */
   --muka: #fbfcfe; /* kartu, tabel, isian, pop up (bukan putih murni) */
   --menu: #111a2b; /* latar menu samping */
 
@@ -206,7 +207,6 @@ main .kartu,
 .gulir-tabel {
   overflow-x: auto;
   max-width: 100%;
-  border-radius: 10px;
 }
 /* Lebar minimal tabel, supaya kolomnya tidak terjepit */
 .tabel-item {
@@ -320,6 +320,7 @@ button,
    Tombol tambah, ubah, hapus, dan simpan disembunyikan.
    Server juga menolak perubahan, jadi ini hanya untuk tampilan. */
 body.hanya-lihat .kepala-daftar button,
+body.hanya-lihat .baris-filter button,
 body.hanya-lihat .aksi-item,
 body.hanya-lihat .aksi-kartu button,
 body.hanya-lihat .daftar button,

@@ -7,9 +7,6 @@ import DaftarKartuBrand from "../../components/DaftarKartuBrand.vue";
 <template>
   <NavAtas />
   <main class="lebar">
-    <DaftarKartuBrand
-      judul="Form Estimasi"
-      tujuan="/pages/form-estimasi-brand.html"
-    />
+    <DaftarKartuBrand tujuan="/pages/form-estimasi-brand.html" />
   </main>
 </template>

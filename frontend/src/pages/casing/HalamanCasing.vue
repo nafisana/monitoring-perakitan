@@ -318,12 +318,6 @@ onMounted(muatData);
   <NavAtas />
   <main class="lebar">
     <div class="kartu">
-      <div class="kepala-daftar">
-        <h1>Casing</h1>
-        <span class="info-jumlah">{{ semuaCasing.length }} casing</span>
-        <button @click="bukaModalCasing()">+ Tambah Casing</button>
-      </div>
-
       <div class="baris-filter">
         <select id="filter-brand" v-model="filterBrand">
           <option value="">Semua brand</option>
@@ -338,6 +332,7 @@ onMounted(muatData);
           class="input-cari"
           placeholder="Cari no seri, nama casing, atau kode item..."
         />
+        <button @click="bukaModalCasing()">+ Tambah Casing</button>
       </div>
 
       <div id="daftar-casing">
@@ -391,7 +386,7 @@ onMounted(muatData);
               :nilai="keAngka(c.berat_pcs)"
               satuan=" g"
             />
-            <KotakSpek label="SECONDARY PROCESS" :nilai="c.sablon_cat_uv" />
+            <KotakSpek label="Sablon / cat / UV" :nilai="c.sablon_cat_uv" />
           </div>
 
           <div class="bagian-item">
@@ -535,7 +530,7 @@ onMounted(muatData);
           />
         </div>
         <div class="field">
-          <label for="sablon">SECONDARY PROCESS</label>
+          <label for="sablon">Sablon / cat / UV</label>
           <input
             id="sablon"
             v-model="isianCasing.sablon_cat_uv"
@@ -600,8 +595,9 @@ onMounted(muatData);
                 :key="w.id"
                 class="baris-warna-pilih"
               >
-                <span class="nama-warna">{{ w.warna }}</span
-                ><span class="kode-teks">{{ w.kode_warna }}</span
+                <span class="nama-warna">{{ w.warna }}</span><span
+                  class="kode-teks"
+                  >{{ w.kode_warna }}</span
                 ><span class="kode-teks">{{ w.kode_masterbatch || "-" }}</span
                 ><button
                   type="button"

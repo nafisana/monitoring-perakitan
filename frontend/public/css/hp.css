@@ -59,7 +59,8 @@
   }
 
   /* ---------- 4. Baris filter (select, tanggal, cari) ---------- */
-  /* Turun ke bawah, masing-masing selebar layar */
+  /* Turun ke bawah, masing-masing selebar layar.
+     Tombol tambah di baris terakhir */
   .baris-filter {
     flex-wrap: wrap;
   }

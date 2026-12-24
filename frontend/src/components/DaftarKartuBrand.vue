@@ -5,7 +5,6 @@ import { API } from "../api.js";
 import { tampilkanPesan } from "../utils/pesan.js";
 
 const props = defineProps({
-  judul: { type: String, required: true },
   tujuan: { type: String, required: true }, // halaman yang dibuka saat kartu diklik
 });
 
@@ -33,20 +32,16 @@ onMounted(async () => {
 
 <template>
   <div class="kartu">
-    <div class="kepala-daftar">
-      <h1>{{ judul }}</h1>
-      <span id="jumlah-brand" class="info-jumlah"
-        >{{ hasil.length }} brand</span
-      >
+    <div class="baris-filter">
+      <input
+        id="cari-brand"
+        v-model="kataCari"
+        type="search"
+        class="input-cari"
+        placeholder="Cari brand..."
+        autocomplete="off"
+      />
     </div>
-    <input
-      id="cari-brand"
-      v-model="kataCari"
-      type="search"
-      class="input-cari"
-      placeholder="Cari brand..."
-      autocomplete="off"
-    />
     <p v-if="sudahDimuat && hasil.length === 0" class="kosong-brand">
       Brand tidak ditemukan
     </p>

@@ -89,7 +89,7 @@ td.minus {
   max-height: calc(100vh - 230px);
   overflow: auto;
   border: 1px solid var(--garis);
-  border-radius: 12px;
+  border-radius: 0 0 12px 12px; /* sudut judul tabel siku */
 }
 /* bungkus .gulir-tabel di dalam .tabel-beku tidak boleh memotong */
 .tabel-beku .gulir-tabel {

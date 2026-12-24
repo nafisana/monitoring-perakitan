@@ -2,7 +2,6 @@
 <script setup>
 import { computed, nextTick, onMounted, ref } from "vue";
 import NavAtas from "../../components/NavAtas.vue";
-import KotakSpek from "../../components/KotakSpek.vue";
 import { API } from "../../api.js";
 import { konfirmasi, tampilkanPesan } from "../../utils/pesan.js";
 
@@ -87,9 +86,9 @@ function sparepartProduk(p) {
   return sparepartPerProduk.value[p.id] || [];
 }
 
-// "BAUT M5" + ukuran "5 MM" -> "BAUT M5 · 5 MM"
+// "BAUT M5" + ukuran "5 MM" -> "BAUT M5 5 MM"
 function namaSparepart(s) {
-  return s.ukuran ? `${s.nama_barang} · ${s.ukuran}` : s.nama_barang;
+  return s.ukuran ? `${s.nama_barang} ${s.ukuran}` : s.nama_barang;
 }
 
 // Urutkan daftar sparepart A–Z berdasarkan nama barang
@@ -448,12 +447,6 @@ onMounted(muatData);
   <main class="lebar">
     <!-- ===== Tampilan 1: daftar produk ===== -->
     <div id="produk-daftar" class="kartu" :hidden="tampilForm">
-      <div class="kepala-daftar">
-        <h1>Produk</h1>
-        <span class="info-jumlah">{{ semuaProduk.length }} produk</span>
-        <button @click="bukaForm()">+ Tambah Produk</button>
-      </div>
-
       <div class="baris-filter">
         <select id="filter-brand" v-model="filterBrand">
           <option value="">Semua brand</option>
@@ -468,6 +461,7 @@ onMounted(muatData);
           class="input-cari"
           placeholder="Cari kode produk, nama produk, atau kode item..."
         />
+        <button @click="bukaForm()">+ Tambah Produk</button>
       </div>
 
       <div id="daftar-produk">
@@ -479,6 +473,10 @@ onMounted(muatData);
                 {{ p.kode_produk || "Tanpa kode produk" }}
               </div>
               <div class="judul-kartu">{{ p.nama_produk }}</div>
+              <div class="info-produk">
+                <span>Brand: {{ p.nama_brand || "-" }}</span>
+                <span>Isi karton: {{ p.isi_karton || "-" }}</span>
+              </div>
             </div>
             <div class="aksi-kartu">
               <button type="button" @click="bukaForm(p)">Ubah</button
@@ -488,23 +486,12 @@ onMounted(muatData);
             </div>
           </div>
 
-          <div class="spek-grid">
-            <KotakSpek label="Brand" :nilai="p.nama_brand" />
-            <KotakSpek label="Isi karton" :nilai="p.isi_karton" />
-            <KotakSpek
-              label="Jumlah casing"
-              :nilai="komposisiProduk(p).length"
-            />
-            <KotakSpek
-              label="Jumlah sparepart"
-              :nilai="sparepartProduk(p).length"
-            />
-          </div>
-
           <!-- Casing di kiri, sparepart di kanan -->
           <div class="bagian-item dua-kolom">
             <div>
-              <div class="kepala-item">Casing</div>
+              <div class="kepala-item">
+                Casing ({{ komposisiProduk(p).length }})
+              </div>
               <div class="gulir-tabel">
                 <table class="tabel-item">
                   <thead>
@@ -530,7 +517,9 @@ onMounted(muatData);
               </div>
             </div>
             <div>
-              <div class="kepala-item">Sparepart</div>
+              <div class="kepala-item">
+                Sparepart ({{ sparepartProduk(p).length }})
+              </div>
               <div class="gulir-tabel">
                 <table class="tabel-item">
                   <thead>
@@ -657,8 +646,9 @@ onMounted(muatData);
                     :class="['hasil-baris', { aktif: i === hasilAktif }]"
                     @click="pilihCasing(c)"
                   >
-                    <strong>{{ c.no_seri || "-" }}</strong
-                    ><span>{{ c.nama_casing }}</span
+                    <strong>{{ c.no_seri || "-" }}</strong><span>{{
+                      c.nama_casing
+                    }}</span
                     ><span class="jumlah-warna"
                       >{{ c.items.length }} warna</span
                     >
@@ -673,8 +663,7 @@ onMounted(muatData);
                 <div>
                   <span class="panel-no-seri">{{
                     casingDipilih ? casingDipilih.no_seri || "" : ""
-                  }}</span
-                  >{{ " "
+                  }}</span>{{ " "
                   }}<span class="panel-nama-casing">{{
                     casingDipilih ? casingDipilih.nama_casing : ""
                   }}</span>
@@ -739,8 +728,9 @@ onMounted(muatData);
                     ]"
                     @click="pilihSparepart(sp)"
                   >
-                    <strong>{{ sp.kode }}</strong
-                    ><span>{{ sp.nama_barang }}</span
+                    <strong>{{ sp.kode }}</strong><span>{{
+                      sp.nama_barang
+                    }}</span
                     ><span class="jumlah-warna">{{ sp.ukuran || "-" }}</span>
                   </div>
                 </template>
@@ -769,8 +759,9 @@ onMounted(muatData);
                 :key="b.item_id"
                 class="baris-komposisi"
               >
-                <span class="kode-item">{{ b.kode_item }}</span
-                ><span class="nama-item">{{ b.nama_item }}</span
+                <span class="kode-item">{{ b.kode_item }}</span><span
+                  class="nama-item"
+                  >{{ b.nama_item }}</span
                 ><span
                   ><input
                     v-model="b.qty_per_karton"
@@ -803,8 +794,9 @@ onMounted(muatData);
                 :key="b.sparepart_id"
                 class="baris-komposisi"
               >
-                <span class="kode-item">{{ b.kode }}</span
-                ><span class="nama-item">{{ namaSparepart(b) }}</span
+                <span class="kode-item">{{ b.kode }}</span><span
+                  class="nama-item"
+                  >{{ namaSparepart(b) }}</span
                 ><span
                   ><input
                     v-model="b.qty_per_karton"

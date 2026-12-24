@@ -87,51 +87,50 @@ onMounted(muatWarna);
   <NavAtas />
   <main class="lebar">
     <div class="kartu">
-      <div class="kepala-daftar">
-        <h1>Warna</h1>
-        <span class="info-jumlah">{{ semuaWarna.length }} warna</span>
+      <div class="baris-filter">
+        <input
+          id="cari-warna"
+          v-model="kataCari"
+          type="search"
+          class="input-cari"
+          placeholder="Cari nama warna, kode warna, atau kode masterbatch..."
+        />
         <button @click="bukaModal()">+ Tambah Warna</button>
       </div>
 
-      <input
-        id="cari-warna"
-        v-model="kataCari"
-        type="search"
-        class="input-cari"
-        placeholder="Cari nama warna, kode warna, atau kode masterbatch..."
-      />
-
-      <div class="gulir-tabel">
-        <table class="tabel-item tabel-warna">
-          <thead>
-            <tr>
-              <th>No</th>
-              <th>Warna</th>
-              <th>Kode Warna</th>
-              <th>Kode Masterbatch</th>
-              <th class="aksi-item">Aksi</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-if="hasil.length === 0">
-              <td colspan="5" class="kosong">Warna tidak ditemukan</td>
-            </tr>
-            <tr v-for="(w, index) in hasil" :key="w.id">
-              <td>{{ index + 1 }}</td>
-              <td>{{ w.warna }}</td>
-              <td>{{ w.kode_warna }}</td>
-              <td>{{ w.kode_masterbatch || "-" }}</td>
-              <td class="aksi-item">
-                <div class="tombol-baris">
-                  <button type="button" @click="bukaModal(w)">Ubah</button>
-                  <button type="button" class="tolak" @click="hapusWarna(w)">
-                    Hapus
-                  </button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="kartu-data">
+        <div class="gulir-tabel">
+          <table class="tabel-item tabel-warna">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Warna</th>
+                <th>Kode Warna</th>
+                <th>Kode Masterbatch</th>
+                <th class="aksi-item">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="hasil.length === 0">
+                <td colspan="5" class="kosong">Warna tidak ditemukan</td>
+              </tr>
+              <tr v-for="(w, index) in hasil" :key="w.id">
+                <td>{{ index + 1 }}</td>
+                <td>{{ w.warna }}</td>
+                <td>{{ w.kode_warna }}</td>
+                <td>{{ w.kode_masterbatch || "-" }}</td>
+                <td class="aksi-item">
+                  <div class="tombol-baris">
+                    <button type="button" @click="bukaModal(w)">Ubah</button>
+                    <button type="button" class="tolak" @click="hapusWarna(w)">
+                      Hapus
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </main>

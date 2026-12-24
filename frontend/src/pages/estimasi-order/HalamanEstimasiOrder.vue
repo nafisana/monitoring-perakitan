@@ -108,13 +108,6 @@ onMounted(muatData);
     <div class="kartu">
       <!-- ===== TAMPILAN 1: DAFTAR ESTIMASI YANG SUDAH DIKIRIM ===== -->
       <section id="tampilan-daftar" :hidden="!!estimasiAktif">
-        <div class="kepala-daftar">
-          <h1>PPIC</h1>
-          <span id="jumlah-estimasi" class="info-jumlah"
-            >{{ semuaEstimasi ? semuaEstimasi.length : 0 }} estimasi</span
-          >
-        </div>
-
         <div class="baris-filter">
           <select id="filter-brand" v-model="filterBrand">
             <template v-if="semuaBrand">

@@ -8,17 +8,6 @@ main.lebar {
   max-width: 1300px;
 }
 
-/* Filter di atas daftar */
-.baris-filter {
-  display: flex;
-  gap: 8px;
-  margin: 12px 0 4px;
-}
-.baris-filter select {
-  width: 180px;
-  margin: 0;
-}
-
 /* Kartu estimasi di daftar bisa diklik */
 .kartu-estimasi {
   cursor: pointer;

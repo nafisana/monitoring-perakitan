@@ -5,7 +5,7 @@ const KOLOM = "id, kode, nama_barang, ukuran, gambar";
 const Sparepart = {
   async ambilSemua() {
     const [rows] = await pool.query(
-      `SELECT ${KOLOM} FROM sparepart ORDER BY kode`,
+      `SELECT ${KOLOM} FROM sparepart ORDER BY nama_barang, kode`,
     );
     return rows;
   },

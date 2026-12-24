@@ -7,19 +7,12 @@ main.lebar {
   max-width: 1300px;
 }
 
-/* Jarak judul -> cari dan cari -> kartu dibuat sama (20px) */
-.kartu .kepala-daftar {
-  margin-bottom: 20px;
-}
-.kartu input#cari-brand {
-  margin: 0 0 20px;
-}
-
 /* Kartu brand berjajar, otomatis turun baris */
 .grid-brand {
   display: grid;
   grid-template-columns: repeat(auto-fill, 150px);
   gap: 20px;
+  margin-top: 20px;
 }
 
 /* Kartu potret kecil, latar biru */

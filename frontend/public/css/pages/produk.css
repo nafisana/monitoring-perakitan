@@ -1,19 +1,5 @@
-/* Filter brand di samping kotak cari */
-.baris-filter {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-.baris-filter select {
-  margin: 12px 0 4px;
-  width: 180px;
-}
-.baris-filter .input-cari {
-  flex: 1;
-}
-
 .subjudul-kartu {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
   color: var(--biru-tua);
   margin-bottom: 4px;
@@ -21,7 +7,20 @@
 .judul-kartu {
   font-size: 16px;
   font-weight: 600;
+  color: var(--teks);
+}
+
+/* Brand dan isi karton: satu baris teks di bawah nama produk */
+.info-produk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  margin-top: 6px;
+  font-size: 14px;
   color: var(--teks-redup);
+}
+.kartu-data .bagian-item {
+  margin-top: 16px;
 }
 
 .kartu-data .tabel-item th:nth-child(3),
@@ -43,6 +42,14 @@
 .dua-kolom .tabel-item {
   min-width: 0; /* tabel cukup 3 kolom, ikut lebar kolomnya */
   width: 100%;
+}
+/* Tabel sparepart: kode dan qty secukupnya, sisanya untuk nama barang */
+.dua-kolom > div:nth-child(2) .tabel-item th:nth-child(1) {
+  width: 110px;
+}
+.dua-kolom > div:nth-child(2) .tabel-item th:nth-child(3) {
+  width: 90px;
+  white-space: nowrap;
 }
 /* Layar sempit: atas-bawah */
 @media (max-width: 900px) {
@@ -159,7 +166,7 @@
 .daftar-komposisi {
   margin-top: 8px;
   border: 1px solid var(--garis);
-  border-radius: 9px;
+  border-radius: 0 0 9px 9px; /* sudut judul kolom siku */
   background: var(--muka);
   font-size: 14px;
 }
@@ -190,7 +197,6 @@
   padding-top: 6px;
   padding-bottom: 6px;
   background: var(--latar);
-  border-radius: 6px 6px 0 0;
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;

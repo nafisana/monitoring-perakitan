@@ -161,12 +161,6 @@ onMounted(muatData);
   <NavAtas />
   <main class="lebar">
     <div class="kartu">
-      <div class="kepala-daftar">
-        <h1>Sparepart</h1>
-        <span class="info-jumlah">{{ semuaSparepart.length }} sparepart</span>
-        <button @click="bukaModal()">+ Tambah Sparepart</button>
-      </div>
-
       <div class="baris-filter">
         <select id="filter-brand" v-model="filterBrand">
           <option value="">Semua brand</option>
@@ -181,6 +175,7 @@ onMounted(muatData);
           class="input-cari"
           placeholder="Cari kode, nama barang, atau ukuran..."
         />
+        <button @click="bukaModal()">+ Tambah Sparepart</button>
       </div>
 
       <div id="daftar-sparepart">

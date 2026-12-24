@@ -3,22 +3,7 @@
    Gaya kartu dasar ada di components/kartu.css
    ============================================ */
 
-/* ---------- 1. Filter brand di samping kotak cari ---------- */
-/* Sama seperti di halaman Casing */
-.baris-filter {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-.baris-filter select {
-  margin: 12px 0 4px;
-  width: 180px;
-}
-.baris-filter .input-cari {
-  flex: 1;
-}
-
-/* ---------- 2. Grid kartu: satu baris bisa beberapa sparepart ---------- */
+/* ---------- 1. Grid kartu: satu baris bisa beberapa sparepart ---------- */
 #daftar-sparepart {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -64,7 +49,7 @@
   color: var(--teks-redup);
 }
 
-/* ---------- 3. Kotak gambar ---------- */
+/* ---------- 2. Kotak gambar ---------- */
 /* Di kartu: kotak persegi selebar kartu */
 .kartu-sparepart .kotak-gambar {
   width: 100%;
@@ -113,7 +98,7 @@ a.kotak-gambar:hover img {
   right: 14px;
 }
 
-/* ---------- 4. Menu "⋯" di kanan atas kartu (sama seperti Casing) ---------- */
+/* ---------- 3. Menu "⋯" di kanan atas kartu (sama seperti Casing) ---------- */
 .menu-kartu {
   position: relative;
 }
@@ -170,7 +155,7 @@ a.kotak-gambar:hover img {
   background: var(--merah-muda);
 }
 
-/* ---------- 5. Pop up: pilih gambar ---------- */
+/* ---------- 4. Pop up: pilih gambar ---------- */
 .pilih-gambar {
   display: flex;
   align-items: center;

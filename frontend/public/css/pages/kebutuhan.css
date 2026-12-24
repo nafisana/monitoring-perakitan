@@ -6,22 +6,9 @@ main.lebar {
   max-width: 1300px;
 }
 
-/* Baris pilihan: periode, estimasi, kotak cari */
-.baris-filter {
-  display: flex;
-  gap: 8px;
-  margin: 12px 0 4px;
-}
-.baris-filter select {
-  width: 200px;
-  margin: 0;
-}
-#pilih-estimasi {
+/* Pilihan estimasi lebih lebar dari pilihan brand */
+.baris-filter #pilih-estimasi {
   width: 320px;
-}
-.baris-filter input[type="search"] {
-  flex: 1;
-  margin: 0;
 }
 
 /* Kotak info di atas tabel: 4 kotak satu baris */

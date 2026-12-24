@@ -53,10 +53,6 @@ async function muatData() {
 }
 
 // ========== TAMPILAN DAFTAR ==========
-const jumlahBerlaku = computed(
-  () => semuaEstimasi.value.filter((e) => e.status !== "digantikan").length,
-);
-
 const hasil = computed(() => {
   // 4 minggu: 2 minggu lalu, minggu ini, dan minggu depan
   const senin = keSenin(hariIni());
@@ -393,7 +389,6 @@ onMounted(muatData);
         >
         <div class="kepala-daftar">
           <h1 id="judul-brand">{{ brand ? brand.nama_brand : "..." }}</h1>
-          <span class="info-jumlah">{{ jumlahBerlaku }} estimasi</span>
           <button id="tombol-buat" @click="bukaModalBuat">
             + Buat Estimasi
           </button>

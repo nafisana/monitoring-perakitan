@@ -19,6 +19,9 @@ main.lebar {
   padding: 10px 12px;
   vertical-align: middle;
 }
+.tabel-warna tbody tr:hover td {
+  background: var(--latar);
+}
 .tabel-warna th {
   font-size: 13px;
   font-weight: 600;
@@ -40,7 +43,7 @@ main.lebar {
   width: 200px;
 }
 
-/* Tombol Ubah & Hapus: sejajar, sama lebar, ada jarak */
+/* Tombol Ubah & Hapus: garis tepi, sejajar, sama lebar, beda warna saja */
 .tabel-warna .tombol-baris {
   display: flex;
   justify-content: center;
@@ -53,6 +56,18 @@ main.lebar {
   padding: 5px 0;
   font-size: 13px;
   white-space: nowrap;
+  background: var(--muka);
+  color: var(--biru-tua);
+  border: 1px solid color-mix(in srgb, currentColor 35%, var(--muka));
+}
+.tabel-warna .tombol-baris button:hover {
+  background: var(--biru-muda);
+}
+.tabel-warna .tombol-baris button.tolak {
+  color: var(--merah);
+}
+.tabel-warna .tombol-baris button.tolak:hover {
+  background: var(--merah-muda);
 }
 
 /* Tabel warna menyesuaikan lebar halaman, tanpa geser */

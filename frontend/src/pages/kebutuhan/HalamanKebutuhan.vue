@@ -82,13 +82,6 @@ onMounted(muatEstimasi);
   <NavAtas />
   <main class="lebar">
     <div class="kartu">
-      <div class="kepala-daftar">
-        <h1>Kebutuhan</h1>
-        <span id="jumlah-item" class="info-jumlah"
-          >{{ hasil.length }} item</span
-        >
-      </div>
-
       <div class="baris-filter">
         <select
           id="pilih-brand"
@@ -121,6 +114,7 @@ onMounted(muatEstimasi);
           v-model="kataCari"
           type="search"
           id="cari-item"
+          class="input-cari"
           placeholder="Cari kode atau nama item..."
           autocomplete="off"
         />

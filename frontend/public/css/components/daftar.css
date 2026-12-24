@@ -4,10 +4,36 @@ main.sempit {
   margin: 0 auto;
 }
 
-/* Kepala: judul kiri, jumlah + tombol kanan */
+/* Baris paling atas: pilihan, kotak cari, tombol tambah */
+.baris-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.baris-filter select {
+  width: 180px;
+  margin: 0;
+}
+.baris-filter .input-cari {
+  flex: 1;
+}
+.baris-filter button {
+  height: 40px;
+  margin: 0;
+  padding: 0 18px;
+  font-size: 14px;
+}
+.baris-filter + .daftar {
+  margin-top: 12px;
+}
+
+/* Kepala: judul kiri, tombol kanan */
 .kepala-daftar {
   display: flex;
   align-items: center;
+}
+.kartu .kepala-daftar {
+  margin-bottom: 20px;
 }
 .kepala-daftar h1 {
   margin: 0;
@@ -17,16 +43,16 @@ main.sempit {
 }
 .kepala-daftar button {
   height: 40px;
+  margin-left: auto;
   padding: 0 18px;
   font-size: 14px;
 }
-.kepala-daftar .info-jumlah {
-  margin-left: auto;
-  margin-right: 12px;
-}
+
+/* Teks jumlah kecil abu-abu */
 .info-jumlah {
   font-size: 13px;
   color: var(--teks-redup);
+  white-space: nowrap;
 }
 
 /* Daftar baris */

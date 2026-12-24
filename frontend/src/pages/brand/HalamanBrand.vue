@@ -73,19 +73,16 @@ onMounted(muatBrand);
   <NavAtas />
   <main class="sempit">
     <div class="kartu">
-      <div class="kepala-daftar">
-        <h1>Brand</h1>
-        <span class="info-jumlah">{{ semuaBrand.length }} brand</span>
+      <div class="baris-filter">
+        <input
+          id="cari-brand"
+          v-model="kataCari"
+          type="search"
+          class="input-cari"
+          placeholder="Cari nama brand..."
+        />
         <button @click="bukaModal()">+ Tambah Brand</button>
       </div>
-
-      <input
-        id="cari-brand"
-        v-model="kataCari"
-        type="search"
-        class="input-cari"
-        placeholder="Cari nama brand..."
-      />
 
       <ul class="daftar">
         <li v-if="hasil.length === 0" class="kosong">Brand tidak ditemukan</li>
