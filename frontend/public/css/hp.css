@@ -59,8 +59,7 @@
   }
 
   /* ---------- 4. Baris filter (select, tanggal, cari) ---------- */
-  /* Turun ke bawah, masing-masing selebar layar.
-     Tombol tambah di baris terakhir */
+  /* Turun ke bawah, masing-masing selebar layar */
   .baris-filter {
     flex-wrap: wrap;
   }
@@ -69,6 +68,20 @@
   .baris-filter .input-cari {
     flex: 1 1 100%;
     width: 100%;
+    text-overflow: ellipsis;
+  }
+  /* Halaman dengan tombol tambah: kotak cari di baris pertama,
+     pilihan brand dan tombol berdampingan di baris kedua */
+  .baris-filter .input-cari {
+    order: -1;
+  }
+  .baris-filter:has(.input-cari + button) select {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .baris-filter .input-cari + button {
+    flex: 1 1 0;
+    padding: 0 12px;
   }
 
   /* ---------- 5. Tab (halaman Perakitan) ---------- */
@@ -80,6 +93,56 @@
   .tab-bar .tab {
     padding: 10px 12px;
     white-space: nowrap;
+  }
+
+  /* Keluar Masuk: minggu, lalu Penerimaan / Penggunaan, lalu cari + Simpan */
+  .km-periode {
+    flex: 1;
+  }
+  .km-jenis {
+    flex: 1 1 100%;
+  }
+  .km-jenis button {
+    flex: 1;
+  }
+  #km-cari {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  /* Input SO: tanggal, cari, dan Simpan SO masing-masing satu baris */
+  .so-label {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+  .so-label input {
+    flex: 0 1 170px;
+  }
+  #so-cari {
+    flex: 1 1 100%;
+  }
+  .so-simpan {
+    flex: 1;
+  }
+
+  /* Kekurangan: tahun + estimasi satu baris, kotak cari selebar layar */
+  #kc-tahun {
+    flex: 0 0 90px;
+  }
+  #kc-estimasi {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .cek-kurang {
+    flex: 1 1 100%;
+    min-height: 40px;
+  }
+  .cek-kurang input {
+    flex: none;
+    width: auto;
+  }
+  #kc-cari {
+    flex: 1 1 100%;
   }
 
   /* ---------- 6. Tabel ---------- */
@@ -106,9 +169,6 @@
     flex-wrap: wrap;
     gap: 6px;
     font-size: 14px;
-  }
-  .daftar button {
-    min-width: 0;
   }
 
   /* ---------- 8. Kotak spesifikasi & info ---------- */

@@ -330,7 +330,7 @@ onMounted(muatData);
           v-model="kataCari"
           type="search"
           class="input-cari"
-          placeholder="Cari no seri, nama casing, atau kode item..."
+          placeholder="Cari no seri, nama, kode item..."
         />
         <button @click="bukaModalCasing()">+ Tambah Casing</button>
       </div>
@@ -595,9 +595,8 @@ onMounted(muatData);
                 :key="w.id"
                 class="baris-warna-pilih"
               >
-                <span class="nama-warna">{{ w.warna }}</span><span
-                  class="kode-teks"
-                  >{{ w.kode_warna }}</span
+                <span class="nama-warna">{{ w.warna }}</span
+                ><span class="kode-teks">{{ w.kode_warna }}</span
                 ><span class="kode-teks">{{ w.kode_masterbatch || "-" }}</span
                 ><button
                   type="button"

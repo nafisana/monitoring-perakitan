@@ -81,10 +81,6 @@ main.sempit {
   width: 28px;
   color: var(--teks-redup);
 }
-.daftar button {
-  min-width: 70px;
-  margin-left: 6px;
-}
 .kosong {
   color: var(--teks-redup);
   text-align: center;

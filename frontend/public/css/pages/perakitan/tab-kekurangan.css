@@ -32,16 +32,32 @@
   cursor: pointer;
 }
 
-.tabel-kekurangan th {
+/* Semua kolom rata tengah, kecuali nama item */
+.tabel-kekurangan th,
+.tabel-kekurangan td {
   text-align: center;
   vertical-align: middle;
+  white-space: nowrap;
+}
+.tabel-kekurangan td {
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 .tabel-kekurangan td:nth-child(1) {
-  text-align: center;
+  font-weight: 400;
 }
-.tabel-kekurangan td:nth-child(n + 3) {
-  text-align: center;
-  white-space: nowrap;
+.tabel-kekurangan td:nth-child(2) {
+  text-align: left;
+}
+.tabel-kekurangan th:nth-child(n + 3) {
+  width: 160px;
+}
+/* Angka 0 dibuat pudar supaya angka penting menonjol */
+.tabel-kekurangan td.nol {
+  color: color-mix(in srgb, var(--teks-redup) 55%, var(--muka));
+}
+.tabel-kekurangan tbody tr:hover td {
+  background: var(--latar);
 }
 .tabel-kekurangan .sub-th {
   display: block;
@@ -49,14 +65,4 @@
   font-weight: 500;
   text-transform: none;
   color: var(--teks-redup);
-}
-
-/* Kekurangan = baris merah muda, angka merah */
-.tabel-kekurangan tr.kurang td {
-  background: var(--merah-muda);
-}
-
-/* Nama item tetap rata kiri */
-.tabel-kekurangan td:nth-child(2) {
-  text-align: left;
 }

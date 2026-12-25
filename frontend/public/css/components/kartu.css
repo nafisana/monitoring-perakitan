@@ -51,6 +51,10 @@ main.lebar > .kartu {
   min-width: 70px;
   font-size: 14px;
 }
+.aksi-kartu .tombol-ubah,
+.aksi-kartu .tombol-hapus {
+  font-size: 13px; /* sama dengan di tabel dan daftar */
+}
 
 /* Kotak-kotak info berlabel */
 .spek-grid {

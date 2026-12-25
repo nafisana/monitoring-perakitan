@@ -43,31 +43,9 @@ main.lebar {
   width: 200px;
 }
 
-/* Tombol Ubah & Hapus: garis tepi, sejajar, sama lebar, beda warna saja */
+/* Tombol Ubah & Hapus di tengah kolom Aksi */
 .tabel-warna .tombol-baris {
-  display: flex;
   justify-content: center;
-  gap: 8px;
-}
-.tabel-warna .tombol-baris button {
-  width: 80px;
-  min-width: 80px;
-  margin: 0;
-  padding: 5px 0;
-  font-size: 13px;
-  white-space: nowrap;
-  background: var(--muka);
-  color: var(--biru-tua);
-  border: 1px solid color-mix(in srgb, currentColor 35%, var(--muka));
-}
-.tabel-warna .tombol-baris button:hover {
-  background: var(--biru-muda);
-}
-.tabel-warna .tombol-baris button.tolak {
-  color: var(--merah);
-}
-.tabel-warna .tombol-baris button.tolak:hover {
-  background: var(--merah-muda);
 }
 
 /* Tabel warna menyesuaikan lebar halaman, tanpa geser */
@@ -77,8 +55,4 @@ main.lebar {
 .tabel-warna th.aksi-item,
 .tabel-warna td.aksi-item {
   width: 1%;
-}
-.tabel-warna .tombol-baris button {
-  width: 72px;
-  min-width: 72px;
 }

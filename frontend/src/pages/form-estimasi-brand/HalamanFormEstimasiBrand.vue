@@ -443,7 +443,7 @@ onMounted(muatData);
                 <LencanaStatus :estimasi="e" /><button
                   v-if="e.status === 'draft'"
                   type="button"
-                  class="tolak"
+                  class="tombol-hapus"
                   @click.stop="hapusEstimasi(e)"
                 >
                   Hapus

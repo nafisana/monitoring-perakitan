@@ -15,8 +15,33 @@ button.terima {
 button.tolak {
   background: #e03131;
   color: #fff;
-} /* Hapus */
+} /* ✗ PPIC */
 button.sekunder {
   background: #dbe1ea;
   color: var(--teks);
 } /* Batal */
+
+/* Ubah & Hapus di daftar, tabel, dan kartu: garis tepi, ukuran sama, beda warna saja */
+.tombol-baris {
+  display: flex;
+  gap: 8px;
+}
+button.tombol-ubah,
+button.tombol-hapus {
+  width: 72px;
+  min-width: 72px;
+  padding: 5px 0;
+  font-size: 13px;
+  background: var(--muka);
+  color: var(--biru-tua);
+  border: 1px solid color-mix(in srgb, currentColor 35%, var(--muka));
+}
+button.tombol-ubah:hover {
+  background: var(--biru-muda);
+}
+button.tombol-hapus {
+  color: var(--merah);
+}
+button.tombol-hapus:hover {
+  background: var(--merah-muda);
+}

@@ -93,7 +93,7 @@ onMounted(muatWarna);
           v-model="kataCari"
           type="search"
           class="input-cari"
-          placeholder="Cari nama warna, kode warna, atau kode masterbatch..."
+          placeholder="Cari nama warna atau kode..."
         />
         <button @click="bukaModal()">+ Tambah Warna</button>
       </div>
@@ -121,8 +121,18 @@ onMounted(muatWarna);
                 <td>{{ w.kode_masterbatch || "-" }}</td>
                 <td class="aksi-item">
                   <div class="tombol-baris">
-                    <button type="button" @click="bukaModal(w)">Ubah</button>
-                    <button type="button" class="tolak" @click="hapusWarna(w)">
+                    <button
+                      type="button"
+                      class="tombol-ubah"
+                      @click="bukaModal(w)"
+                    >
+                      Ubah
+                    </button>
+                    <button
+                      type="button"
+                      class="tombol-hapus"
+                      @click="hapusWarna(w)"
+                    >
                       Hapus
                     </button>
                   </div>

@@ -11,7 +11,11 @@ td {
   text-align: left;
 }
 th {
-  background: var(--latar-abu);
+  background: var(--kepala-tabel);
+}
+/* Tutup celah tipis antar judul kolom saat layar diperbesar (zoom) */
+.tabel-item:not(.tabel-km) th:not(:last-child) {
+  box-shadow: 1px 0 0 var(--kepala-tabel);
 }
 td.angka {
   text-align: right;

@@ -173,7 +173,7 @@ onMounted(muatData);
           v-model="kataCari"
           type="search"
           class="input-cari"
-          placeholder="Cari kode, nama barang, atau ukuran..."
+          placeholder="Cari kode, nama, atau ukuran..."
         />
         <button @click="bukaModal()">+ Tambah Sparepart</button>
       </div>

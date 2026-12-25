@@ -17,6 +17,15 @@
   color: var(--teks-redup);
 }
 
+/* Isi halaman disembunyikan selama mengambil data; bar atas dan menu tetap */
+.sedang-ambil-data main {
+  visibility: hidden;
+}
+/* Form pop up yang sedang terbuka tetap terlihat */
+.sedang-ambil-data main dialog {
+  visibility: visible;
+}
+
 /* Tulisan "tidak ditemukan" / "belum ada" baru tampil setelah loading selesai */
 .sedang-memuat .kosong,
 .sedang-memuat .kosong-brand,

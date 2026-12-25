@@ -459,7 +459,7 @@ onMounted(muatData);
           v-model="kataCari"
           type="search"
           class="input-cari"
-          placeholder="Cari kode produk, nama produk, atau kode item..."
+          placeholder="Cari kode, nama, atau kode item..."
         />
         <button @click="bukaForm()">+ Tambah Produk</button>
       </div>
@@ -479,8 +479,13 @@ onMounted(muatData);
               </div>
             </div>
             <div class="aksi-kartu">
-              <button type="button" @click="bukaForm(p)">Ubah</button
-              ><button type="button" class="tolak" @click="hapusProduk(p)">
+              <button type="button" class="tombol-ubah" @click="bukaForm(p)">
+                Ubah</button
+              ><button
+                type="button"
+                class="tombol-hapus"
+                @click="hapusProduk(p)"
+              >
                 Hapus
               </button>
             </div>

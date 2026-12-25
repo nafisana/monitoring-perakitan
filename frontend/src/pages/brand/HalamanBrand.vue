@@ -91,9 +91,11 @@ onMounted(muatBrand);
             ><span class="nomor">{{ index + 1 }}</span
             >{{ b.nama_brand }}</span
           >
-          <span>
-            <button type="button" @click="bukaModal(b)">Ubah</button>
-            <button type="button" class="tolak" @click="hapusBrand(b)">
+          <span class="tombol-baris">
+            <button type="button" class="tombol-ubah" @click="bukaModal(b)">
+              Ubah
+            </button>
+            <button type="button" class="tombol-hapus" @click="hapusBrand(b)">
               Hapus
             </button>
           </span>

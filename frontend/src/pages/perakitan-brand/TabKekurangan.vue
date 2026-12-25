@@ -2,6 +2,7 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
 import { API } from "../../api.js";
+import { formatAngka } from "../../utils/format.js";
 import { tampilkanPesan } from "../../utils/pesan.js";
 
 const props = defineProps({
@@ -36,9 +37,6 @@ function teksPeriode(mulai, selesai) {
 
 // Tahun estimasi diambil dari tanggal mulai periode
 const tahunDari = (e) => String(e.periode).slice(0, 4);
-
-// Angka tanpa titik ribuan: 1218, -350
-const angkaPolos = (n) => String(Math.round(Number(n) || 0));
 
 // ========== 1. DAFTAR ESTIMASI BRAND INI ==========
 async function muatPilihan() {
@@ -148,7 +146,7 @@ defineExpose({ muatKekurangan });
               <th>Stok saat ini<span class="sub-th">(pcs)</span></th>
               <th>Kebutuhan minggu ini<span class="sub-th">(pcs)</span></th>
               <th>Kebutuhan EO<span class="sub-th">(pcs)</span></th>
-              <th>Kekurangan casing<span class="sub-th">(pcs)</span></th>
+              <th>Selisih<span class="sub-th">(pcs)</span></th>
             </tr>
           </thead>
           <tbody v-if="dataKekurangan" id="kc-tabel">
@@ -161,18 +159,24 @@ defineExpose({ muatKekurangan });
                 }}
               </td>
             </tr>
-            <tr
-              v-for="m in hasil"
-              :key="m.item_id"
-              :class="{ kurang: m.kekurangan < 0 }"
-            >
+            <tr v-for="m in hasil" :key="m.item_id">
               <td class="kode-item">{{ m.kode_item }}</td>
               <td>{{ m.nama_item || "-" }}</td>
-              <td>{{ angkaPolos(m.stok_pcs) }}</td>
-              <td>{{ angkaPolos(m.sisa_keb_minggu_ini) }}</td>
-              <td>{{ angkaPolos(m.keb_eo) }}</td>
-              <td :class="m.kekurangan < 0 ? 'tebal minus' : 'tebal'">
-                {{ angkaPolos(m.kekurangan) }}
+              <td :class="{ nol: !m.stok_pcs }">
+                {{ formatAngka(m.stok_pcs) }}
+              </td>
+              <td :class="{ nol: !m.sisa_keb_minggu_ini }">
+                {{ formatAngka(m.sisa_keb_minggu_ini) }}
+              </td>
+              <td :class="{ nol: !m.keb_eo }">{{ formatAngka(m.keb_eo) }}</td>
+              <td
+                :class="{
+                  tebal: m.kekurangan,
+                  minus: m.kekurangan < 0,
+                  nol: !m.kekurangan,
+                }"
+              >
+                {{ formatAngka(m.kekurangan) }}
               </td>
             </tr>
           </tbody>
