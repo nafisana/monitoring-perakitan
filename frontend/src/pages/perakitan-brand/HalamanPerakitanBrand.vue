@@ -1,4 +1,4 @@
-<!-- Halaman Perakitan per brand: judul brand + 4 tab -->
+<!-- Halaman Perakitan per brand: judul brand + 5 tab -->
 <script setup>
 import { onMounted, ref } from "vue";
 import NavAtas from "../../components/NavAtas.vue";
@@ -6,6 +6,7 @@ import TabEstimasi from "./TabEstimasi.vue";
 import TabKeluarMasuk from "./TabKeluarMasuk.vue";
 import TabStok from "./TabStok.vue";
 import TabKekurangan from "./TabKekurangan.vue";
+import TabPoMesin from "./TabPoMesin.vue";
 import { API } from "../../api.js";
 import { tampilkanPesan } from "../../utils/pesan.js";
 
@@ -17,6 +18,7 @@ const DAFTAR_TAB = [
   { nama: "keluar-masuk", label: "Keluar Masuk Casing" },
   { nama: "stok", label: "Stok Casing" },
   { nama: "kekurangan", label: "Kekurangan Casing" },
+  { nama: "po-mesin", label: "PO Mesin" },
 ];
 
 const brand = ref(null);
@@ -41,7 +43,6 @@ async function muatBrand() {
 }
 
 // ========== 2. PINDAH TAB ==========
-// Tab yang dibuka diingat di alamat (#stok), jadi tetap sama saat reload
 function bukaTab(nama) {
   tabAktif.value = nama;
   history.replaceState(null, "", `#${nama}`);
@@ -99,6 +100,7 @@ onMounted(muatBrand);
         :brand-id="BRAND_ID"
         :aktif="tabAktif === 'kekurangan'"
       />
+      <TabPoMesin :aktif="tabAktif === 'po-mesin'" />
     </div>
   </main>
 </template>

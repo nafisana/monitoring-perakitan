@@ -227,7 +227,7 @@ defineExpose({ muatStok, lepasSO });
                 </th>
                 <th>Penerimaan<span class="sub-th">(pcs)</span></th>
                 <th>Penggunaan<span class="sub-th">(pcs)</span></th>
-                <th>Stok akhir<span class="sub-th">(pcs)</span></th>
+                <th>Stok saat ini<span class="sub-th">(pcs)</span></th>
               </tr>
             </thead>
             <tbody v-if="dataStok" id="stok-tabel">
@@ -264,10 +264,10 @@ defineExpose({ muatStok, lepasSO });
         <button
           type="button"
           id="so-kembali"
-          class="sekunder"
+          class="link-kembali"
           @click="kembaliDariSO"
         >
-          &larr; Kembali
+          &lsaquo; Kembali
         </button>
         <label class="so-label"
           >Tanggal input SO

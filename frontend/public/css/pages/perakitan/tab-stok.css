@@ -57,6 +57,14 @@ td.minus {
 .so-atas {
   margin-bottom: 8px;
 }
+/* "‹ Kembali": tulisan biru tanpa kotak, sama dengan "‹ Semua brand" */
+#so-kembali {
+  height: auto;
+  padding: 0;
+  margin-right: 12px;
+  background: none;
+  font-weight: 400;
+}
 .so-label {
   display: flex;
   align-items: center;

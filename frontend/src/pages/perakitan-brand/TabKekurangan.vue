@@ -1,4 +1,4 @@
-<!-- Tab Kekurangan Casing: stok saat ini − kebutuhan minggu ini − kebutuhan EO -->
+<!-- Tab Kekurangan Casing: stok akhir = stok saat ini − kebutuhan EO -->
 <script setup>
 import { computed, onMounted, ref } from "vue";
 import { API } from "../../api.js";
@@ -85,7 +85,7 @@ const hasil = computed(() => {
   return dataKekurangan.value.filter(
     (m) =>
       `${m.kode_item} ${m.nama_item || ""}`.toUpperCase().includes(kata) &&
-      (!hanyaKurang.value || m.kekurangan < 0),
+      (!hanyaKurang.value || m.stok_akhir < 0),
   );
 });
 
@@ -144,9 +144,9 @@ defineExpose({ muatKekurangan });
               <th>Kode item</th>
               <th>Nama item</th>
               <th>Stok saat ini<span class="sub-th">(pcs)</span></th>
-              <th>Kebutuhan minggu ini<span class="sub-th">(pcs)</span></th>
               <th>Kebutuhan EO<span class="sub-th">(pcs)</span></th>
-              <th>Selisih<span class="sub-th">(pcs)</span></th>
+              <th>Stok akhir<span class="sub-th">(pcs)</span></th>
+              <th>Rencana inject<span class="sub-th">(pcs)</span></th>
             </tr>
           </thead>
           <tbody v-if="dataKekurangan" id="kc-tabel">
@@ -165,19 +165,17 @@ defineExpose({ muatKekurangan });
               <td :class="{ nol: !m.stok_pcs }">
                 {{ formatAngka(m.stok_pcs) }}
               </td>
-              <td :class="{ nol: !m.sisa_keb_minggu_ini }">
-                {{ formatAngka(m.sisa_keb_minggu_ini) }}
-              </td>
               <td :class="{ nol: !m.keb_eo }">{{ formatAngka(m.keb_eo) }}</td>
               <td
                 :class="{
-                  tebal: m.kekurangan,
-                  minus: m.kekurangan < 0,
-                  nol: !m.kekurangan,
+                  minus: m.stok_akhir < 0,
+                  nol: !m.stok_akhir,
                 }"
               >
-                {{ formatAngka(m.kekurangan) }}
+                {{ formatAngka(m.stok_akhir) }}
               </td>
+              <!-- Rencana inject belum diisi -->
+              <td></td>
             </tr>
           </tbody>
           <tbody v-else id="kc-tabel"></tbody>
