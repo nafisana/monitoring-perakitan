@@ -97,7 +97,6 @@ td.minus {
 #riwayat-kosong .judul-kosong {
   color: var(--teks);
   font-size: 16px;
-  font-weight: 600;
 }
 #riwayat-kosong .judul-kosong + p {
   margin-top: 6px;
