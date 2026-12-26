@@ -21,6 +21,19 @@ button.sekunder {
   color: var(--teks);
 } /* Batal */
 
+/* Tombol garis tepi: pendamping tombol utama (Riwayat SO), juga dasar Ubah & Hapus */
+button.tombol-garis,
+button.tombol-ubah,
+button.tombol-hapus {
+  background: var(--muka);
+  color: var(--biru-tua);
+  border: 1px solid color-mix(in srgb, currentColor 35%, var(--muka));
+}
+button.tombol-garis:hover,
+button.tombol-ubah:hover {
+  background: var(--biru-muda);
+}
+
 /* Ubah & Hapus di daftar, tabel, dan kartu: garis tepi, ukuran sama, beda warna saja */
 .tombol-baris {
   display: flex;
@@ -32,12 +45,6 @@ button.tombol-hapus {
   min-width: 72px;
   padding: 5px 0;
   font-size: 13px;
-  background: var(--muka);
-  color: var(--biru-tua);
-  border: 1px solid color-mix(in srgb, currentColor 35%, var(--muka));
-}
-button.tombol-ubah:hover {
-  background: var(--biru-muda);
 }
 button.tombol-hapus {
   color: var(--merah);

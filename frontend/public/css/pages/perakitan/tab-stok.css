@@ -1,8 +1,17 @@
-/* Tab Stok Casing + halaman Input SO (halaman perakitan-brand) */
+/* Tab Stok Casing + halaman Input SO + Riwayat SO (halaman perakitan-brand) */
 
 #stok-cari,
-#so-cari {
+#so-cari,
+#riwayat-cari {
   flex: 1;
+}
+
+/* Semua tombol di tab ini sama lebar */
+#stok-input-so,
+#stok-riwayat-so,
+.so-simpan,
+.so-terdekat button {
+  width: 120px;
 }
 
 /* Semua judul kolom dan isi rata tengah */
@@ -46,19 +55,16 @@
   line-height: 1.2;
 }
 
-td.tebal {
-  font-weight: 700;
-}
 td.minus {
   color: var(--merah);
 }
 
-/* ---------- Halaman Input SO ---------- */
+/* ---------- Halaman Input SO & Riwayat SO ---------- */
 .so-atas {
   margin-bottom: 8px;
 }
 /* "‹ Kembali": tulisan biru tanpa kotak, sama dengan "‹ Semua brand" */
-#so-kembali {
+.so-atas .link-kembali {
   height: auto;
   padding: 0;
   margin-right: 12px;
@@ -75,6 +81,37 @@ td.minus {
 .so-label input {
   width: 170px;
   margin: 0;
+}
+
+/* Tanggal tanpa SO di Riwayat SO: kartu di tempat tabel + tombol ke SO terdekat */
+#riwayat-kosong {
+  padding: 48px 16px;
+  background: var(--muka);
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  font-size: 14px;
+}
+#riwayat-kosong p {
+  margin: 0;
+}
+#riwayat-kosong .judul-kosong {
+  color: var(--teks);
+  font-size: 16px;
+  font-weight: 600;
+}
+#riwayat-kosong .judul-kosong + p {
+  margin-top: 6px;
+}
+.so-terdekat {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.so-terdekat button {
+  height: 40px;
+  padding: 0;
+  font-size: 14px;
 }
 
 .tabel-so input.input-so {

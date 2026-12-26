@@ -1,4 +1,4 @@
-<!-- Tab Stok Casing: stok saat ini (lihat saja) + halaman Input SO -->
+<!-- Tab Stok Casing: stok saat ini (lihat saja) + halaman Input SO + Riwayat SO -->
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { API } from "../../api.js";
@@ -22,10 +22,14 @@ const URL_STOK_SO = "/api/stok/so";
 const dataStok = ref(null); // null = belum dimuat
 const soTerakhir = ref(null); // "YYYY-MM-DD" atau null
 const stokCari = ref("");
-const bagianSO = ref(false); // true = halaman Input SO yang tampil
+const bagian = ref("stok"); // yang tampil: "stok", "input" (Input SO), "riwayat" (Riwayat SO)
 const dataSO = ref([]);
 const soDiubah = ref(new Set()); // item_id yang angkanya diubah tapi belum disimpan
 const soCari = ref("");
+const daftarTanggalSO = ref([]); // semua tanggal input SO, terbaru di atas
+const riwayatTanggal = ref("");
+const dataRiwayat = ref([]);
+const riwayatCari = ref("");
 
 // Tanggal input SO bisa dipilih (biasanya Selasa, kadang Rabu), dalam minggu berjalan.
 // Yang disimpan = sehari sebelum tanggal input: semua transaksi s/d hari itu
@@ -71,7 +75,7 @@ function bukaInputSO() {
   soMax.value = tambahHari(senin, 5);
   soTanggal.value = tambahHari(senin, 1);
   soCari.value = "";
-  bagianSO.value = true;
+  bagian.value = "input";
   muatFormSO();
 }
 
@@ -141,7 +145,7 @@ async function gantiTanggalSO() {
 async function kembaliDariSO() {
   if (!(await bolehTinggalkanSO())) return;
   soDiubah.value = new Set();
-  bagianSO.value = false;
+  bagian.value = "stok";
 }
 
 async function simpanSO() {
@@ -174,12 +178,75 @@ async function simpanSO() {
     });
     soDiubah.value = new Set();
     tampilkanPesan("SO disimpan");
-    bagianSO.value = false;
+    bagian.value = "stok";
     muatStok();
   } catch (err) {
     tampilkanPesan(err.message, "error");
   }
 }
+
+// ========== 3. HALAMAN RIWAYAT SO ==========
+async function bukaRiwayatSO() {
+  daftarTanggalSO.value = [];
+  dataRiwayat.value = [];
+  riwayatTanggal.value = "";
+  riwayatCari.value = "";
+  bagian.value = "riwayat";
+  try {
+    const hasil = await API.get(
+      `${URL_STOK_SO}/tanggal?brand_id=${props.brandId}`,
+    );
+    // Yang tersimpan sehari sebelum tanggal input
+    daftarTanggalSO.value = hasil.map((tgl) => tambahHari(tgl, 1));
+  } catch (err) {
+    tampilkanPesan(err.message, "error");
+    return;
+  }
+  if (daftarTanggalSO.value.length > 0)
+    pilihTanggalRiwayat(daftarTanggalSO.value[0]);
+}
+
+function pilihTanggalRiwayat(tanggal) {
+  riwayatTanggal.value = tanggal;
+  muatRiwayatSO();
+}
+
+// Kalender bisa memilih hari apa saja, jadi dicek dulu ada SO-nya atau tidak
+const adaRiwayat = computed(() =>
+  daftarTanggalSO.value.includes(riwayatTanggal.value),
+);
+
+// SO terdekat sebelum dan sesudah tanggal yang tidak ada SO-nya
+const tanggalTerdekat = computed(() => {
+  const pilihan = riwayatTanggal.value;
+  if (!pilihan) return [];
+  const sebelum = daftarTanggalSO.value.find((tgl) => tgl < pilihan);
+  const sesudah = daftarTanggalSO.value.filter((tgl) => tgl > pilihan).pop();
+  return [sebelum, sesudah].filter(Boolean);
+});
+
+const teksTanpaRiwayat = computed(() => {
+  if (daftarTanggalSO.value.length === 0) return "Belum ada SO yang disimpan";
+  if (!riwayatTanggal.value) return "Pilih tanggal input SO";
+  return `Tidak ada SO pada ${formatTanggal(riwayatTanggal.value)}`;
+});
+
+async function muatRiwayatSO() {
+  dataRiwayat.value = [];
+  if (!adaRiwayat.value) return;
+  try {
+    dataRiwayat.value = await API.get(
+      `${URL_STOK_SO}/riwayat?brand_id=${props.brandId}&tanggal=${tambahHari(riwayatTanggal.value, -1)}`,
+    );
+  } catch (err) {
+    tampilkanPesan(err.message, "error");
+  }
+}
+
+const hasilRiwayat = computed(() => {
+  const kata = riwayatCari.value.trim().toUpperCase();
+  return dataRiwayat.value.filter((r) => cocokCari(r, kata));
+});
 
 // Menutup / memuat ulang halaman saat ada SO belum disimpan: peringatan browser
 function cegahTutup(e) {
@@ -198,7 +265,7 @@ defineExpose({ muatStok, lepasSO });
 <template>
   <section id="tab-stok" :class="['isi-tab', { aktif }]">
     <!-- Tampilan 1: stok saat ini (lihat saja) -->
-    <div id="stok-lihat" :hidden="bagianSO">
+    <div id="stok-lihat" :hidden="bagian !== 'stok'">
       <div class="baris-filter">
         <input
           v-model="stokCari"
@@ -209,6 +276,14 @@ defineExpose({ muatStok, lepasSO });
         />
         <button type="button" id="stok-input-so" @click="bukaInputSO">
           Input SO
+        </button>
+        <button
+          type="button"
+          id="stok-riwayat-so"
+          class="tombol-garis"
+          @click="bukaRiwayatSO"
+        >
+          Riwayat SO
         </button>
       </div>
 
@@ -247,7 +322,7 @@ defineExpose({ muatStok, lepasSO });
                 <td>{{ formatAngka(s.so_pcs) }}</td>
                 <td>{{ formatAngka(s.terima) }}</td>
                 <td>{{ formatAngka(s.pakai) }}</td>
-                <td :class="s.stok_pcs < 0 ? 'tebal minus' : 'tebal'">
+                <td :class="{ minus: s.stok_pcs < 0 }">
                   {{ formatAngka(s.stok_pcs) }}
                 </td>
               </tr>
@@ -259,7 +334,7 @@ defineExpose({ muatStok, lepasSO });
     </div>
 
     <!-- Tampilan 2: input SO (satu halaman penuh) -->
-    <div id="stok-so" :hidden="!bagianSO">
+    <div id="stok-so" :hidden="bagian !== 'input'">
       <div class="baris-filter so-atas">
         <button
           type="button"
@@ -339,6 +414,85 @@ defineExpose({ muatStok, lepasSO });
                     @keydown.enter.prevent="enterSO"
                   />
                 </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tampilan 3: riwayat SO (lihat saja) -->
+    <div id="stok-riwayat" :hidden="bagian !== 'riwayat'">
+      <div class="baris-filter so-atas">
+        <button
+          type="button"
+          id="riwayat-kembali"
+          class="link-kembali"
+          @click="bagian = 'stok'"
+        >
+          &lsaquo; Kembali
+        </button>
+        <label class="so-label"
+          >Tanggal input SO
+          <input
+            v-model="riwayatTanggal"
+            type="date"
+            id="riwayat-tanggal"
+            :min="daftarTanggalSO.at(-1)"
+            :max="daftarTanggalSO[0]"
+            :disabled="daftarTanggalSO.length === 0"
+            @change="muatRiwayatSO"
+        /></label>
+        <input
+          v-model="riwayatCari"
+          type="search"
+          id="riwayat-cari"
+          placeholder="Cari kode atau nama item..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div v-if="!adaRiwayat" id="riwayat-kosong" class="kosong">
+        <p class="judul-kosong">{{ teksTanpaRiwayat }}</p>
+        <p v-if="tanggalTerdekat.length">Lihat SO terdekat yang tersimpan</p>
+        <div v-if="tanggalTerdekat.length" class="so-terdekat">
+          <button
+            v-for="tgl in tanggalTerdekat"
+            :key="tgl"
+            type="button"
+            class="tombol-garis"
+            @click="pilihTanggalRiwayat(tgl)"
+          >
+            {{
+              tgl < riwayatTanggal
+                ? `‹ ${formatTanggal(tgl)}`
+                : `${formatTanggal(tgl)} ›`
+            }}
+          </button>
+        </div>
+      </div>
+      <div v-else class="tabel-beku">
+        <div class="gulir-tabel">
+          <table class="tabel-item tabel-stok">
+            <thead>
+              <tr>
+                <th>Kode item</th>
+                <th>Nama item</th>
+                <th>Stok casing<span class="sub-th">(box/ktg/kardus)</span></th>
+                <th>Stok casing ecer<span class="sub-th">(pcs)</span></th>
+                <th>Total<span class="sub-th">(pcs)</span></th>
+              </tr>
+            </thead>
+            <tbody id="riwayat-tabel">
+              <tr v-if="hasilRiwayat.length === 0">
+                <td colspan="5" class="kosong">Item tidak ditemukan</td>
+              </tr>
+              <tr v-for="r in hasilRiwayat" :key="r.item_id">
+                <td class="kode-item">{{ r.kode_item }}</td>
+                <td>{{ r.nama_item || "-" }}</td>
+                <td>{{ formatAngka(r.so_packing) }}</td>
+                <td>{{ formatAngka(r.so_ecer) }}</td>
+                <td>{{ formatAngka(r.so_pcs) }}</td>
               </tr>
             </tbody>
           </table>

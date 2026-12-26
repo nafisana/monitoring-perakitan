@@ -84,6 +84,32 @@ const Stok = {
     return rows[0].tgl;
   },
 
+  // Riwayat SO: semua tanggal SO brand ini, terbaru di atas
+  async ambilDaftarTanggalSO(brand_id) {
+    const [rows] = await pool.query(
+      `SELECT DISTINCT DATE_FORMAT(tanggal_so, '%Y-%m-%d') AS tgl
+       FROM stok_so WHERE brand_id = ?
+       ORDER BY tgl DESC`,
+      [brand_id],
+    );
+    return rows.map((r) => r.tgl);
+  },
+
+  // Riwayat SO: isi SO satu tanggal, termasuk item yang sekarang
+  // sudah tidak dipakai produk brand ini
+  async ambilRiwayatSO(brand_id, tanggal_so) {
+    const [rows] = await pool.query(
+      `SELECT s.item_id, i.kode_item, i.nama_item,
+              s.so_packing, s.so_ecer, s.so_pcs
+       FROM stok_so s
+       JOIN item i ON i.id = s.item_id
+       WHERE s.brand_id = ? AND s.tanggal_so = ?
+       ORDER BY i.nama_item`,
+      [brand_id, tanggal_so],
+    );
+    return rows;
+  },
+
   // Pop up Input SO: stok sistem per tanggal SO + isian SO (kalau sudah ada)
   async ambilFormSO(brand_id, tanggal_so) {
     const sistem = await Stok.hitung(brand_id, tanggal_so, tanggal_so);

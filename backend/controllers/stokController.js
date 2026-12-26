@@ -32,6 +32,32 @@ exports.ambilFormSO = async (req, res) => {
   }
 };
 
+// GET /api/stok/so/tanggal?brand_id=1  → semua tanggal SO (pilihan Riwayat SO)
+exports.ambilDaftarTanggalSO = async (req, res) => {
+  try {
+    const { brand_id } = req.query;
+    if (!brand_id)
+      return res.status(400).json({ pesan: "brand_id wajib diisi" });
+    res.json(await Stok.ambilDaftarTanggalSO(brand_id));
+  } catch (err) {
+    balasError(res, err);
+  }
+};
+
+// GET /api/stok/so/riwayat?brand_id=1&tanggal=2026-12-14  → isi Riwayat SO
+exports.ambilRiwayatSO = async (req, res) => {
+  try {
+    const { brand_id, tanggal } = req.query;
+    if (!brand_id || !tanggal)
+      return res
+        .status(400)
+        .json({ pesan: "brand_id dan tanggal wajib diisi" });
+    res.json(await Stok.ambilRiwayatSO(brand_id, tanggal));
+  } catch (err) {
+    balasError(res, err);
+  }
+};
+
 // PUT /api/stok/so  body: { brand_id, tanggal_so, baris: [{ item_id, so_packing, so_ecer }] }
 exports.simpanSO = async (req, res) => {
   try {
