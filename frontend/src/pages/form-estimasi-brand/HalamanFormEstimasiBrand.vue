@@ -1,10 +1,11 @@
 <!-- Form Estimasi per brand (marketing): daftar estimasi, buat, isi angka, kirim, revisi -->
 <script setup>
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref } from "vue";
 import NavAtas from "../../components/NavAtas.vue";
 import KotakSpek from "../../components/KotakSpek.vue";
 import LencanaStatus from "../../components/LencanaStatus.vue";
 import { API } from "../../api.js";
+import { mulaiMemuat, selesaiMemuat } from "../../utils/memuat.js";
 import { konfirmasi, tampilkanPesan } from "../../utils/pesan.js";
 import {
   formatPeriode,
@@ -46,7 +47,16 @@ async function muatData() {
     brand.value = b;
     document.title = `Form Estimasi · ${b.nama_brand}`;
     semuaEstimasi.value = estimasi.filter((e) => e.brand_id === BRAND_ID);
-    semuaProduk.value = produk.filter((p) => p.brand_id === BRAND_ID);
+    // Urut kode produk (JSP T-2 sebelum JSP T-10)
+    semuaProduk.value = produk
+      .filter((p) => p.brand_id === BRAND_ID)
+      .sort((a, b) =>
+        String(a.kode_produk || "").localeCompare(
+          String(b.kode_produk || ""),
+          "id",
+          { numeric: true },
+        ),
+      );
   } catch (err) {
     tampilkanPesan(err.message, "error");
   }
@@ -148,13 +158,24 @@ async function bukaDetail(id) {
     const e = await API.get(`${URL_ESTIMASI}/${id}`);
     estimasiAktif.value = e;
     if (e.status === "draft") siapkanBarisDraft();
+    else barisDraft.value = [];
     window.scrollTo(0, 0);
   } catch (err) {
     tampilkanPesan(err.message, "error");
   }
 }
 
-function kembaliKeDaftar() {
+async function kembaliKeDaftar() {
+  const jumlahGagal = await tungguTersimpan();
+  if (
+    jumlahGagal > 0 &&
+    !(await konfirmasi(
+      `${jumlahGagal} angka belum tersimpan dan akan hilang. Tetap kembali ke daftar?`,
+      "Tetap kembali",
+    ))
+  )
+    return;
+  barisDraft.value = [];
   estimasiAktif.value = null;
   muatData();
 }
@@ -187,87 +208,131 @@ function kelasBarisDraft(qtyLama, qtySekarang) {
   return "";
 }
 
-// Saat DRAFT: semua produk brand tampil (urut kode, JSP T-2 sebelum JSP T-10)
+// Saat DRAFT: semua produk brand tampil
 function siapkanBarisDraft() {
   const e = estimasiAktif.value;
   const adaRevisi = e.revisi_ke > 0;
-  barisDraft.value = [...semuaProduk.value]
-    .sort((a, b) =>
-      String(a.kode_produk || "").localeCompare(
-        String(b.kode_produk || ""),
-        "id",
-        { numeric: true },
-      ),
-    )
-    .map((produk) => {
-      const baris = e.produk.find((p) => p.produk_id === produk.id);
-      const qtyAwal = baris ? Number(baris.qty_marketing) : 0;
-      const qtyLama = adaRevisi ? qtySebelumnya.value[produk.id] : undefined;
-      return {
-        produk,
-        qtyLama,
-        nilai: qtyAwal > 0 ? qtyAwal : "",
-        kelas: kelasBarisDraft(qtyLama, qtyAwal),
-        // Angka versi sebelumnya ditulis kecil kalau berubah
-        sebelumnya:
-          qtyLama !== undefined && Number(qtyLama) !== qtyAwal
-            ? `Sebelumnya: ${qtyLama}`
-            : "",
-      };
-    });
+  barisDraft.value = semuaProduk.value.map((produk) => {
+    const baris = e.produk.find((p) => p.produk_id === produk.id);
+    const qtyAwal = baris ? Number(baris.qty_marketing) : 0;
+    const qtyLama = adaRevisi ? qtySebelumnya.value[produk.id] : undefined;
+    return {
+      produk,
+      qtyLama,
+      nilai: qtyAwal > 0 ? qtyAwal : "",
+      qtyDiminta: qtyAwal, // angka terakhir yang harus tersimpan
+      proses: null, // penyimpanan yang sedang berjalan
+      gagal: "", // alasan gagal tersimpan
+      kelas: kelasBarisDraft(qtyLama, qtyAwal),
+      // Angka versi sebelumnya ditulis kecil kalau berubah
+      sebelumnya:
+        qtyLama !== undefined && Number(qtyLama) !== qtyAwal
+          ? `Sebelumnya: ${qtyLama}`
+          : "",
+    };
+  });
 }
 
-// Enter = simpan, lalu kursor pindah ke produk berikutnya (seperti Excel)
-function enterQty(event) {
-  event.preventDefault();
-  const semuaKotak = [
-    ...event.target.closest("tbody").querySelectorAll(".input-qty"),
-  ];
-  const berikut = semuaKotak[semuaKotak.indexOf(event.target) + 1];
-  if (berikut) {
-    berikut.focus(); // kotak ini kehilangan fokus -> "change" -> tersimpan
-    berikut.select();
-  } else {
-    event.target.blur();
-  }
+// Enter / panah bawah = kotak di bawahnya, panah atas = di atasnya (seperti Excel)
+function pindahQty(e, b) {
+  let arah = 0;
+  if (e.key === "Enter" || e.key === "ArrowDown") arah = 1;
+  if (e.key === "ArrowUp") arah = -1;
+  if (arah === 0) return;
+  e.preventDefault(); // panah tidak mengubah angkanya
+  const kotak = e.target;
+  const semuaKotak = [...kotak.closest("tbody").querySelectorAll(".input-qty")];
+  kotak.blur(); // angka berubah -> "change" -> tersimpan
+  if (b.gagal) simpanQty(b); // angka sama tapi tadi gagal: coba lagi
+  // Di baris paling ujung: tetap di kotak ini
+  const tujuan = semuaKotak[semuaKotak.indexOf(kotak) + arah] || kotak;
+  tujuan.focus();
+  tujuan.select(); // isi lama langsung terseleksi, tinggal ketik
 }
 
 // ========== SIMPAN ANGKA ESTIMASI (saat draft) ==========
-// - Diisi angka > 0 dan produk belum ada di form -> tambah
-// - Diisi angka > 0 dan produk sudah ada         -> ubah
-// - Dikosongkan / 0 dan produk sudah ada         -> hapus dari form
-async function simpanQty(b) {
-  const e = estimasiAktif.value;
-  const qtyBaru = Number(b.nilai) || 0;
-  const baris = e.produk.find((p) => p.produk_id === b.produk.id);
-  try {
-    if (qtyBaru > 0 && !baris) {
-      await API.post(`${URL_ESTIMASI}/${e.id}/produk`, {
-        produk_id: b.produk.id,
-        qty_marketing: qtyBaru,
-      });
-    } else if (qtyBaru > 0 && baris) {
-      await API.put(`${URL_ESTIMASI}/produk/${baris.id}/marketing`, {
-        qty_marketing: qtyBaru,
-      });
-    } else if (baris) {
-      await API.hapus(`${URL_ESTIMASI}/produk/${baris.id}`);
-    }
-    if (qtyBaru === 0) b.nilai = "";
+// Disimpan di belakang layar tanpa "Mohon tunggu...", supaya bisa terus mengetik.
+// Satu baris satu penyimpanan: kalau angkanya diganti lagi, disimpan setelah yang ini.
+function simpanQty(b) {
+  b.qtyDiminta = Math.max(0, Number(b.nilai) || 0);
+  if (b.qtyDiminta === 0) b.nilai = "";
+  if (!b.proses) {
+    b.proses = prosesSimpan(b).finally(() => (b.proses = null));
+  }
+  return b.proses;
+}
 
-    // Ambil ulang daftar produk form (tabel tidak digambar ulang, supaya kursor tidak pindah)
-    const terbaru = await API.get(`${URL_ESTIMASI}/${e.id}`);
-    e.produk = terbaru.produk;
-    b.kelas = kelasBarisDraft(b.qtyLama, qtyBaru);
+async function prosesSimpan(b) {
+  const e = estimasiAktif.value;
+  try {
+    // Tadi gagal: cek dulu isi di server, supaya produk tidak tercatat dua kali
+    if (b.gagal) {
+      b.gagal = "";
+      const terbaru = await API.get(`${URL_ESTIMASI}/${e.id}`, true);
+      // Hanya baris ini yang diganti, baris lain mungkin sedang disimpan
+      const bukanIni = (p) => p.produk_id !== b.produk.id;
+      e.produk = [
+        ...e.produk.filter(bukanIni),
+        ...terbaru.produk.filter((p) => !bukanIni(p)),
+      ];
+    }
+    let qty;
+    do {
+      qty = b.qtyDiminta;
+      await kirimQty(e, b.produk.id, qty);
+    } while (qty !== b.qtyDiminta);
+    b.kelas = kelasBarisDraft(b.qtyLama, qty);
   } catch (err) {
-    // Gagal: kembalikan angka lama di kotak
-    b.nilai =
-      baris && Number(baris.qty_marketing) > 0 ? baris.qty_marketing : "";
-    tampilkanPesan(err.message, "error");
+    b.gagal = err.message;
   }
 }
 
-// Saat DIKIRIM / DIGANTIKAN: hanya produk yang ada di form + hasil PPIC
+// - Diisi angka > 0 dan produk belum ada di form -> tambah
+// - Diisi angka > 0 dan produk sudah ada         -> ubah
+// - Dikosongkan / 0 dan produk sudah ada         -> hapus dari form
+async function kirimQty(e, produkId, qty) {
+  const baris = e.produk.find((p) => p.produk_id === produkId);
+  if (qty > 0 && !baris) {
+    const baru = await API.post(
+      `${URL_ESTIMASI}/${e.id}/produk`,
+      { produk_id: produkId, qty_marketing: qty },
+      true,
+    );
+    e.produk.push(baru);
+  } else if (qty > 0) {
+    await API.put(
+      `${URL_ESTIMASI}/produk/${baris.id}/marketing`,
+      { qty_marketing: qty },
+      true,
+    );
+    baris.qty_marketing = qty;
+  } else if (baris) {
+    await API.hapus(`${URL_ESTIMASI}/produk/${baris.id}`, true);
+    e.produk = e.produk.filter((p) => p.id !== baris.id);
+  }
+}
+
+// Tunggu semua angka tersimpan (yang gagal dicoba sekali lagi).
+// Hasilnya jumlah baris yang tetap gagal
+async function tungguTersimpan() {
+  mulaiMemuat();
+  try {
+    await Promise.all(barisDraft.value.map((b) => b.proses));
+    await Promise.all(
+      barisDraft.value.filter((b) => b.gagal).map((b) => simpanQty(b)),
+    );
+  } finally {
+    selesaiMemuat();
+  }
+  return barisDraft.value.filter((b) => b.gagal).length;
+}
+
+// Tab ditutup saat masih ada angka yang belum tersimpan: browser bertanya dulu
+function cegahTutup(e) {
+  if (barisDraft.value.some((b) => b.proses || b.gagal)) e.preventDefault();
+}
+
+// Saat DIKIRIM / DIGANTIKAN: semua produk brand + hasil PPIC. Yang tidak diisi: 0
 const KOLOM_TERKIRIM = [
   "Kode produk",
   "Nama produk",
@@ -281,45 +346,49 @@ const KOLOM_TERKIRIM = [
 const barisTerkirim = computed(() => {
   const e = estimasiAktif.value;
   const adaRevisi = e.revisi_ke > 0;
-  return e.produk.map((p) => {
-    const qtyLama = adaRevisi ? qtySebelumnya.value[p.produk_id] : undefined;
-    const produkBaru =
-      adaRevisi && qtyLama === undefined && Number(p.qty_marketing) > 0;
-    // Estimasi 0 = baris yang ditambahkan PPIC, tampil "-"
-    const qtyTampil = Number(p.qty_marketing) > 0 ? p.qty_marketing : "-";
-    let kelas = "";
-    if (produkBaru) kelas = "baris-baru";
-    else if (
-      qtyLama !== undefined &&
-      Number(qtyLama) !== Number(p.qty_marketing)
-    )
-      kelas = "baris-berubah";
+  // Produk di form yang sudah pindah ke brand lain tetap ikut, di paling bawah
+  const pindahBrand = e.produk
+    .filter((p) => !semuaProduk.value.some((x) => x.id === p.produk_id))
+    .map((p) => ({ ...p, id: p.produk_id }));
+
+  return [...semuaProduk.value, ...pindahBrand].map((produk) => {
+    const p = e.produk.find((x) => x.produk_id === produk.id); // undefined = tidak ada di form
+    const qty = Number(p?.qty_marketing) || 0; // 0 = tidak diisi marketing
+    const qtyLama = adaRevisi ? qtySebelumnya.value[produk.id] : undefined;
+    const berubah = qtyLama !== undefined && Number(qtyLama) !== qty;
+
+    let kelas = p ? "" : "baris-kosong";
+    let tanda = null; // { teks, kelas } di bawah nama produk
+    if (adaRevisi && qtyLama === undefined && qty > 0) {
+      kelas = "baris-baru";
+      tanda = { teks: "Produk baru pada revisi ini", kelas: "baru" };
+    } else if (berubah && qty === 0) {
+      kelas = "baris-dihapus";
+      tanda = { teks: "Dihapus pada revisi ini", kelas: "dihapus" };
+    } else if (berubah) kelas = "baris-berubah";
+
     return {
+      produk,
       p,
-      produkBaru,
+      qty,
       kelas,
-      qtyTampil,
-      sebelumnya:
-        qtyLama !== undefined && Number(qtyLama) !== Number(qtyTampil)
-          ? `Sebelumnya: ${qtyLama}`
-          : "",
+      tanda,
+      sebelumnya: berubah ? `Sebelumnya: ${qtyLama}` : "",
     };
   });
-});
-
-// Produk yang ada di versi sebelumnya tapi dihapus di revisi ini
-const barisDihapus = computed(() => {
-  const e = estimasiAktif.value;
-  if (!(e.revisi_ke > 0)) return [];
-  const idSekarang = e.produk.map((p) => p.produk_id);
-  return e.produk_sebelumnya.filter(
-    (p) => !idSekarang.includes(p.produk_id) && Number(p.qty_marketing) > 0,
-  );
 });
 
 // ========== KIRIM KE PPIC ==========
 async function kirimEstimasi() {
   const e = estimasiAktif.value;
+  const jumlahGagal = await tungguTersimpan();
+  if (jumlahGagal > 0) {
+    tampilkanPesan(
+      `${jumlahGagal} angka belum tersimpan, estimasi belum dikirim. Periksa baris yang bertanda merah.`,
+      "error",
+    );
+    return;
+  }
   if (jumlahProdukTerisi.value === 0) {
     tampilkanPesan(
       "Isi estimasi minimal satu produk sebelum mengirim",
@@ -375,7 +444,11 @@ async function simpanRevisi() {
   }
 }
 
-onMounted(muatData);
+onMounted(() => {
+  muatData();
+  window.addEventListener("beforeunload", cegahTutup);
+});
+onUnmounted(() => window.removeEventListener("beforeunload", cegahTutup));
 </script>
 
 <template>
@@ -435,7 +508,7 @@ onMounted(muatData);
                   Alasan revisi: {{ e.alasan_revisi }}
                 </div>
               </div>
-              <!-- Kanan kartu: satu lencana status (+ Hapus kalau draft) -->
+              <!-- Kanan kartu: status (+ Hapus kalau draft) -->
               <div class="aksi-kartu">
                 <LencanaStatus :estimasi="e" /><button
                   v-if="e.status === 'draft'"
@@ -452,10 +525,14 @@ onMounted(muatData);
       </section>
 
       <!-- ===== TAMPILAN 2: DETAIL SATU ESTIMASI ===== -->
-      <section v-if="estimasiAktif" id="tampilan-detail">
-        <button id="tombol-kembali" class="sekunder" @click="kembaliKeDaftar">
-          &larr; Kembali ke daftar
-        </button>
+      <section
+        v-if="estimasiAktif"
+        id="tampilan-detail"
+        :class="{ 'detail-draft': estimasiAktif.status === 'draft' }"
+      >
+        <a href="#" class="link-kembali" @click.prevent="kembaliKeDaftar"
+          >‹ Kembali ke daftar</a
+        >
 
         <div class="kartu-data">
           <div class="kepala-kartu">
@@ -467,7 +544,7 @@ onMounted(muatData);
                 >
               </div>
               <div class="judul-kartu">
-                {{ estimasiAktif.nama_brand }} · Periode
+                Periode
                 {{
                   formatPeriode(
                     estimasiAktif.periode,
@@ -487,7 +564,7 @@ onMounted(muatData);
               </button>
               <button
                 id="tombol-revisi"
-                class="sekunder"
+                class="tombol-garis"
                 :hidden="estimasiAktif.status !== 'dikirim'"
                 @click="bukaModalRevisi"
               >
@@ -507,22 +584,16 @@ onMounted(muatData);
             Alasan revisi: {{ estimasiAktif.alasan_revisi || "-" }}
           </div>
 
+          <!-- Waktu dikirim / diterima baru tampil kalau sudah terjadi -->
           <div id="detail-info" class="spek-grid">
-            <KotakSpek
-              label="Periode"
-              :nilai="
-                formatPeriode(
-                  estimasiAktif.periode,
-                  estimasiAktif.periode_selesai,
-                )
-              "
-            />
             <KotakSpek label="Jumlah produk" :nilai="jumlahProdukTerisi" />
             <KotakSpek
+              v-if="estimasiAktif.dikirim_pada"
               label="Dikirim pada"
               :nilai="formatWaktu(estimasiAktif.dikirim_pada)"
             />
             <KotakSpek
+              v-if="estimasiAktif.diterima_pada"
               label="Diterima PPIC"
               :nilai="formatWaktu(estimasiAktif.diterima_pada)"
             />
@@ -531,7 +602,10 @@ onMounted(muatData);
           <div class="bagian-item">
             <div class="gulir-tabel">
               <!-- Saat draft: semua produk brand, marketing tinggal isi angka -->
-              <table v-if="estimasiAktif.status === 'draft'" class="tabel-item">
+              <table
+                v-if="estimasiAktif.status === 'draft'"
+                class="tabel-item tabel-draft"
+              >
                 <thead id="kepala-tabel-detail">
                   <tr>
                     <th>Kode produk</th>
@@ -559,10 +633,18 @@ onMounted(muatData);
                         v-model="b.nilai"
                         type="number"
                         min="0"
-                        class="input-qty"
+                        :class="['input-qty', { gagal: b.gagal }]"
                         @change="simpanQty(b)"
-                        @keydown.enter="enterQty"
+                        @keydown="pindahQty($event, b)"
                       />
+                      <a
+                        v-if="b.gagal"
+                        href="#"
+                        class="qty-gagal"
+                        :title="b.gagal"
+                        @click.prevent="simpanQty(b)"
+                        >Gagal, coba lagi</a
+                      >
                       <div v-if="b.sebelumnya" class="qty-sebelumnya">
                         {{ b.sebelumnya }}
                       </div>
@@ -571,7 +653,7 @@ onMounted(muatData);
                 </tbody>
               </table>
 
-              <!-- Saat dikirim / digantikan: produk di form + hasil PPIC -->
+              <!-- Saat dikirim / digantikan: semua produk brand + hasil PPIC -->
               <table v-else class="tabel-item">
                 <thead id="kepala-tabel-detail">
                   <tr>
@@ -579,51 +661,37 @@ onMounted(muatData);
                   </tr>
                 </thead>
                 <tbody id="tabel-detail">
-                  <tr
-                    v-if="
-                      estimasiAktif.produk.length === 0 &&
-                      !(estimasiAktif.revisi_ke > 0)
-                    "
-                  >
+                  <tr v-if="barisTerkirim.length === 0">
                     <td :colspan="KOLOM_TERKIRIM.length" class="kosong">
-                      Form ini tidak berisi produk.
+                      Brand ini belum punya produk.
                     </td>
                   </tr>
-                  <tr v-for="b in barisTerkirim" :key="b.p.id" :class="b.kelas">
-                    <td class="kode-item">{{ b.p.kode_produk || "-" }}</td>
+                  <tr
+                    v-for="b in barisTerkirim"
+                    :key="b.produk.id"
+                    :class="b.kelas"
+                  >
+                    <td class="kode-item">{{ b.produk.kode_produk || "-" }}</td>
                     <td>
-                      {{ b.p.nama_produk
-                      }}<span v-if="b.produkBaru" class="tanda-perubahan baru"
-                        >Produk baru pada revisi ini</span
+                      {{ b.produk.nama_produk
+                      }}<span
+                        v-if="b.tanda"
+                        :class="['tanda-perubahan', b.tanda.kelas]"
+                        >{{ b.tanda.teks }}</span
                       >
                     </td>
                     <td>
-                      {{ b.qtyTampil }}
+                      {{ b.qty }}
                       <div v-if="b.sebelumnya" class="qty-sebelumnya">
                         {{ b.sebelumnya }}
                       </div>
                     </td>
-                    <td>{{ b.p.rakit_minggu_depan }}</td>
-                    <td>{{ b.p.rakit_sisa_minggu_ini }}</td>
-                    <td :class="`ppic-${b.p.status_ppic}`">
-                      {{ b.p.status_ppic }}
+                    <td>{{ b.p?.rakit_minggu_depan ?? 0 }}</td>
+                    <td>{{ b.p?.rakit_sisa_minggu_ini ?? 0 }}</td>
+                    <td :class="b.p && `ppic-${b.p.status_ppic}`">
+                      {{ b.p?.status_ppic || "-" }}
                     </td>
-                    <td>{{ b.p.keterangan || "-" }}</td>
-                  </tr>
-                  <tr
-                    v-for="p in barisDihapus"
-                    :key="`hapus-${p.produk_id}`"
-                    class="baris-dihapus"
-                  >
-                    <td>{{ p.kode_produk || "-" }}</td>
-                    <td>
-                      {{ p.nama_produk
-                      }}<span class="tanda-perubahan dihapus"
-                        >Dihapus pada revisi ini</span
-                      >
-                    </td>
-                    <td>{{ p.qty_marketing }}</td>
-                    <td v-for="i in KOLOM_TERKIRIM.length - 3" :key="i"></td>
+                    <td>{{ b.p?.keterangan || "-" }}</td>
                   </tr>
                 </tbody>
               </table>

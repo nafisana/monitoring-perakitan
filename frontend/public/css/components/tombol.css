@@ -35,7 +35,7 @@ button.tombol-ubah:hover {
   background: var(--biru-muda);
 }
 
-/* Ubah & Hapus di daftar, tabel, dan kartu: garis tepi, ukuran sama, beda warna saja */
+/* Ubah & Hapus: garis tepi, ukuran sama, beda warna saja. Di kartu lebih besar (kartu.css) */
 .tombol-baris {
   display: flex;
   gap: 8px;

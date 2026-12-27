@@ -63,17 +63,6 @@ function adaPerubahan() {
   return Object.keys(kmDiubah.value).length > 0;
 }
 
-// Enter = pindah ke kotak di bawahnya (kolom yang sama), seperti Excel
-function pindahKeBawah(event) {
-  const td = event.target.closest("td");
-  const tr = td.parentElement.nextElementSibling;
-  const bawah = tr && tr.cells[td.cellIndex]?.querySelector("input");
-  if (bawah) {
-    bawah.focus();
-    bawah.select();
-  }
-}
-
 // ========== 1. AMBIL DATA ==========
 async function muatKeluarMasuk() {
   const tanggal = tanggalMinggu.value;
@@ -313,7 +302,6 @@ onMounted(muatKeluarMasuk);
                       { diubah: kunciSel(it.item_id, tgl, s) in kmDiubah },
                     ]"
                     @input="catatSel(kunciSel(it.item_id, tgl, s), $event)"
-                    @keydown.enter.prevent="pindahKeBawah"
                   />
                 </td>
               </template>

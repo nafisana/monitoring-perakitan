@@ -31,60 +31,30 @@
   color: var(--teks-redup);
 }
 
-/* ---------- 2. Lencana & tombol di kanan kepala kartu ---------- */
-/* Lencana dan tombol sejajar, rata tengah */
-.aksi-kartu,
+/* ---------- 2. Status & tombol di kanan kepala kartu ---------- */
+/* Status, tombol, dan progres sejajar, rata tengah */
 .eo-aksi-tambahan {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 16px;
 }
-.aksi-kartu button,
 .eo-aksi-tambahan button {
   margin: 0;
 }
 
-/* Bentuk dasar lencana */
-.lencana-progres,
-.lencana-perlu-dicek,
-.lencana-diterima {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 28px;
-  padding: 0 14px;
-  line-height: 1;
-  border-radius: 14px;
-  font-size: var(--huruf-tabel);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-/* Progres "2 / 5 diperiksa": oranye, hijau kalau selesai */
+/* Progres "2 / 5 diperiksa": tulisan biasa, hijau kalau selesai */
 .lencana-progres {
-  background: #fff4e6;
-  color: #d9480f;
+  font-size: var(--huruf);
+  color: var(--teks-redup);
 }
 .lencana-progres.selesai {
-  background: #e6fcf5;
-  color: #087f5b;
-}
-
-/* Perlu dicek (merah) / Diterima (hijau tegas, sama dengan halaman marketing) */
-.lencana-perlu-dicek {
-  background: #ffe3e3;
-  color: var(--merah);
-}
-.lencana-diterima {
-  background: var(--hijau);
-  color: #fff;
+  color: var(--hijau);
 }
 
 /* ---------- 3. Halaman detail ---------- */
-/* Tombol "← Kembali ke daftar" */
-#eo-kembali {
-  margin: 0 0 12px;
+/* Jarak link "‹ Kembali ke daftar" ke kartu */
+#eo-detail .kartu-data {
+  margin-top: 12px;
 }
 
 /* Kotak alasan revisi */
@@ -97,9 +67,26 @@
   font-size: var(--huruf);
 }
 
-/* Kotak info (Periode, Dikirim pada): lebar tetap, rata kiri */
+/* Info di bawah judul (Dikirim pada, Diterima PPIC): satu baris teks tanpa kotak */
 #eo-info {
-  grid-template-columns: repeat(auto-fill, 240px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 8px 0 14px;
+}
+#eo-info .spek-kotak {
+  flex-direction: row;
+  gap: 6px;
+  padding: 0;
+  background: none;
+}
+#eo-info .spek-label,
+#eo-info .spek-nilai {
+  font-size: var(--huruf-tabel); /* sama dengan isi tabel */
+}
+#eo-info .spek-label {
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 /* Teks petunjuk di atas tabel */
@@ -158,6 +145,16 @@
 .ppic-ditolak {
   color: var(--merah);
   font-weight: 600;
+}
+
+/* Baris gagal tersimpan: kotak merah + link "Gagal, coba lagi" di kolom Status */
+.baris-gagal input {
+  border-color: var(--merah);
+  background: var(--merah-muda);
+}
+.simpan-gagal {
+  color: var(--merah);
+  white-space: nowrap;
 }
 
 /* Tombol ✓ ✗ berdampingan */

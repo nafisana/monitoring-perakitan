@@ -130,14 +130,6 @@ async function lepasSO() {
   return true;
 }
 
-// Enter = pindah ke kotak di bawahnya (kolom yang sama)
-function enterSO(event) {
-  const kolom = event.target.dataset.kolom;
-  let tr = event.target.closest("tr").nextElementSibling;
-  while (tr && tr.hidden) tr = tr.nextElementSibling;
-  if (tr) tr.querySelector(`input[data-kolom="${kolom}"]`).focus();
-}
-
 async function gantiTanggalSO() {
   if (await bolehTinggalkanSO()) muatFormSO();
 }
@@ -398,9 +390,7 @@ defineExpose({ muatStok, lepasSO });
                     type="number"
                     min="0"
                     class="input-so"
-                    data-kolom="box"
                     @input="catatSO(r)"
-                    @keydown.enter.prevent="enterSO"
                   />
                 </td>
                 <td>
@@ -409,9 +399,7 @@ defineExpose({ muatStok, lepasSO });
                     type="number"
                     min="0"
                     class="input-so"
-                    data-kolom="ecer"
                     @input="catatSO(r)"
-                    @keydown.enter.prevent="enterSO"
                   />
                 </td>
               </tr>

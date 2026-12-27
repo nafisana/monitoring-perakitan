@@ -116,6 +116,8 @@ td.minus {
 .tabel-beku {
   max-height: calc(100vh - 199px);
   overflow: auto;
+  /* Baris yang dituju panah atas tidak tertutup judul tabel */
+  scroll-padding-top: 60px;
   border: 1px solid var(--garis);
 }
 /* bungkus .gulir-tabel di dalam .tabel-beku tidak boleh memotong */

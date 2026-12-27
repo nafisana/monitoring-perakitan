@@ -28,7 +28,8 @@
 
   --tinggi-kontrol: 34px; /* isian, pilihan, dan tombol utama */
   --tinggi-kontrol-tabel: 24px; /* isian di dalam tabel */
-  /* Tombol kecil: Ubah, Hapus, dan tombol di dalam tabel */
+  --lebar-tombol-aksi: 72px; /* Ubah dan Hapus di kartu, tingginya --tinggi-kontrol */
+  /* Tombol kecil: Ubah dan Hapus di daftar (Brand, Warna), dan tombol di dalam tabel */
   --lebar-tombol-kecil: 50px;
   --tinggi-tombol-kecil: 20px;
   --huruf-tombol-kecil: 11px;
@@ -36,6 +37,10 @@
 
 * {
   box-sizing: border-box;
+}
+/* Kotak yang dituju panah atas tidak tertutup bar atas */
+html {
+  scroll-padding-top: calc(var(--tinggi-nav) + 12px);
 }
 body {
   font-family: "Inter", sans-serif;

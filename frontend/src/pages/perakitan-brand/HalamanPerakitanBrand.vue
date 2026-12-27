@@ -23,6 +23,7 @@ const DAFTAR_TAB = [
 
 const brand = ref(null);
 const tabAktif = ref("");
+const tabEstimasi = ref(null);
 const tabStok = ref(null);
 const tabKekurangan = ref(null);
 const tabPoMesin = ref(null);
@@ -53,6 +54,8 @@ function bukaTab(nama) {
 async function pilihTab(nama) {
   // Pindah tab saat ada SO belum disimpan: tanya dulu
   if (nama !== "stok" && !(await tabStok.value.lepasSO())) return;
+  // Isian Estimasi Order yang masih disimpan ditunggu dulu
+  if (tabAktif.value === "estimasi") await tabEstimasi.value.tungguTersimpan();
   bukaTab(nama);
   // Muat ulang supaya stok terbaru ikut terhitung
   if (nama === "stok") tabStok.value.muatStok();
@@ -84,7 +87,11 @@ onMounted(muatBrand);
         </button>
       </div>
 
-      <TabEstimasi :brand-id="BRAND_ID" :aktif="tabAktif === 'estimasi'" />
+      <TabEstimasi
+        ref="tabEstimasi"
+        :brand-id="BRAND_ID"
+        :aktif="tabAktif === 'estimasi'"
+      />
       <TabKeluarMasuk
         :brand-id="BRAND_ID"
         :aktif="tabAktif === 'keluar-masuk'"

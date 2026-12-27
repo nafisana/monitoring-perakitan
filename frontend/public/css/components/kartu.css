@@ -44,6 +44,7 @@ main.lebar > .kartu {
 }
 .aksi-kartu {
   display: flex;
+  align-items: center;
   gap: 8px;
 }
 .aksi-kartu button {
@@ -51,10 +52,50 @@ main.lebar > .kartu {
   min-width: 70px;
   font-size: var(--huruf);
 }
+
+/* Ubah & Hapus di kartu (Marketing, Produk): setinggi tombol utama */
 .aksi-kartu .tombol-ubah,
 .aksi-kartu .tombol-hapus {
-  min-width: var(--lebar-tombol-kecil);
-  font-size: var(--huruf-tombol-kecil); /* sama dengan di tabel dan daftar */
+  width: var(--lebar-tombol-aksi);
+  height: var(--tinggi-kontrol);
+  font-size: var(--huruf);
+}
+
+/* Status estimasi: titik warna + tulisan biasa, supaya tidak tampak seperti tombol */
+.lencana-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--huruf);
+  font-weight: 500;
+  color: var(--teks);
+}
+.lencana-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--warna-status, var(--teks-redup));
+}
+.status-draft {
+  --warna-status: #e67700;
+}
+.status-dikirim {
+  --warna-status: var(--biru);
+}
+.status-diterima {
+  --warna-status: var(--hijau);
+}
+.status-perlu-dicek {
+  --warna-status: var(--merah);
+}
+.status-digantikan {
+  color: var(--teks-redup);
+}
+
+/* Beri jarak dari tombol di sebelahnya */
+.aksi-kartu .lencana-status:not(:last-child) {
+  margin-right: 8px;
 }
 
 /* Kotak-kotak info berlabel */

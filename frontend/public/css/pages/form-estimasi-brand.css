@@ -21,11 +21,6 @@ main.lebar {
   text-decoration: underline;
 }
 
-/* Tombol "← Kembali ke daftar" di halaman detail */
-#tombol-kembali {
-  margin: 0 0 4px;
-}
-
 /* ---------- 2. Daftar estimasi ---------- */
 /* Link kembali dan filter di kiri, tombol buat di kanan */
 .baris-filter .link-kembali {
@@ -66,56 +61,18 @@ main.lebar {
   color: var(--teks-redup);
 }
 
-/* ---------- 3. Lencana status & tombol di kanan kartu ---------- */
-/* Lencana status dan tombol sejajar, rata tengah */
-.aksi-kartu {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.aksi-kartu button {
-  margin: 0;
+/* ---------- 3. Halaman detail ---------- */
+/* Saat draft kolomnya hanya tiga: halaman lebih sempit, supaya kotak estimasi dekat nama */
+.detail-draft {
+  max-width: 680px;
+  margin: 0 auto;
 }
 
-/* Bentuk dasar lencana status */
-.lencana-status {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 28px;
-  padding: 0 14px;
-  line-height: 1;
-  border-radius: 14px;
-  font-size: var(--huruf-tabel);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+/* Jarak link "‹ Kembali ke daftar" ke kartu */
+#tampilan-detail .kartu-data {
+  margin-top: 12px;
 }
 
-/* Warna per status: draft → dikirim → diterima PPIC / digantikan */
-.status-draft {
-  background: #fff4e6;
-  color: #d9480f;
-}
-.status-dikirim {
-  background: #e6fcf5;
-  color: #087f5b;
-}
-.status-diterima {
-  background: var(--hijau);
-  color: #fff;
-}
-.status-digantikan {
-  background: var(--latar-abu);
-  color: var(--teks-redup);
-}
-
-/* Tombol "Buat Revisi" */
-#tombol-revisi:hover {
-  background: var(--biru-tua);
-}
-
-/* ---------- 4. Halaman detail ---------- */
 /* Kotak alasan revisi (kuning) / catatan digantikan (abu-abu) */
 .catatan-revisi {
   margin: 12px 0;
@@ -130,18 +87,45 @@ main.lebar {
   border-left-color: #adb5bd;
 }
 
-/* Kotak info (Periode, Jumlah produk, dll.): lebar tetap, rata kiri */
+/* Info di bawah judul (Jumlah produk, Dikirim pada, dll.): satu baris teks tanpa kotak */
 #detail-info {
-  grid-template-columns: repeat(auto-fill, 240px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 8px 0 14px;
+}
+#detail-info .spek-kotak {
+  flex-direction: row;
+  gap: 6px;
+  padding: 0;
+  background: none;
+}
+#detail-info .spek-label,
+#detail-info .spek-nilai {
+  font-size: var(--huruf-tabel); /* sama dengan isi tabel */
+}
+#detail-info .spek-label {
+  text-transform: none;
+  letter-spacing: 0;
 }
 
-/* ---------- 5. Tabel produk ---------- */
+/* ---------- 4. Tabel produk ---------- */
 /* Kode produk, angka, dan status rata tengah; nama & keterangan rata kiri */
 #kepala-tabel-detail th:nth-child(1),
 #tabel-detail td:nth-child(1),
 #kepala-tabel-detail th:nth-child(n + 3):nth-child(-n + 6),
 #tabel-detail td:nth-child(n + 3):nth-child(-n + 6) {
   text-align: center;
+}
+
+/* Saat draft: tabel selebar kartu, tidak perlu digeser di HP */
+.tabel-item.tabel-draft {
+  min-width: 0;
+}
+.tabel-draft th:not(:nth-child(2)),
+.tabel-draft .kode-item {
+  width: 1%; /* kode dan estimasi selebar isinya, sisanya untuk nama */
+  white-space: nowrap;
 }
 
 /* Kotak isian qty: di tengah, tanpa panah atas-bawah */
@@ -159,6 +143,26 @@ main.lebar {
   margin: 0;
 }
 
+/* Angka gagal tersimpan: kotak merah + link "Gagal, coba lagi" di bawahnya */
+.input-qty.gagal {
+  border-color: var(--merah);
+  background: var(--merah-muda);
+}
+.qty-gagal {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--huruf-kecil);
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--merah);
+}
+
+/* Produk tanpa estimasi (form terkirim): angka 0 pudar */
+.tabel-item tr.baris-kosong td:nth-child(n + 3) {
+  color: var(--teks-redup);
+}
+
 /* Status PPIC per baris */
 .ppic-menunggu {
   color: var(--teks-redup);
@@ -172,7 +176,7 @@ main.lebar {
   font-weight: 600;
 }
 
-/* ---------- 6. Tanda perubahan pada revisi ---------- */
+/* ---------- 5. Tanda perubahan pada revisi ---------- */
 /* "Sebelumnya: 30" kecil di bawah angka / kotak estimasi pada revisi */
 td .qty-sebelumnya {
   display: block;
@@ -210,7 +214,7 @@ td .qty-sebelumnya {
   color: var(--merah);
 }
 
-/* ---------- 7. Pop up Buat Revisi ---------- */
+/* ---------- 6. Pop up Buat Revisi ---------- */
 /* Teks penjelasan di atas isian alasan */
 .teks-modal {
   font-size: var(--huruf);
