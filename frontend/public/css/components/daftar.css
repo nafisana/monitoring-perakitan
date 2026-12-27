@@ -18,10 +18,10 @@ main.sempit {
   flex: 1;
 }
 .baris-filter button {
-  height: 40px;
+  height: var(--tinggi-kontrol);
   margin: 0;
   padding: 0 18px;
-  font-size: 14px;
+  font-size: var(--huruf);
 }
 .baris-filter + .daftar {
   margin-top: 12px;
@@ -36,15 +36,15 @@ main.sempit {
   margin-bottom: 20px;
 }
 .kepala-daftar button {
-  height: 40px;
+  height: var(--tinggi-kontrol);
   margin-left: auto;
   padding: 0 18px;
-  font-size: 14px;
+  font-size: var(--huruf);
 }
 
 /* Teks jumlah kecil abu-abu */
 .info-jumlah {
-  font-size: 13px;
+  font-size: var(--huruf);
   color: var(--teks-redup);
   white-space: nowrap;
 }
@@ -61,7 +61,7 @@ main.sempit {
   align-items: center;
   padding: 10px 4px;
   border-bottom: 1px solid var(--garis);
-  font-size: 15px;
+  font-size: var(--huruf);
   color: var(--teks);
 }
 .daftar li:last-child {
@@ -85,7 +85,7 @@ main.sempit {
 .kode {
   color: var(--biru-tua);
   margin-left: 10px;
-  font-size: 12px;
+  font-size: var(--huruf-tabel);
   font-weight: 600;
 }
 
@@ -93,5 +93,5 @@ main.sempit {
 .keterangan {
   color: var(--teks-redup);
   margin-top: -8px;
-  font-size: 14px;
+  font-size: var(--huruf);
 }

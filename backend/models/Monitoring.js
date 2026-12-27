@@ -1,24 +1,17 @@
 const { pool } = require("../config/db");
 const Stok = require("./Stok");
 const { ErrorPengguna } = require("../utils/balasError");
+const { hitungMoq } = require("../utils/moq");
 
-const JAM_KERJA = 8;
 const BELUM_PERNAH_SO = "1900-01-01"; // pengganti tanggal SO untuk brand yang belum pernah SO
 
-// MOQ = 3600 / CT × CV × jam kerja, dibulatkan ke bawah
-// (null kalau CT atau CV casing belum diisi)
-function hitungMoq(ct, cv) {
-  if (!(Number(ct) > 0) || !(Number(cv) > 0)) return null;
-  const moq = (3600 * JAM_KERJA * Number(cv)) / Number(ct);
-  return Math.floor(Number(moq.toFixed(6)));
-}
-
-// Simpan qty banyak item sekaligus. qty 0 = hapus.
+// Simpan qty banyak item sekaligus. qty 0 = hapus, kecuali simpanNol
 // kunci: kolom selain item_id yang menentukan baris, contoh { brand_id, tanggal_so }
-async function simpanQty(conn, tabel, kunci, baris, oleh) {
+async function simpanQty(conn, tabel, kunci, baris, oleh, simpanNol = false) {
   const kolom = Object.keys(kunci);
-  const hapus = baris.filter((b) => b.qty === 0).map((b) => b.item_id);
-  const isi = baris.filter((b) => b.qty > 0);
+  const dihapus = (b) => b.qty === 0 && !simpanNol;
+  const hapus = baris.filter(dihapus).map((b) => b.item_id);
+  const isi = baris.filter((b) => !dihapus(b));
   if (hapus.length > 0) {
     await conn.query(
       `DELETE FROM ${tabel}
@@ -47,11 +40,11 @@ const Monitoring = {
   async ambilPerEstimasi(estimasi_marketing_id) {
     // 1. Ambil brand dari estimasi
     const [est] = await pool.query(
-      "SELECT brand_id FROM estimasi_marketing WHERE id = ?",
+      "SELECT brand_id, periode, periode_selesai FROM estimasi_marketing WHERE id = ?",
       [estimasi_marketing_id],
     );
     if (est.length === 0) throw new ErrorPengguna("Estimasi tidak ditemukan");
-    const { brand_id } = est[0];
+    const { brand_id, periode, periode_selesai } = est[0];
 
     // 2. Hasil SO terakhir per item
     const tanggal_so = await Stok.ambilTanggalSOTerakhir(brand_id);
@@ -70,17 +63,28 @@ const Monitoring = {
     );
     const petaKeb = new Map(keb.map((k) => [k.item_id, Number(k.keb_eo)]));
 
-    // 4. CT dan CV casing, PO minggu ini, rencana inject
+    // 4. CT dan CV casing, PO minggu ini, rencana inject, PO yang sudah dikirim ke mesin
     const [isian] = await pool.query(
       `SELECT i.id AS item_id, c.ct, c.cv,
-              po.qty AS po_pcs, ri.qty AS rencana_pcs
+              po.qty AS po_pcs, ri.qty AS rencana_pcs,
+              pm.qty AS terkirim_pcs
        FROM item i
        JOIN casing c ON c.id = i.casing_id
        LEFT JOIN po_minggu_ini po
          ON po.item_id = i.id AND po.brand_id = ? AND po.tanggal_so = ?
        LEFT JOIN rencana_inject ri
-         ON ri.item_id = i.id AND ri.estimasi_marketing_id = ?`,
-      [brand_id, tanggal_so || BELUM_PERNAH_SO, estimasi_marketing_id],
+         ON ri.item_id = i.id AND ri.estimasi_marketing_id = ?
+       LEFT JOIN po_mesin pm
+         ON pm.item_id = i.id AND pm.brand_id = ?
+        AND pm.periode = ? AND pm.periode_selesai = ?`,
+      [
+        brand_id,
+        tanggal_so || BELUM_PERNAH_SO,
+        estimasi_marketing_id,
+        brand_id,
+        periode,
+        periode_selesai,
+      ],
     );
     const petaIsian = new Map(isian.map((r) => [r.item_id, r]));
 
@@ -95,7 +99,9 @@ const Monitoring = {
         po_pcs: r.po_pcs,
         keb_eo: petaKeb.get(s.item_id) || 0,
         moq: hitungMoq(r.ct, r.cv),
-        rencana_pcs: r.rencana_pcs,
+        // Estimasi hasil revisi belum punya rencana: pakai quantity yang sudah dikirim
+        rencana_pcs: r.rencana_pcs ?? r.terkirim_pcs,
+        terkirim_pcs: r.terkirim_pcs,
       };
     });
     return { tanggal_so, items };
@@ -159,6 +165,7 @@ const Monitoring = {
         { estimasi_marketing_id },
         rencana,
         oleh,
+        true, // 0 disimpan, supaya PO yang sudah dikirim bisa dibatalkan
       );
       await conn.commit();
     } catch (err) {

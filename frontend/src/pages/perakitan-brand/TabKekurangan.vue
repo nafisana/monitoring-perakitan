@@ -2,8 +2,8 @@
 <script setup>
 import { computed, inject, nextTick, onMounted, ref, watch } from "vue";
 import { API } from "../../api.js";
-import { formatAngka } from "../../utils/format.js";
-import { tampilkanPesan } from "../../utils/pesan.js";
+import { formatAngka, periodeSingkat } from "../../utils/format.js";
+import { konfirmasi, tampilkanPesan } from "../../utils/pesan.js";
 
 const props = defineProps({
   brandId: { type: Number, required: true },
@@ -13,6 +13,7 @@ const props = defineProps({
 const user = inject("user");
 
 const URL_KEKURANGAN = "/api/monitoring";
+const URL_PO_MESIN = "/api/po-mesin";
 const URL_ESTIMASI = "/api/form-estimasi";
 
 const estimasiDikirim = ref([]); // estimasi dikirim milik brand ini
@@ -35,19 +36,6 @@ const belumDisimpan = ref({
   rencana: {},
   ...JSON.parse(localStorage.getItem(KUNCI_ISIAN)),
 });
-
-// periode "2026-11-30", selesai "2026-12-05" -> "30 Nov – 5 Des"
-function teksPeriode(mulai, selesai) {
-  if (!mulai) return "-";
-  const a = new Date(String(mulai).slice(0, 10) + "T00:00:00");
-  const b = selesai ? new Date(String(selesai).slice(0, 10) + "T00:00:00") : a;
-  const bln = (d) => d.toLocaleDateString("id-ID", { month: "short" });
-  const awal =
-    a.getMonth() === b.getMonth()
-      ? `${a.getDate()}`
-      : `${a.getDate()} ${bln(a)}`;
-  return `${awal} – ${b.getDate()} ${bln(b)}`;
-}
 
 // Tahun estimasi diambil dari tanggal mulai periode
 const tahunDari = (e) => String(e.periode).slice(0, 4);
@@ -101,7 +89,7 @@ async function muatKekurangan() {
   dataKekurangan.value = items.map((m) => ({
     ...m,
     isiPo: po[m.item_id] ?? m.po_pcs ?? "",
-    isiRencana: rencana[m.item_id] ?? m.rencana_pcs ?? "",
+    isiRencana: rencana[m.item_id] ?? (m.rencana_pcs || ""),
     // Dari angka tersimpan, supaya baris tidak hilang saat PO sedang diketik
     kurangTersimpan: m.so_pcs + (m.po_pcs || 0) - m.keb_eo < 0,
   }));
@@ -116,6 +104,12 @@ const rencanaDiubah = (m) => Number(m.isiRencana) !== (m.rencana_pcs || 0);
 const diubah = (m) => poDiubah(m) || rencanaDiubah(m);
 const kurangDariMoq = (m) =>
   Number(m.isiRencana) > 0 && m.moq !== null && m.isiRencana < m.moq;
+
+// Rencana inject yang tampil sudah sama dengan PO di mesin
+const terkirim = (m) =>
+  m.terkirim_pcs > 0 && Number(m.isiRencana) === m.terkirim_pcs;
+// PO baru, atau PO yang quantity-nya diubah / dikosongkan setelah dikirim
+const belumDikirim = (m) => Number(m.isiRencana) !== (m.terkirim_pcs || 0);
 
 const jumlahDiubah = computed(
   () => (dataKekurangan.value || []).filter(diubah).length,
@@ -156,33 +150,41 @@ async function tunjukkanRencana(m) {
   document.getElementById(`kc-rencana-${m.item_id}`).focus();
 }
 
+// true kalau semua rencana inject di baris ini memenuhi MOQ
+async function cekMoq(baris) {
+  const salah = baris.find(kurangDariMoq);
+  if (!salah) return true;
+  await tampilkanPesan(
+    `Rencana inject ${salah.kode_item} di bawah MOQ. Minimal ${formatAngka(salah.moq)} pcs.`,
+    "error",
+  );
+  tunjukkanRencana(salah);
+  return false;
+}
+
+async function simpanKeServer(baris) {
+  await API.put(`${URL_KEKURANGAN}/${pilihEstimasi.value}`, {
+    tanggal_so: belumDisimpan.value.tanggalSo,
+    po: baris
+      .filter(poDiubah)
+      .map((m) => ({ item_id: m.item_id, qty: Number(m.isiPo) })),
+    rencana: baris
+      .filter(rencanaDiubah)
+      .map((m) => ({ item_id: m.item_id, qty: Number(m.isiRencana) })),
+  });
+  belumDisimpan.value.po = {};
+  delete belumDisimpan.value.rencana[pilihEstimasi.value];
+}
+
 async function simpanIsian() {
   const baris = (dataKekurangan.value || []).filter(diubah);
   if (baris.length === 0) {
     tampilkanPesan("Tidak ada perubahan untuk disimpan", "error");
     return;
   }
-  const salah = baris.find((m) => rencanaDiubah(m) && kurangDariMoq(m));
-  if (salah) {
-    await tampilkanPesan(
-      `Rencana inject ${salah.kode_item} di bawah MOQ. Minimal ${formatAngka(salah.moq)} pcs.`,
-      "error",
-    );
-    tunjukkanRencana(salah);
-    return;
-  }
+  if (!(await cekMoq(baris.filter(rencanaDiubah)))) return;
   try {
-    await API.put(`${URL_KEKURANGAN}/${pilihEstimasi.value}`, {
-      tanggal_so: belumDisimpan.value.tanggalSo,
-      po: baris
-        .filter(poDiubah)
-        .map((m) => ({ item_id: m.item_id, qty: Number(m.isiPo) })),
-      rencana: baris
-        .filter(rencanaDiubah)
-        .map((m) => ({ item_id: m.item_id, qty: Number(m.isiRencana) })),
-    });
-    belumDisimpan.value.po = {};
-    delete belumDisimpan.value.rencana[pilihEstimasi.value];
+    await simpanKeServer(baris);
     tampilkanPesan("Data disimpan");
     await muatKekurangan();
   } catch (err) {
@@ -190,7 +192,34 @@ async function simpanIsian() {
   }
 }
 
-// ========== 4. TAMPILKAN TABEL ==========
+// ========== 4. KIRIM KE MESIN ==========
+// Perubahan yang belum disimpan ikut disimpan dulu, lalu rencana inject jadi PO
+async function kirimKeMesin() {
+  const semua = dataKekurangan.value || [];
+  const kirim = semua.filter(belumDikirim);
+  if (kirim.length === 0) {
+    tampilkanPesan("Tidak ada rencana inject baru untuk dikirim", "error");
+    return;
+  }
+  if (!(await cekMoq(kirim))) return;
+
+  if (!(await konfirmasi(`Kirim ${kirim.length} item ke mesin?`, "Ya, kirim")))
+    return;
+
+  try {
+    const baris = semua.filter(diubah);
+    if (baris.length > 0) await simpanKeServer(baris);
+    await API.post(`${URL_PO_MESIN}/${pilihEstimasi.value}`, {
+      item_ids: kirim.map((m) => m.item_id),
+    });
+    tampilkanPesan(`${kirim.length} item dikirim ke mesin`);
+  } catch (err) {
+    tampilkanPesan(err.message, "error");
+  }
+  await muatKekurangan();
+}
+
+// ========== 5. TAMPILKAN TABEL ==========
 const hasil = computed(() => {
   const kata = kcCari.value.trim().toUpperCase();
   return (dataKekurangan.value || []).filter(
@@ -230,7 +259,7 @@ defineExpose({ muatKekurangan });
             Belum ada estimasi dikirim
           </option>
           <option v-for="e in daftarEstimasi" :key="e.id" :value="e.id">
-            {{ teksPeriode(e.periode, e.periode_selesai) }} · {{ e.no_order
+            {{ periodeSingkat(e.periode, e.periode_selesai) }} · {{ e.no_order
             }}{{
               e.id !== pilihEstimasi && belumDisimpan.rencana[e.id]
                 ? " (belum disimpan)"
@@ -254,6 +283,9 @@ defineExpose({ muatKekurangan });
         >{{ jumlahDiubah }} item belum disimpan</span
       >
       <button type="button" id="kc-simpan" @click="simpanIsian">Simpan</button>
+      <button type="button" id="kc-kirim" class="terima" @click="kirimKeMesin">
+        Kirim ke Mesin
+      </button>
     </div>
 
     <div class="tabel-beku">
@@ -317,7 +349,7 @@ defineExpose({ muatKekurangan });
               <td :class="{ nol: !m.moq }">
                 {{ m.moq ? formatAngka(m.moq) : "-" }}
               </td>
-              <td>
+              <td :class="{ terkirim: terkirim(m) }">
                 <input
                   :id="`kc-rencana-${m.item_id}`"
                   v-model="m.isiRencana"

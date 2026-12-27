@@ -1,11 +1,11 @@
 .subjudul-kartu {
-  font-size: 20px;
+  font-size: var(--huruf-judul);
   font-weight: 700;
   color: var(--biru-tua);
   margin-bottom: 4px;
 }
 .judul-kartu {
-  font-size: 16px;
+  font-size: var(--huruf);
   font-weight: 600;
   color: var(--teks);
 }
@@ -16,7 +16,7 @@
   flex-wrap: wrap;
   gap: 2px 20px;
   margin-top: 6px;
-  font-size: 14px;
+  font-size: var(--huruf-tabel);
   color: var(--teks-redup);
 }
 .kartu-data .bagian-item {
@@ -85,7 +85,7 @@
   background: none;
   border: none;
   color: var(--biru-tua);
-  font-size: 14px;
+  font-size: var(--huruf);
 }
 #tombol-kembali:hover {
   text-decoration: underline;
@@ -249,7 +249,7 @@
 /* Jumlah warna di hasil cari casing (kanan, abu-abu) */
 .pemilih-item .hasil-baris .jumlah-warna {
   margin-left: auto;
-  font-size: 13px;
+  font-size: var(--huruf-tabel);
   color: var(--teks-redup);
 }
 
@@ -281,7 +281,7 @@
 }
 .kepala-panel-warna button {
   margin: 0;
-  height: 32px;
+  height: var(--tinggi-kontrol);
   padding: 0 14px;
 }
 /* Tombol Selesai: garis biru tema, bukan abu-abu */
@@ -296,7 +296,7 @@
 }
 .petunjuk-warna {
   margin: 6px 0 10px;
-  font-size: 12px;
+  font-size: var(--huruf-tabel);
   color: var(--teks-redup);
 }
 
@@ -339,11 +339,11 @@
   min-width: 0;
 }
 .nama-warna {
-  font-size: 14px;
+  font-size: var(--huruf);
   font-weight: 600;
   color: var(--teks);
 }
 .kode-warna {
-  font-size: 12px;
+  font-size: var(--huruf-tabel);
   color: var(--biru-tua);
 }

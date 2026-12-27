@@ -71,6 +71,19 @@ export function formatPeriode(mulai, selesai) {
   return `${dari.toLocaleDateString("id-ID", opsi)} – ${teksSampai}`;
 }
 
+// Periode tanpa tahun: "2026-11-30" dan "2026-12-05" -> "30 Nov – 5 Des"
+export function periodeSingkat(mulai, selesai) {
+  if (!mulai) return "-";
+  const a = new Date(String(mulai).slice(0, 10) + "T00:00:00");
+  const b = selesai ? new Date(String(selesai).slice(0, 10) + "T00:00:00") : a;
+  const bln = (d) => d.toLocaleDateString("id-ID", { month: "short" });
+  const awal =
+    a.getMonth() === b.getMonth()
+      ? `${a.getDate()}`
+      : `${a.getDate()} ${bln(a)}`;
+  return `${awal} – ${b.getDate()} ${bln(b)}`;
+}
+
 // Angka apa adanya tanpa titik ribuan, kosong jadi 0: 12500 -> "12500"
 export function formatAngka(n) {
   return String(Number(n || 0));

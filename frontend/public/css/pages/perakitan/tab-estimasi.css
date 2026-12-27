@@ -27,7 +27,7 @@
 /* Alasan revisi di bawah judul kartu */
 .alasan-kartu {
   margin-top: 4px;
-  font-size: 13px;
+  font-size: var(--huruf-tabel);
   color: var(--teks-redup);
 }
 
@@ -55,7 +55,7 @@
   padding: 0 14px;
   line-height: 1;
   border-radius: 14px;
-  font-size: 12px;
+  font-size: var(--huruf-tabel);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -94,7 +94,7 @@
   border-radius: 6px;
   background: #fff9db;
   border-left: 4px solid #fab005;
-  font-size: 14px;
+  font-size: var(--huruf);
 }
 
 /* Kotak info (Periode, Dikirim pada): lebar tetap, rata kiri */
@@ -104,7 +104,7 @@
 
 /* Teks petunjuk di atas tabel */
 .petunjuk {
-  font-size: 14px;
+  font-size: var(--huruf);
   color: var(--teks-redup);
   margin: 0 0 12px;
 }
@@ -193,7 +193,7 @@
 td .qty-sebelumnya {
   display: block;
   margin-top: 2px;
-  font-size: 11px;
+  font-size: var(--huruf-kecil);
   line-height: 1.2;
   color: var(--teks-redup);
   white-space: nowrap; /* satu baris, tidak turun ke bawah */
@@ -203,7 +203,7 @@ td .qty-sebelumnya {
 .tanda-perubahan {
   display: block;
   margin-top: 2px;
-  font-size: 12px;
+  font-size: var(--huruf-tabel);
   font-style: italic;
   font-weight: 400;
 }

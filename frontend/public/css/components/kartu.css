@@ -32,13 +32,13 @@ main.lebar > .kartu {
   align-items: center;
 }
 .subjudul-kartu {
-  font-size: 12px;
+  font-size: var(--huruf-tabel);
   color: var(--biru-tua);
   font-weight: 600;
   margin-bottom: 2px;
 }
 .judul-kartu {
-  font-size: 20px;
+  font-size: var(--huruf-judul);
   font-weight: 700;
   color: var(--teks);
 }
@@ -49,7 +49,7 @@ main.lebar > .kartu {
 .aksi-kartu button {
   margin: 0;
   min-width: 70px;
-  font-size: 14px;
+  font-size: var(--huruf);
 }
 .aksi-kartu .tombol-ubah,
 .aksi-kartu .tombol-hapus {
@@ -73,13 +73,13 @@ main.lebar > .kartu {
   gap: 2px;
 }
 .spek-label {
-  font-size: 10px;
+  font-size: var(--huruf-kecil);
   color: var(--teks-redup);
   text-transform: uppercase;
   letter-spacing: 0.3px;
 }
 .spek-nilai {
-  font-size: 14px;
+  font-size: var(--huruf);
   font-weight: 600;
   color: var(--teks);
 }
@@ -95,11 +95,11 @@ main.lebar > .kartu {
   align-items: center;
   margin-bottom: 8px;
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--huruf);
 }
 .kepala-item button {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--huruf-tabel);
   padding: 5px 12px;
 }
 /* Ukuran huruf semua tabel diatur di sini: judul kolom, isi, dan isian sama besar */
@@ -107,14 +107,11 @@ main.lebar > .kartu {
   font-size: var(--huruf-tabel);
 }
 .tabel-item .sub-th {
-  font-size: 10px;
+  font-size: var(--huruf-kecil);
 }
-/* Di HP ukuran huruf isian tetap 16px (lihat hp.css) */
-@media (min-width: 641px) {
-  .tabel-item input,
-  .daftar-komposisi input {
-    font-size: inherit;
-  }
+.tabel-item input,
+.daftar-komposisi input {
+  font-size: inherit;
 }
 .tabel-item th {
   font-size: inherit;
@@ -162,7 +159,7 @@ main.lebar > .kartu {
 }
 button.kecil {
   padding: 3px 10px;
-  font-size: 12px;
+  font-size: var(--huruf-tabel);
   min-width: 0;
   margin: 0;
 }
@@ -194,14 +191,14 @@ button.kecil {
 .hasil-baris {
   padding: 8px 12px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--huruf);
 }
 .hasil-baris:hover {
   background: var(--biru-muda);
 }
 .hasil-kosong {
   padding: 8px 12px;
-  font-size: 13px;
+  font-size: var(--huruf);
   color: var(--teks-redup);
   display: block;
 }
@@ -224,7 +221,7 @@ button.kecil {
   color: var(--biru-tua);
   border-radius: 12px;
   padding: 3px 4px 3px 10px;
-  font-size: 12px;
+  font-size: var(--huruf-tabel);
   font-weight: 600;
 }
 .chip button {
@@ -238,7 +235,7 @@ button.kecil {
 
 /* Pratinjau kecil di pop up */
 .pratinjau {
-  font-size: 14px;
+  font-size: var(--huruf);
   color: var(--teks-redup);
 }
 

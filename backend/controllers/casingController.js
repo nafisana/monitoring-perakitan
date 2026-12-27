@@ -1,4 +1,5 @@
 const Casing = require("../models/Casing");
+const PoMesin = require("../models/PoMesin");
 const { balasError } = require("../utils/balasError");
 
 exports.ambilSemua = async (req, res) => {
@@ -32,6 +33,7 @@ exports.tambah = async (req, res) => {
 
 exports.ubah = async (req, res) => {
   try {
+    await PoMesin.kunciPoLewat(req.params.id); // PO lama tetap memakai data casing lama
     const jumlah = await Casing.ubah(req.params.id, req.body);
     if (!jumlah)
       return res.status(404).json({ pesan: "Casing tidak ditemukan" });

@@ -1,0 +1,104 @@
+/* Tab PO Mesin (halaman perakitan-brand) */
+#pm-tahun {
+  width: 100px;
+  margin: 0;
+}
+#pm-estimasi {
+  width: 380px;
+  margin: 0;
+}
+#pm-cari {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Tinggi tabel sama dengan tab Kekurangan Casing */
+main:has(#tab-po-mesin.aktif) {
+  padding-bottom: 12px;
+}
+main:has(#tab-po-mesin.aktif) .kartu {
+  margin-bottom: 0;
+}
+#tab-po-mesin .tabel-beku {
+  max-height: calc(100vh - 170px);
+}
+.tabel-po-mesin {
+  table-layout: fixed;
+  min-width: 1200px;
+}
+/* Lebar kolom: LSD muat "28 Des – 2 Jan", jenis material muat "PP COPOLYMER" */
+.tabel-po-mesin th:nth-child(1) {
+  width: 76px;
+}
+.tabel-po-mesin th:nth-child(2) {
+  width: 170px;
+}
+.tabel-po-mesin th:nth-child(3) {
+  width: 300px;
+}
+.tabel-po-mesin th:nth-child(4) {
+  width: 108px;
+}
+.tabel-po-mesin th:nth-child(5) {
+  width: 112px;
+}
+.tabel-po-mesin th:nth-child(6) {
+  width: 70px;
+}
+.tabel-po-mesin th:nth-child(7) {
+  width: 58px;
+}
+.tabel-po-mesin th:nth-child(8) {
+  width: 50px;
+}
+.tabel-po-mesin th:nth-child(9) {
+  width: 34px;
+}
+.tabel-po-mesin th:nth-child(10) {
+  width: 56px;
+}
+.tabel-po-mesin th:nth-child(11) {
+  width: 56px;
+}
+.tabel-po-mesin th:nth-child(12) {
+  width: 80px;
+}
+
+/* Semua kolom rata tengah, kecuali nama item */
+.tabel-po-mesin th,
+.tabel-po-mesin td {
+  padding-inline: 6px;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tabel-po-mesin td:nth-child(2) {
+  font-weight: 400;
+}
+.tabel-po-mesin td:nth-child(3) {
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+/* Nama material yang sangat panjang turun baris */
+.tabel-po-mesin td:nth-child(5) {
+  white-space: normal;
+}
+.tabel-po-mesin tbody tr:hover td {
+  background: var(--latar);
+}
+.tabel-po-mesin .sub-th {
+  display: block;
+  font-weight: 500;
+  color: var(--teks-redup);
+}
+/* Tanda quantity yang direvisi */
+.tabel-po-mesin .direvisi {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #fde3c8;
+  color: #8a4310;
+}
+.tabel-po-mesin td.nol {
+  color: color-mix(in srgb, var(--teks-redup) 55%, var(--muka));
+}

@@ -17,9 +17,16 @@
 
   --sudut-tombol: 4px; /* lengkung sudut semua tombol */
 
-  --tinggi-nav: 60px; /* tinggi bar atas (dipakai juga bar yang menempel) */
+  --tinggi-nav: 52px; /* tinggi bar atas (dipakai juga bar yang menempel) */
   --lebar-menu: 248px; /* lebar menu samping */
-  --huruf-tabel: 12px; /* judul kolom dan isi semua tabel */
+
+  /* Ukuran huruf: cukup 4 tingkat, dipakai semua halaman */
+  --huruf-judul: 16px; /* judul kartu dan pop up */
+  --huruf: 13px; /* tulisan biasa: menu, tab, link, isian, tombol */
+  --huruf-tabel: 12px; /* isi tabel dan keterangan */
+  --huruf-kecil: 11px; /* tulisan kecil: peran user, "(pcs)" di judul kolom */
+
+  --tinggi-kontrol: 34px; /* isian, pilihan, dan tombol utama */
   --tinggi-kontrol-tabel: 24px; /* isian di dalam tabel */
   /* Tombol kecil: Ubah, Hapus, dan tombol di dalam tabel */
   --lebar-tombol-kecil: 50px;
@@ -35,6 +42,7 @@ body {
   margin: 0;
   background: var(--latar);
   color: var(--teks);
+  font-size: var(--huruf);
 }
 
 /* ---------- 2. Bar atas ---------- */
@@ -54,7 +62,7 @@ body {
 .judul-bar {
   min-width: 0; /* nama brand panjang turun baris, tidak mendorong menu user */
   line-height: 1.3;
-  font-size: 14px;
+  font-size: var(--huruf);
   color: var(--teks-redup);
 }
 .judul-bar strong {
@@ -66,7 +74,7 @@ body {
 .bar-atas .tombol-ikon {
   display: flex;
   margin: 0;
-  padding: 8px;
+  padding: 6px;
   border: 1px solid var(--garis);
   border-radius: var(--sudut-tombol);
   background: var(--latar);
@@ -107,7 +115,7 @@ body.menu-terbuka {
   height: var(--tinggi-nav);
   padding: 0 22px; /* sejajar dengan tulisan menu */
   color: #fff;
-  font-size: 18px;
+  font-size: var(--huruf-judul);
 }
 
 /* Satu baris menu */
@@ -119,7 +127,7 @@ body.menu-terbuka {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  height: 42px;
+  height: 38px;
   margin: 0 0 3px;
   padding: 0 10px;
   border: none;
@@ -127,7 +135,7 @@ body.menu-terbuka {
   background: none;
   color: #c3ccd9;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--huruf);
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
@@ -154,7 +162,7 @@ body.menu-terbuka {
   padding-left: 20px;
 }
 .anak-menu .baris-menu {
-  height: 38px;
+  height: 34px;
 }
 
 /* Layar sempit (HP, tablet): menu melayang di atas halaman yang digelapkan.
@@ -184,7 +192,6 @@ body.menu-terbuka {
   .baris-menu,
   .anak-menu .baris-menu {
     height: 44px;
-    font-size: 15px;
   }
 }
 
@@ -249,7 +256,7 @@ button,
   background: none;
   color: var(--teks);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--huruf);
   cursor: pointer;
 }
 .tombol-user:hover {
@@ -259,8 +266,8 @@ button,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: var(--biru);
   color: #fff;
@@ -275,7 +282,7 @@ button,
 }
 .nama-user small {
   color: var(--teks-redup);
-  font-size: 12px;
+  font-size: var(--huruf-kecil);
   font-weight: 400;
 }
 .menu-user .panah-user {
@@ -307,11 +314,11 @@ button,
   margin-bottom: 10px;
   border-bottom: 1px solid var(--garis);
   color: var(--teks);
-  font-size: 14px;
+  font-size: var(--huruf);
 }
 .kotak-user-info span {
   color: var(--teks-redup);
-  font-size: 12px;
+  font-size: var(--huruf-kecil);
 }
 .tombol-keluar {
   width: 100%;

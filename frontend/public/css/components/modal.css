@@ -14,6 +14,7 @@
 }
 .modal h3 {
   margin-top: 0;
+  font-size: var(--huruf-judul);
 }
 .modal .field input {
   width: 100%;
@@ -25,6 +26,6 @@
   margin-top: 16px;
 }
 .modal-aksi button {
-  height: 40px;
+  height: var(--tinggi-kontrol);
   padding: 0 16px;
 }

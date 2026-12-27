@@ -32,20 +32,20 @@
   padding: 12px 6px 6px;
 }
 .kode-sparepart {
-  font-size: 13px;
+  font-size: var(--huruf-tabel);
   font-weight: 600;
   color: var(--biru-tua);
 }
 .nama-sparepart {
   margin-top: 4px;
-  font-size: 15px;
+  font-size: var(--huruf);
   font-weight: 600;
   color: var(--teks);
   word-break: break-word;
 }
 .ukuran-sparepart {
   margin-top: 4px;
-  font-size: 13px;
+  font-size: var(--huruf-tabel);
   color: var(--teks-redup);
 }
 
@@ -104,10 +104,10 @@ a.kotak-gambar:hover img {
 }
 .aksi-kartu .tombol-menu {
   min-width: 0;
-  width: 36px;
-  height: 32px;
+  width: 30px;
+  height: var(--tinggi-kontrol-tabel);
   padding: 0;
-  font-size: 20px;
+  font-size: 16px;
   line-height: 1;
   background: var(--muka);
   color: var(--teks-redup);
@@ -139,7 +139,7 @@ a.kotak-gambar:hover img {
   margin: 0;
   padding: 8px 12px;
   text-align: left;
-  font-size: 14px;
+  font-size: var(--huruf);
   background: none;
   color: var(--teks);
   border: none;
@@ -175,10 +175,10 @@ a.kotak-gambar:hover img {
   justify-content: center;
   box-sizing: border-box;
   width: 136px;
-  height: 36px;
+  height: var(--tinggi-kontrol);
   margin: 0;
   padding: 0;
-  font-size: 14px;
+  font-size: var(--huruf);
   font-weight: 500;
   line-height: 1;
   background: var(--muka);
@@ -202,6 +202,6 @@ a.kotak-gambar:hover img {
   display: none;
 }
 .info-gambar {
-  font-size: 12px;
+  font-size: var(--huruf-tabel);
   color: var(--teks-redup);
 }

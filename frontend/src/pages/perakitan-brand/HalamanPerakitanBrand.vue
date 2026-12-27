@@ -25,6 +25,7 @@ const brand = ref(null);
 const tabAktif = ref("");
 const tabStok = ref(null);
 const tabKekurangan = ref(null);
+const tabPoMesin = ref(null);
 
 // ========== 1. NAMA BRAND (di bar atas) ==========
 async function muatBrand() {
@@ -56,6 +57,7 @@ async function pilihTab(nama) {
   // Muat ulang supaya stok terbaru ikut terhitung
   if (nama === "stok") tabStok.value.muatStok();
   if (nama === "kekurangan") tabKekurangan.value.muatKekurangan();
+  if (nama === "po-mesin") tabPoMesin.value.muatPeriode();
 }
 
 bukaTab(location.hash.slice(1) || "estimasi");
@@ -97,7 +99,11 @@ onMounted(muatBrand);
         :brand-id="BRAND_ID"
         :aktif="tabAktif === 'kekurangan'"
       />
-      <TabPoMesin :aktif="tabAktif === 'po-mesin'" />
+      <TabPoMesin
+        ref="tabPoMesin"
+        :brand-id="BRAND_ID"
+        :aktif="tabAktif === 'po-mesin'"
+      />
     </div>
   </main>
 </template>

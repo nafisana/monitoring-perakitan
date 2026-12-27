@@ -5,15 +5,17 @@
   margin: 0;
 }
 #kc-estimasi {
-  width: 270px;
+  width: 296px;
   margin: 0;
 }
 #kc-cari {
   flex: 1;
   min-width: 0;
 }
-#kc-simpan {
-  width: 120px;
+#kc-simpan,
+#kc-kirim {
+  width: 130px;
+  padding: 0;
 }
 
 .cek-kurang {
@@ -26,7 +28,7 @@
   border-radius: 9px;
   background: var(--muka);
   white-space: nowrap;
-  font-size: 14px;
+  font-size: var(--huruf);
   color: var(--teks);
   cursor: pointer;
 }
@@ -45,7 +47,7 @@ main:has(#tab-kekurangan.aktif) .kartu {
 }
 #tab-kekurangan .tabel-beku {
   /* Halaman bisa digulir sampai link "Semua brand" tidak terlihat, seperti tab Stok Casing */
-  max-height: calc(100vh - 189px);
+  max-height: calc(100vh - 170px);
   /* Baris yang dituju panah atas tidak tertutup judul tabel */
   scroll-padding-top: 52px;
 }
@@ -57,6 +59,9 @@ main:has(#tab-kekurangan.aktif) .kartu {
 }
 .tabel-kekurangan th:nth-child(1) {
   width: 184px;
+}
+.tabel-kekurangan th:nth-child(2) {
+  width: 296px;
 }
 .tabel-kekurangan td:nth-child(2) {
   overflow: hidden;
@@ -76,7 +81,7 @@ main:has(#tab-kekurangan.aktif) .kartu {
 .tabel-kekurangan td:nth-child(2) {
   text-align: left;
 }
-/* Kolom angka dibuat sempit, sisanya untuk nama item */
+/* Kolom angka sama lebar. Sisa layar dibagi rata ke semua kolom */
 .tabel-kekurangan th:nth-child(n + 3) {
   width: 104px;
   padding-left: 6px;
@@ -103,6 +108,16 @@ main:has(#tab-kekurangan.aktif) .kartu {
 .tabel-kekurangan input.kurang-moq {
   border-color: var(--merah);
   color: var(--merah);
+}
+/* Rencana inject yang sudah dikirim ke mesin: ada tanda centang */
+.tabel-kekurangan td.terkirim {
+  position: relative;
+}
+.tabel-kekurangan td.terkirim::after {
+  content: "✓";
+  position: absolute;
+  right: 1px;
+  color: var(--hijau);
 }
 .tabel-kekurangan tbody tr.diubah td {
   background: #fff8e6;

@@ -3,14 +3,14 @@
 //  2. Peran tidak boleh membuka halaman ini -> kembali ke Beranda
 //  3. Selain admin: halaman data master hanya bisa dilihat
 //  4. Pasang aplikasi Vue, data user bisa diambil dengan inject("user")
-// Halaman tetap tersembunyi (loading) dari awal sampai data pertamanya siap.
+// "Mohon tunggu..." tampil sejak awal sampai data pertama halaman siap.
 import { createApp } from "vue";
 import { API } from "./api.js";
 import { HALAMAN_MASTER, bolehBuka } from "./akses.js";
 import { mulaiMemuat, selesaiMemuat } from "./utils/memuat.js";
 
 export async function mulaiHalaman(Halaman) {
-  mulaiMemuat(true);
+  mulaiMemuat();
   let user;
   try {
     user = await API.get("/api/auth/saya");
@@ -29,7 +29,7 @@ export async function mulaiHalaman(Halaman) {
     document.body.classList.add("hanya-lihat");
   }
 
-  // Data pertama halaman sudah mulai diambil saat mount, loading berlanjut
+  // Data pertama halaman mulai diambil saat mount, jadi loading berlanjut
   createApp(Halaman).provide("user", user).mount("#aplikasi");
-  selesaiMemuat(true);
+  selesaiMemuat();
 }

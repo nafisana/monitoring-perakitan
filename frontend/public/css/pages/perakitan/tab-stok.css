@@ -36,7 +36,6 @@
 .tabel-stok .sub-th,
 .tabel-so .sub-th {
   display: block;
-  margin-top: -2px;
   font-weight: 500;
   text-transform: none;
   color: var(--teks-redup);
@@ -64,7 +63,7 @@ td.minus {
   align-items: center;
   gap: 8px;
   white-space: nowrap;
-  font-size: 14px;
+  font-size: var(--huruf);
 }
 .so-label input {
   width: 170px;
@@ -77,14 +76,14 @@ td.minus {
   background: var(--muka);
   border: 1px solid var(--garis);
   border-radius: 12px;
-  font-size: 14px;
+  font-size: var(--huruf);
 }
 #riwayat-kosong p {
   margin: 0;
 }
 #riwayat-kosong .judul-kosong {
   color: var(--teks);
-  font-size: 16px;
+  font-size: var(--huruf-judul);
 }
 #riwayat-kosong .judul-kosong + p {
   margin-top: 6px;
@@ -96,9 +95,9 @@ td.minus {
   margin-top: 20px;
 }
 .so-terdekat button {
-  height: 40px;
+  height: var(--tinggi-kontrol);
   padding: 0;
-  font-size: 14px;
+  font-size: var(--huruf);
 }
 
 .tabel-so input.input-so {
@@ -115,7 +114,7 @@ td.minus {
 
 /* ---------- Judul tabel tetap terlihat saat digulir ---------- */
 .tabel-beku {
-  max-height: calc(100vh - 218px);
+  max-height: calc(100vh - 199px);
   overflow: auto;
   border: 1px solid var(--garis);
 }
@@ -132,7 +131,7 @@ td.minus {
 /* ---------- Pengingat simpan ---------- */
 .so-belum {
   color: #b35c00;
-  font-size: 13px;
+  font-size: var(--huruf);
   font-weight: 600;
   white-space: nowrap;
 }

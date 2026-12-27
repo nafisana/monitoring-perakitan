@@ -26,7 +26,7 @@
 /* Tombol masuk selebar kotak */
 #tombol-masuk {
   width: 100%;
-  height: 40px;
+  height: var(--tinggi-kontrol);
   margin: 8px 0 0;
 }
 
@@ -37,7 +37,7 @@
   border-radius: 6px;
   background: var(--merah-muda);
   color: var(--merah);
-  font-size: 14px;
+  font-size: var(--huruf);
 }
 
 /* Penguat: pastikan gaya login tidak tertimpa aturan umum */

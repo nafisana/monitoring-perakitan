@@ -33,6 +33,7 @@ const komposisiSparepartRoutes = require("./routes/komposisiSparepartRoutes");
 const estimasiRoutes = require("./routes/estimasiRoutes");
 const stokRoutes = require("./routes/stokRoutes");
 const monitoringRoutes = require("./routes/monitoringRoutes");
+const poMesinRoutes = require("./routes/poMesinRoutes");
 const kebutuhanRoutes = require("./routes/kebutuhanRoutes");
 const sparepartRoutes = require("./routes/sparepartRoutes");
 
@@ -105,6 +106,7 @@ app.use(
   bolehPeran("perakitan"),
   monitoringRoutes,
 );
+app.use("/api/po-mesin", wajibLogin, bolehPeran("perakitan"), poMesinRoutes);
 app.use("/api/kebutuhan", wajibLogin, bolehPeran("perakitan"), kebutuhanRoutes);
 
 app.listen(PORT, () => {

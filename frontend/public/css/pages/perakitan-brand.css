@@ -13,7 +13,7 @@ main.lebar {
   display: inline-block;
   color: var(--biru);
   text-decoration: none;
-  font-size: 14px;
+  font-size: var(--huruf);
 }
 .link-kembali:hover {
   text-decoration: underline;
@@ -35,7 +35,7 @@ main.lebar {
   border-radius: 0;
   background: none;
   color: var(--teks-redup);
-  font-size: 14px;
+  font-size: var(--huruf);
   font-weight: 500;
   cursor: pointer;
 }
@@ -78,9 +78,9 @@ main.lebar {
   margin: 0;
 }
 .baris-filter button {
-  height: 40px;
+  height: var(--tinggi-kontrol);
   padding: 0 18px;
-  font-size: 14px;
+  font-size: var(--huruf);
 }
 .teks-periode {
   min-width: 150px;

@@ -5,6 +5,7 @@ button {
   border-radius: var(--sudut-tombol);
   padding: 6px 14px;
   font-family: inherit;
+  font-size: var(--huruf);
   font-weight: 500;
   background: var(--biru); /* warna tombol utama (Tambah, Ubah, Simpan) */
   color: #fff; /* warna teks tombol */

@@ -13,24 +13,18 @@
 }
 .dialog-memuat p {
   margin: 12px 0 0;
-  font-size: 14px;
+  font-size: var(--huruf);
   color: var(--teks-redup);
 }
 
-/* Isi halaman disembunyikan selama mengambil data; bar atas dan menu tetap */
-.sedang-ambil-data main {
+/* Selama "Mohon tunggu..." tampil, isi halaman dan form pop up tidak terlihat.
+   Bar atas dan menu tetap. */
+.sedang-memuat main,
+.sedang-memuat dialog:not(.dialog-memuat) {
   visibility: hidden;
 }
-/* Form pop up yang sedang terbuka tetap terlihat */
-.sedang-ambil-data main dialog {
-  visibility: visible;
-}
-
-/* Tulisan "tidak ditemukan" / "belum ada" baru tampil setelah loading selesai */
-.sedang-memuat .kosong,
-.sedang-memuat .kosong-brand,
-.sedang-memuat .hasil-kosong {
-  visibility: hidden;
+.sedang-memuat dialog:not(.dialog-memuat)::backdrop {
+  background: transparent;
 }
 
 /* Lingkaran berputar */

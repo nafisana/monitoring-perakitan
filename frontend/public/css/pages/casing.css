@@ -14,9 +14,6 @@
 .kepala-kartu {
   flex-wrap: nowrap;
 }
-.kepala-kartu .judul-kartu {
-  font-size: 16px;
-}
 
 /* Info casing: satu baris teks tanpa kotak, turun ke bawah kalau tidak muat */
 .spek-grid {
@@ -124,7 +121,7 @@
 
 /* Judul "Item (1 warna)" */
 .kepala-item {
-  font-size: 13px;
+  font-size: var(--huruf);
 }
 /* Tombol "+ Warna": garis biru, bukan blok biru */
 .kepala-item .tombol-garis {
@@ -182,7 +179,7 @@
   margin: 0;
   padding: 8px 12px;
   text-align: left;
-  font-size: 14px;
+  font-size: var(--huruf);
   background: none;
   color: var(--teks);
   border: none;
@@ -222,7 +219,7 @@
 }
 .hasil-info {
   color: var(--teks-redup);
-  font-size: 13px;
+  font-size: var(--huruf-tabel);
 }
 
 /* ---------- 5. Pop up Tambah Casing Baru ---------- */
@@ -292,7 +289,7 @@
 /* Nama casing kecil abu-abu di bawah judul */
 .subjudul-modal {
   margin: -6px 0 16px;
-  font-size: 14px;
+  font-size: var(--huruf);
   color: var(--teks-redup);
 }
 /* Warna yang sudah dipilih: tampil di dalam kotak seperti isian */
@@ -301,7 +298,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 40px;
+  min-height: var(--tinggi-kontrol);
   padding: 6px 6px 6px 12px;
   border: 1px solid var(--garis);
   border-radius: 6px;
@@ -314,7 +311,7 @@
 }
 #modal-item .warna-terpilih-kotak {
   font-weight: 500;
-  font-size: 15px;
+  font-size: var(--huruf);
 }
 .warna-terpilih-kotak button {
   min-width: 0;

@@ -31,7 +31,7 @@ main.lebar {
   padding: 0 14px;
   line-height: 1;
   border-radius: 14px;
-  font-size: 12px;
+  font-size: var(--huruf-tabel);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -45,7 +45,7 @@ main.lebar {
 
 /* Kalimat petunjuk di atas tabel */
 .petunjuk {
-  font-size: 14px;
+  font-size: var(--huruf);
   color: var(--teks-redup);
   margin: 0 0 12px;
 }

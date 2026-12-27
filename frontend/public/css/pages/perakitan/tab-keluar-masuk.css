@@ -11,7 +11,7 @@
 .km-jenis {
   display: flex;
   gap: 2px;
-  height: 40px;
+  height: var(--tinggi-kontrol);
   padding: 3px;
   border: 1px solid var(--garis);
   border-radius: var(--sudut-tombol);
@@ -189,7 +189,7 @@
 #km-minggu-lalu,
 #km-minggu-depan {
   min-width: 0;
-  width: 40px;
+  width: var(--tinggi-kontrol);
   margin: 0;
   padding: 0;
   border: 1px solid var(--garis);

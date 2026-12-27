@@ -8,18 +8,25 @@
 
 @media (max-width: 640px) {
   /* ---------- 1. Dasar ---------- */
-  /* Isian dan tombol di tabel lebih tinggi, supaya mudah disentuh */
+  /* Huruf, isian, dan tombol sedikit lebih besar, supaya mudah dibaca dan disentuh */
   :root {
+    --huruf: 14px;
+    --huruf-tabel: 13px;
+    --tinggi-kontrol: 40px;
     --tinggi-kontrol-tabel: 28px;
     --lebar-tombol-kecil: 64px;
     --tinggi-tombol-kecil: 28px;
     --huruf-tombol-kecil: 12px;
   }
-  /* Huruf 16px di isian: HP (iPhone) tidak zoom sendiri saat diketik */
-  input,
-  select,
-  textarea {
-    font-size: 16px;
+  /* Khusus iPhone: huruf isian 16px, supaya layar tidak zoom sendiri saat diketik */
+  @supports (-webkit-touch-callout: none) {
+    input,
+    select,
+    textarea,
+    .tabel-item input,
+    .daftar-komposisi input {
+      font-size: 16px;
+    }
   }
 
   /* Isi halaman: jarak tepi lebih kecil */
@@ -61,9 +68,6 @@
   }
   .kepala-kartu {
     align-items: flex-start;
-  }
-  .judul-kartu {
-    font-size: 17px;
   }
   .aksi-kartu {
     flex-wrap: wrap;
@@ -159,7 +163,7 @@
   }
   .cek-kurang {
     flex: 1 1 100%;
-    min-height: 40px;
+    min-height: var(--tinggi-kontrol);
   }
   .cek-kurang input {
     flex: none;
@@ -168,7 +172,8 @@
   #kc-cari {
     flex: 1 1 100%;
   }
-  #kc-simpan {
+  #kc-simpan,
+  #kc-kirim {
     flex: 1;
   }
   /* Kode item tetap terlihat saat tabel digeser */
@@ -189,6 +194,38 @@
     box-shadow: 1px 0 0 var(--garis);
   }
 
+  /* PO Mesin: kotak cari di atas, lalu tahun + periode satu baris */
+  #pm-cari {
+    flex: 1 1 100%;
+    order: -1;
+  }
+  #pm-tahun {
+    flex: 0 0 90px;
+  }
+  #pm-estimasi {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  /* No order tetap terlihat saat tabel digeser */
+  .tabel-po-mesin tr > :nth-child(1) {
+    position: sticky;
+    left: 0;
+    box-shadow: 1px 0 0 var(--garis);
+  }
+  .tabel-po-mesin td:nth-child(1) {
+    background: var(--muka);
+  }
+  .tabel-po-mesin th:nth-child(1) {
+    width: 84px;
+    z-index: 2;
+  }
+  .tabel-po-mesin th:nth-child(2) {
+    width: 190px;
+  }
+  .tabel-item.tabel-po-mesin {
+    min-width: 1320px;
+  }
+
   /* ---------- 6. Tabel ---------- */
   /* Tabel tetap digeser ke samping (lewat .gulir-tabel), tapi lebih ringkas */
   .gulir-tabel {
@@ -196,7 +233,6 @@
   }
   .tabel-item {
     min-width: 640px;
-    font-size: 13px;
   }
   .tabel-item th,
   .tabel-item td,
@@ -220,7 +256,6 @@
   .daftar li {
     flex-wrap: wrap;
     gap: 6px;
-    font-size: 14px;
   }
 
   /* ---------- 8. Kotak spesifikasi & info ---------- */
