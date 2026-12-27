@@ -34,6 +34,13 @@ function hitungMaterial(qty, berat_shoot, cv) {
   return Number(((qty * berat_shoot) / cv / 1000).toFixed(2));
 }
 
+// Kebutuhan shift = quantity / MOQ, dibulatkan ke atas (MOQ = hasil satu shift)
+// (null kalau CT atau CV belum diisi)
+function hitungShift(qty, ct, cv) {
+  const moq = hitungMoq(ct, cv);
+  return moq ? Math.ceil(qty / moq) : null;
+}
+
 // Data casing untuk PO: dari tabel casing, kecuali PO yang sudah dikunci
 const SQL_DATA_CASING = [
   "jenis_resin",
@@ -84,6 +91,7 @@ const PoMesin = {
     return rows.map((r) => ({
       ...r,
       kebutuhan_material: hitungMaterial(r.qty, r.berat_shoot, r.cv),
+      kebutuhan_shift: hitungShift(r.qty, r.ct, r.cv),
     }));
   },
 

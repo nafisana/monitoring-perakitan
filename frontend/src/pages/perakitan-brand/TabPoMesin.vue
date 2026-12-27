@@ -142,17 +142,18 @@ defineExpose({ muatPeriode });
               <th>LSD</th>
               <th>Jenis<br />material</th>
               <th>Quantity<span class="sub-th">(pcs)</span></th>
+              <th>Keb.<br />shift</th>
               <th>Tonage</th>
               <th>CT</th>
               <th>CV</th>
               <th>Berat<br />shoot<span class="sub-th">(g)</span></th>
               <th>Berat<br />pcs<span class="sub-th">(g)</span></th>
-              <th>Kebutuhan<br />material<span class="sub-th">(kg)</span></th>
+              <th>Keb.<br />material<span class="sub-th">(kg)</span></th>
             </tr>
           </thead>
           <tbody id="pm-tabel">
             <tr v-if="dataPo && hasil.length === 0">
-              <td colspan="12" class="kosong">
+              <td colspan="13" class="kosong">
                 {{
                   dataPo.length > 0
                     ? "PO tidak ditemukan"
@@ -179,6 +180,9 @@ defineExpose({ muatPeriode });
                   :title="p.revisi > 0 ? `Semula ${p.qty_semula}` : null"
                   >{{ formatAngka(p.qty) }}</span
                 >
+              </td>
+              <td :class="{ nol: !p.kebutuhan_shift }">
+                {{ p.kebutuhan_shift ?? "-" }}
               </td>
               <td
                 v-for="k in KOLOM_CASING"

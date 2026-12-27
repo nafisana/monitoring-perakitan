@@ -34,7 +34,7 @@ main:has(#tab-po-mesin.aktif) .kartu {
   width: 170px;
 }
 .tabel-po-mesin th:nth-child(3) {
-  width: 300px;
+  width: 270px;
 }
 .tabel-po-mesin th:nth-child(4) {
   width: 108px;
@@ -46,21 +46,24 @@ main:has(#tab-po-mesin.aktif) .kartu {
   width: 70px;
 }
 .tabel-po-mesin th:nth-child(7) {
-  width: 58px;
+  width: 54px;
 }
 .tabel-po-mesin th:nth-child(8) {
-  width: 50px;
+  width: 58px;
 }
 .tabel-po-mesin th:nth-child(9) {
-  width: 34px;
+  width: 50px;
 }
 .tabel-po-mesin th:nth-child(10) {
-  width: 56px;
+  width: 34px;
 }
 .tabel-po-mesin th:nth-child(11) {
   width: 56px;
 }
 .tabel-po-mesin th:nth-child(12) {
+  width: 56px;
+}
+.tabel-po-mesin th:nth-child(13) {
   width: 80px;
 }
 
