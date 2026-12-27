@@ -8,6 +8,13 @@
 
 @media (max-width: 640px) {
   /* ---------- 1. Dasar ---------- */
+  /* Isian dan tombol di tabel lebih tinggi, supaya mudah disentuh */
+  :root {
+    --tinggi-kontrol-tabel: 28px;
+    --lebar-tombol-kecil: 64px;
+    --tinggi-tombol-kecil: 28px;
+    --huruf-tombol-kecil: 12px;
+  }
   /* Huruf 16px di isian: HP (iPhone) tidak zoom sendiri saat diketik */
   input,
   select,
@@ -31,6 +38,10 @@
   .bar-atas {
     padding: 0 12px;
   }
+  /* "Database / Produk / Ubah Produk" cukup "Produk / Ubah Produk" */
+  .judul-bar span:has(+ span) {
+    display: none;
+  }
   /* Di HP cukup lingkaran inisial, nama disembunyikan */
   .tombol-user {
     padding: 2px;
@@ -41,12 +52,12 @@
   }
 
   /* ---------- 3. Judul & kepala ---------- */
+  .bar-form {
+    margin-top: 0;
+  }
   .kepala-daftar {
     flex-wrap: wrap;
     gap: 8px;
-  }
-  .kepala-daftar h1 {
-    font-size: 20px;
   }
   .kepala-kartu {
     align-items: flex-start;
@@ -82,6 +93,12 @@
   .baris-filter .input-cari + button {
     flex: 1 1 0;
     padding: 0 12px;
+  }
+
+  /* Marketing per brand: link dan tombol sebaris, dua filter di bawahnya */
+  #tampilan-daftar .baris-filter select {
+    flex: 1 1 40%;
+    order: 1;
   }
 
   /* ---------- 5. Tab (halaman Perakitan) ---------- */
@@ -151,6 +168,26 @@
   #kc-cari {
     flex: 1 1 100%;
   }
+  #kc-simpan {
+    flex: 1;
+  }
+  /* Kode item tetap terlihat saat tabel digeser */
+  .tabel-item.tabel-kekurangan {
+    min-width: 1030px;
+  }
+  .tabel-kekurangan th:nth-child(1) {
+    width: 112px;
+    z-index: 2;
+  }
+  .tabel-kekurangan td:nth-child(1) {
+    white-space: normal;
+    background: var(--muka);
+  }
+  .tabel-kekurangan tr > :nth-child(1) {
+    position: sticky;
+    left: 0;
+    box-shadow: 1px 0 0 var(--garis);
+  }
 
   /* ---------- 6. Tabel ---------- */
   /* Tabel tetap digeser ke samping (lewat .gulir-tabel), tapi lebih ringkas */
@@ -166,6 +203,14 @@
   th,
   td {
     padding: 6px 8px;
+  }
+  /* Kolomnya banyak: tabel dilebarkan supaya nama tidak terlipat dan barisnya rapat */
+  .tabel-item.tabel-item-casing,
+  .tabel-item.tabel-ppic {
+    min-width: 960px;
+  }
+  .tabel-km td.km-sel {
+    padding: 0;
   }
   .input-qty {
     width: 70px;
@@ -219,7 +264,13 @@
   .baris-komposisi {
     grid-template-columns: 70px 1fr 70px 32px;
     gap: 6px;
-    padding: 6px 4px 6px 8px;
+    padding: 3px 4px 3px 8px;
+  }
+  /* Daftar warna di pop up Tambah Casing: muat selebar layar */
+  .baris-warna-pilih {
+    grid-template-columns: 1fr 56px 100px 32px;
+    gap: 6px;
+    padding: 3px 4px 3px 8px;
   }
   .pemilih-item .hasil-baris strong {
     min-width: 70px;

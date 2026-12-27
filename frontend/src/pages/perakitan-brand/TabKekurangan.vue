@@ -1,6 +1,6 @@
-<!-- Tab Kekurangan Casing: stok akhir = stok saat ini − kebutuhan EO -->
+<!-- Tab Kekurangan Casing: stok akhir = SO terakhir + PO minggu ini − kebutuhan EO -->
 <script setup>
-import { computed, onMounted, ref } from "vue";
+import { computed, inject, nextTick, onMounted, ref, watch } from "vue";
 import { API } from "../../api.js";
 import { formatAngka } from "../../utils/format.js";
 import { tampilkanPesan } from "../../utils/pesan.js";
@@ -9,6 +9,8 @@ const props = defineProps({
   brandId: { type: Number, required: true },
   aktif: { type: Boolean, default: false },
 });
+
+const user = inject("user");
 
 const URL_KEKURANGAN = "/api/monitoring";
 const URL_ESTIMASI = "/api/form-estimasi";
@@ -21,6 +23,18 @@ const pilihEstimasi = ref("");
 const dataKekurangan = ref(null);
 const kcCari = ref("");
 const hanyaKurang = ref(false);
+
+// Isian yang belum disimpan, disimpan sementara di browser supaya tidak hilang
+// saat pindah tab, pindah menu, atau halaman dimuat ulang:
+//   po:      { itemId: angka }, berlaku untuk SO tanggalSo saja
+//   rencana: { estimasiId: { itemId: angka } }
+const KUNCI_ISIAN = `kekurangan-${user.id}-${props.brandId}`;
+const belumDisimpan = ref({
+  tanggalSo: null,
+  po: {},
+  rencana: {},
+  ...JSON.parse(localStorage.getItem(KUNCI_ISIAN)),
+});
 
 // periode "2026-11-30", selesai "2026-12-05" -> "30 Nov – 5 Des"
 function teksPeriode(mulai, selesai) {
@@ -68,24 +82,121 @@ function isiPilihanEstimasi() {
 
 // ========== 2. AMBIL DATA ==========
 async function muatKekurangan() {
-  let hasil = [];
+  let items = [];
   if (pilihEstimasi.value) {
     try {
-      hasil = await API.get(`${URL_KEKURANGAN}/${pilihEstimasi.value}`);
+      const hasil = await API.get(`${URL_KEKURANGAN}/${pilihEstimasi.value}`);
+      items = hasil.items;
+      // SO baru sudah memuat PO lama, jadi PO yang belum disimpan ikut dikosongkan
+      if (belumDisimpan.value.tanggalSo !== hasil.tanggal_so) {
+        belumDisimpan.value.tanggalSo = hasil.tanggal_so;
+        belumDisimpan.value.po = {};
+      }
     } catch (err) {
       tampilkanPesan(err.message, "error");
     }
   }
-  dataKekurangan.value = hasil;
+  const { po } = belumDisimpan.value;
+  const rencana = belumDisimpan.value.rencana[pilihEstimasi.value] || {};
+  dataKekurangan.value = items.map((m) => ({
+    ...m,
+    isiPo: po[m.item_id] ?? m.po_pcs ?? "",
+    isiRencana: rencana[m.item_id] ?? m.rencana_pcs ?? "",
+    // Dari angka tersimpan, supaya baris tidak hilang saat PO sedang diketik
+    kurangTersimpan: m.so_pcs + (m.po_pcs || 0) - m.keb_eo < 0,
+  }));
 }
 
-// ========== 3. TAMPILKAN TABEL ==========
+const stokSaatIni = (m) => m.so_pcs + (Number(m.isiPo) || 0);
+const stokAkhir = (m) => stokSaatIni(m) - m.keb_eo;
+
+// ========== 3. ISIAN PO & RENCANA INJECT ==========
+const poDiubah = (m) => Number(m.isiPo) !== (m.po_pcs || 0);
+const rencanaDiubah = (m) => Number(m.isiRencana) !== (m.rencana_pcs || 0);
+const diubah = (m) => poDiubah(m) || rencanaDiubah(m);
+const kurangDariMoq = (m) =>
+  Number(m.isiRencana) > 0 && m.moq !== null && m.isiRencana < m.moq;
+
+const jumlahDiubah = computed(
+  () => (dataKekurangan.value || []).filter(diubah).length,
+);
+
+// Catat angka yang beda dari server ke simpanan sementara
+function catatIsian(m) {
+  const { po, rencana } = belumDisimpan.value;
+  const rencanaIni = (rencana[pilihEstimasi.value] ??= {});
+  if (poDiubah(m)) po[m.item_id] = m.isiPo;
+  else delete po[m.item_id];
+  if (rencanaDiubah(m)) rencanaIni[m.item_id] = m.isiRencana;
+  else delete rencanaIni[m.item_id];
+  if (Object.keys(rencanaIni).length === 0) delete rencana[pilihEstimasi.value];
+}
+watch(
+  belumDisimpan,
+  (isi) => localStorage.setItem(KUNCI_ISIAN, JSON.stringify(isi)),
+  { deep: true },
+);
+
+// Panah atas/bawah dan Enter = pindah baris di kolom yang sama, angka tidak berubah
+function pindahBaris(event, arah) {
+  const td = event.target.closest("td");
+  const baris = td.parentElement;
+  const tujuan =
+    arah === "atas" ? baris.previousElementSibling : baris.nextElementSibling;
+  const kotak = tujuan?.cells[td.cellIndex].querySelector("input");
+  kotak?.focus();
+  kotak?.select();
+}
+
+// Tampilkan lagi item ini kalau tersembunyi, lalu sorot kotak rencana injectnya
+async function tunjukkanRencana(m) {
+  kcCari.value = "";
+  hanyaKurang.value = false;
+  await nextTick();
+  document.getElementById(`kc-rencana-${m.item_id}`).focus();
+}
+
+async function simpanIsian() {
+  const baris = (dataKekurangan.value || []).filter(diubah);
+  if (baris.length === 0) {
+    tampilkanPesan("Tidak ada perubahan untuk disimpan", "error");
+    return;
+  }
+  const salah = baris.find((m) => rencanaDiubah(m) && kurangDariMoq(m));
+  if (salah) {
+    await tampilkanPesan(
+      `Rencana inject ${salah.kode_item} di bawah MOQ. Minimal ${formatAngka(salah.moq)} pcs.`,
+      "error",
+    );
+    tunjukkanRencana(salah);
+    return;
+  }
+  try {
+    await API.put(`${URL_KEKURANGAN}/${pilihEstimasi.value}`, {
+      tanggal_so: belumDisimpan.value.tanggalSo,
+      po: baris
+        .filter(poDiubah)
+        .map((m) => ({ item_id: m.item_id, qty: Number(m.isiPo) })),
+      rencana: baris
+        .filter(rencanaDiubah)
+        .map((m) => ({ item_id: m.item_id, qty: Number(m.isiRencana) })),
+    });
+    belumDisimpan.value.po = {};
+    delete belumDisimpan.value.rencana[pilihEstimasi.value];
+    tampilkanPesan("Data disimpan");
+    await muatKekurangan();
+  } catch (err) {
+    tampilkanPesan(err.message, "error");
+  }
+}
+
+// ========== 4. TAMPILKAN TABEL ==========
 const hasil = computed(() => {
   const kata = kcCari.value.trim().toUpperCase();
-  return dataKekurangan.value.filter(
+  return (dataKekurangan.value || []).filter(
     (m) =>
       `${m.kode_item} ${m.nama_item || ""}`.toUpperCase().includes(kata) &&
-      (!hanyaKurang.value || m.stok_akhir < 0),
+      (!hanyaKurang.value || m.kurangTersimpan),
   );
 });
 
@@ -119,7 +230,12 @@ defineExpose({ muatKekurangan });
             Belum ada estimasi dikirim
           </option>
           <option v-for="e in daftarEstimasi" :key="e.id" :value="e.id">
-            {{ teksPeriode(e.periode, e.periode_selesai) }} · {{ e.no_order }}
+            {{ teksPeriode(e.periode, e.periode_selesai) }} · {{ e.no_order
+            }}{{
+              e.id !== pilihEstimasi && belumDisimpan.rencana[e.id]
+                ? " (belum disimpan)"
+                : ""
+            }}
           </option>
         </template>
       </select>
@@ -134,6 +250,10 @@ defineExpose({ muatKekurangan });
         placeholder="Cari kode atau nama item..."
         autocomplete="off"
       />
+      <span class="so-belum" :hidden="jumlahDiubah === 0"
+        >{{ jumlahDiubah }} item belum disimpan</span
+      >
+      <button type="button" id="kc-simpan" @click="simpanIsian">Simpan</button>
     </div>
 
     <div class="tabel-beku">
@@ -143,15 +263,17 @@ defineExpose({ muatKekurangan });
             <tr>
               <th>Kode item</th>
               <th>Nama item</th>
+              <th>PO minggu ini<span class="sub-th">(pcs)</span></th>
               <th>Stok saat ini<span class="sub-th">(pcs)</span></th>
               <th>Kebutuhan EO<span class="sub-th">(pcs)</span></th>
               <th>Stok akhir<span class="sub-th">(pcs)</span></th>
+              <th>MOQ<span class="sub-th">(pcs)</span></th>
               <th>Rencana inject<span class="sub-th">(pcs)</span></th>
             </tr>
           </thead>
           <tbody v-if="dataKekurangan" id="kc-tabel">
             <tr v-if="hasil.length === 0">
-              <td colspan="6" class="kosong">
+              <td colspan="8" class="kosong">
                 {{
                   pilihEstimasi
                     ? "Item tidak ditemukan"
@@ -159,23 +281,55 @@ defineExpose({ muatKekurangan });
                 }}
               </td>
             </tr>
-            <tr v-for="m in hasil" :key="m.item_id">
+            <!-- v-memo: saat mengetik, hanya baris itu yang digambar ulang (tetap ringan untuk 2000+ item) -->
+            <tr
+              v-for="m in hasil"
+              v-memo="[m, m.isiPo, m.isiRencana]"
+              :key="m.item_id"
+              :class="{ diubah: diubah(m) }"
+            >
               <td class="kode-item">{{ m.kode_item }}</td>
-              <td>{{ m.nama_item || "-" }}</td>
-              <td :class="{ nol: !m.stok_pcs }">
-                {{ formatAngka(m.stok_pcs) }}
+              <td :title="m.nama_item">{{ m.nama_item || "-" }}</td>
+              <td>
+                <input
+                  v-model="m.isiPo"
+                  type="number"
+                  min="0"
+                  class="input-kc"
+                  @input="catatIsian(m)"
+                  @keydown.enter.prevent="pindahBaris($event, 'bawah')"
+                  @keydown.down.prevent="pindahBaris($event, 'bawah')"
+                  @keydown.up.prevent="pindahBaris($event, 'atas')"
+                />
+              </td>
+              <td :class="{ nol: !stokSaatIni(m) }">
+                {{ formatAngka(stokSaatIni(m)) }}
               </td>
               <td :class="{ nol: !m.keb_eo }">{{ formatAngka(m.keb_eo) }}</td>
               <td
                 :class="{
-                  minus: m.stok_akhir < 0,
-                  nol: !m.stok_akhir,
+                  minus: stokAkhir(m) < 0,
+                  nol: !stokAkhir(m),
                 }"
               >
-                {{ formatAngka(m.stok_akhir) }}
+                {{ formatAngka(stokAkhir(m)) }}
               </td>
-              <!-- Rencana inject belum diisi -->
-              <td></td>
+              <td :class="{ nol: !m.moq }">
+                {{ m.moq ? formatAngka(m.moq) : "-" }}
+              </td>
+              <td>
+                <input
+                  :id="`kc-rencana-${m.item_id}`"
+                  v-model="m.isiRencana"
+                  type="number"
+                  min="0"
+                  :class="['input-kc', { 'kurang-moq': kurangDariMoq(m) }]"
+                  @input="catatIsian(m)"
+                  @keydown.enter.prevent="pindahBaris($event, 'bawah')"
+                  @keydown.down.prevent="pindahBaris($event, 'bawah')"
+                  @keydown.up.prevent="pindahBaris($event, 'atas')"
+                />
+              </td>
             </tr>
           </tbody>
           <tbody v-else id="kc-tabel"></tbody>

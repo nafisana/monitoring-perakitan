@@ -40,8 +40,8 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // ===== Pengaturan dasar =====
-// Di belakang Nginx: pakai IP asli pengguna untuk batas login
-if (process.env.TRUST_PROXY === "true") app.set("trust proxy", 1);
+// Lewat ngrok / Vite / Nginx di komputer yang sama: pakai IP asli pengguna untuk batas login
+app.set("trust proxy", "loopback");
 
 // Header keamanan standar
 app.use(
@@ -57,7 +57,8 @@ app.use(
   }),
 );
 
-app.use(express.json());
+// Simpan 2000+ item sekaligus melebihi batas bawaan 100 KB
+app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 // Tampilan hasil build Vue (npm run build) + gambar lama di uploads/
 app.use(express.static(path.join(__dirname, "../dist")));

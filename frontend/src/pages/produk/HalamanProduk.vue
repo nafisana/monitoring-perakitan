@@ -439,11 +439,17 @@ async function hapusProduk(p) {
   }
 }
 
+// Judul form di bar atas: "Database / Produk / Ubah Produk"
+const judulForm = computed(() => {
+  if (!tampilForm.value) return "";
+  return produkDiubah.value ? "Ubah Produk" : "Tambah Produk Baru";
+});
+
 onMounted(muatData);
 </script>
 
 <template>
-  <NavAtas />
+  <NavAtas :rincian="judulForm" />
   <main class="lebar">
     <!-- ===== Tampilan 1: daftar produk ===== -->
     <div id="produk-daftar" class="kartu" :hidden="tampilForm">
@@ -560,18 +566,17 @@ onMounted(muatData);
       @submit.prevent="simpanProduk"
       @click="klikForm"
     >
-      <!-- Bar atas: link Kembali, judul, tombol Simpan -->
+      <!-- Link Kembali di kiri, tombol Simpan di kanan -->
       <div class="bar-form">
-        <button
-          id="tombol-kembali"
-          type="button"
-          class="link-kembali"
-          @click="tutupForm"
-        >
-          &lsaquo; Kembali ke daftar produk
-        </button>
         <div class="kepala-daftar">
-          <h1>{{ produkDiubah ? "Ubah Produk" : "Tambah Produk Baru" }}</h1>
+          <button
+            id="tombol-kembali"
+            type="button"
+            class="link-kembali"
+            @click="tutupForm"
+          >
+            &lsaquo; Kembali ke daftar produk
+          </button>
           <button type="submit" class="tombol-simpan">Simpan</button>
         </div>
       </div>
@@ -651,9 +656,8 @@ onMounted(muatData);
                     :class="['hasil-baris', { aktif: i === hasilAktif }]"
                     @click="pilihCasing(c)"
                   >
-                    <strong>{{ c.no_seri || "-" }}</strong><span>{{
-                      c.nama_casing
-                    }}</span
+                    <strong>{{ c.no_seri || "-" }}</strong
+                    ><span>{{ c.nama_casing }}</span
                     ><span class="jumlah-warna"
                       >{{ c.items.length }} warna</span
                     >
@@ -668,7 +672,8 @@ onMounted(muatData);
                 <div>
                   <span class="panel-no-seri">{{
                     casingDipilih ? casingDipilih.no_seri || "" : ""
-                  }}</span>{{ " "
+                  }}</span
+                  >{{ " "
                   }}<span class="panel-nama-casing">{{
                     casingDipilih ? casingDipilih.nama_casing : ""
                   }}</span>
@@ -733,9 +738,8 @@ onMounted(muatData);
                     ]"
                     @click="pilihSparepart(sp)"
                   >
-                    <strong>{{ sp.kode }}</strong><span>{{
-                      sp.nama_barang
-                    }}</span
+                    <strong>{{ sp.kode }}</strong
+                    ><span>{{ sp.nama_barang }}</span
                     ><span class="jumlah-warna">{{ sp.ukuran || "-" }}</span>
                   </div>
                 </template>
@@ -764,9 +768,8 @@ onMounted(muatData);
                 :key="b.item_id"
                 class="baris-komposisi"
               >
-                <span class="kode-item">{{ b.kode_item }}</span><span
-                  class="nama-item"
-                  >{{ b.nama_item }}</span
+                <span class="kode-item">{{ b.kode_item }}</span
+                ><span class="nama-item">{{ b.nama_item }}</span
                 ><span
                   ><input
                     v-model="b.qty_per_karton"
@@ -799,9 +802,8 @@ onMounted(muatData);
                 :key="b.sparepart_id"
                 class="baris-komposisi"
               >
-                <span class="kode-item">{{ b.kode }}</span><span
-                  class="nama-item"
-                  >{{ namaSparepart(b) }}</span
+                <span class="kode-item">{{ b.kode }}</span
+                ><span class="nama-item">{{ namaSparepart(b) }}</span
                 ><span
                   ><input
                     v-model="b.qty_per_karton"

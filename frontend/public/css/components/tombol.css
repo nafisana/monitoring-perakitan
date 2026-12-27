@@ -41,10 +41,11 @@ button.tombol-ubah:hover {
 }
 button.tombol-ubah,
 button.tombol-hapus {
-  width: 72px;
-  min-width: 72px;
-  padding: 5px 0;
-  font-size: 13px;
+  width: var(--lebar-tombol-kecil);
+  min-width: var(--lebar-tombol-kecil);
+  height: var(--tinggi-tombol-kecil);
+  padding: 0;
+  font-size: var(--huruf-tombol-kecil);
 }
 button.tombol-hapus {
   color: var(--merah);

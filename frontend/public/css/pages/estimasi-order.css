@@ -63,7 +63,6 @@ main.lebar {
 /* Kotak isian angka: di tengah, tanpa panah atas-bawah */
 .input-angka {
   width: 90px;
-  height: 32px;
   display: block;
   margin: 0 auto;
   text-align: center;
@@ -80,8 +79,6 @@ main.lebar {
 .input-keterangan {
   width: 100%;
   min-width: 160px;
-  height: 32px;
-  margin: 0;
 }
 
 /* Isian dikunci saat ditolak */
@@ -116,5 +113,5 @@ main.lebar {
 }
 .aksi-ppic button {
   margin: 0;
-  min-width: 36px;
+  min-width: 30px;
 }

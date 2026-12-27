@@ -5,12 +5,12 @@
 /* Selebar layar, supaya tabel Keluar Masuk Casing muat lebih banyak hari */
 main.lebar {
   max-width: none;
+  padding-top: 12px;
 }
 
 /* Link kembali ke daftar brand */
 .link-kembali {
   display: inline-block;
-  margin-bottom: 6px;
   color: var(--biru);
   text-decoration: none;
   font-size: 14px;
@@ -23,7 +23,7 @@ main.lebar {
 .tab-bar {
   display: flex;
   gap: 4px;
-  margin: 16px 0 20px;
+  margin: 8px 0 20px;
   border-bottom: 1px solid var(--garis);
 }
 

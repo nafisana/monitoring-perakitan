@@ -4,10 +4,13 @@ import { inject, onBeforeUnmount, onMounted, ref, watchEffect } from "vue";
 import { NAMA_PERAN, cariMenuAktif } from "../akses.js";
 import MenuSamping from "./MenuSamping.vue";
 
+// Tulisan tambahan setelah nama halaman, contoh: nama brand di "Perakitan / JSP T"
+defineProps({ rincian: { type: String, default: "" } });
+
 const user = inject("user");
 const kotakTerbuka = ref(false);
 
-// Judul di bar atas: "Database / Brand" atau "Perakitan"
+// Judul di bar atas: "Database / Brand", "Perakitan", atau "Perakitan / JSP T"
 const { induk, menu } = cariMenuAktif(location.pathname);
 const judul = menu?.label ?? document.title;
 
@@ -60,7 +63,11 @@ onBeforeUnmount(() => {
     </button>
     <div class="judul-bar">
       <span v-if="induk">{{ induk.label }} / </span>
-      <strong>{{ judul }}</strong>
+      <template v-if="rincian">
+        <span>{{ judul }} / </span>
+        <strong>{{ rincian }}</strong>
+      </template>
+      <strong v-else>{{ judul }}</strong>
     </div>
 
     <div class="menu-user">

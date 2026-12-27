@@ -53,7 +53,8 @@ main.lebar > .kartu {
 }
 .aksi-kartu .tombol-ubah,
 .aksi-kartu .tombol-hapus {
-  font-size: 13px; /* sama dengan di tabel dan daftar */
+  min-width: var(--lebar-tombol-kecil);
+  font-size: var(--huruf-tombol-kecil); /* sama dengan di tabel dan daftar */
 }
 
 /* Kotak-kotak info berlabel */
@@ -101,11 +102,22 @@ main.lebar > .kartu {
   font-size: 13px;
   padding: 5px 12px;
 }
+/* Ukuran huruf semua tabel diatur di sini: judul kolom, isi, dan isian sama besar */
 .tabel-item {
-  font-size: 14px;
+  font-size: var(--huruf-tabel);
+}
+.tabel-item .sub-th {
+  font-size: 10px;
+}
+/* Di HP ukuran huruf isian tetap 16px (lihat hp.css) */
+@media (min-width: 641px) {
+  .tabel-item input,
+  .daftar-komposisi input {
+    font-size: inherit;
+  }
 }
 .tabel-item th {
-  font-size: 13px;
+  font-size: inherit;
   font-weight: 600;
   color: var(--teks-redup);
 }
@@ -114,7 +126,27 @@ main.lebar > .kartu {
 .tabel-item td {
   border: none;
   border-bottom: 1px solid var(--garis);
-  padding: 8px 12px;
+  padding: 6px 12px;
+}
+/* Isian dan tombol di tabel: margin minus supaya baris tetap serapat baris teks */
+.tabel-item td input,
+.tabel-item td button {
+  height: var(--tinggi-kontrol-tabel);
+  margin-block: -4px;
+  padding-block: 0;
+  vertical-align: middle;
+}
+.tabel-item td input {
+  padding-inline: 6px;
+  border-radius: 6px;
+}
+/* Ada tulisan di bawah isian ("Sebelumnya: 30") */
+.tabel-item td input:not(:last-child) {
+  margin-bottom: 0;
+}
+.tabel-item td button {
+  height: var(--tinggi-tombol-kecil);
+  font-size: var(--huruf-tombol-kecil);
 }
 
 .tabel-item tbody tr:last-child td {

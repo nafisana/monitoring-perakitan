@@ -22,11 +22,6 @@
   text-align: center;
   vertical-align: middle;
 }
-.tabel-stok th,
-.tabel-so th {
-  padding-top: 7px;
-  padding-bottom: 7px;
-}
 .tabel-stok td:nth-child(n + 3),
 .tabel-so td:nth-child(3) {
   white-space: nowrap;
@@ -38,17 +33,10 @@
   text-align: left;
 }
 
-/* Baris input SO dibuat rapat */
-.tabel-so td {
-  padding-top: 3px;
-  padding-bottom: 3px;
-}
-
 .tabel-stok .sub-th,
 .tabel-so .sub-th {
   display: block;
   margin-top: -2px;
-  font-size: 11px;
   font-weight: 500;
   text-transform: none;
   color: var(--teks-redup);
@@ -115,9 +103,6 @@ td.minus {
 
 .tabel-so input.input-so {
   width: 80px;
-  height: 28px;
-  padding: 2px 6px;
-  margin: 0;
   text-align: center;
   -moz-appearance: textfield;
   appearance: textfield;
@@ -130,10 +115,9 @@ td.minus {
 
 /* ---------- Judul tabel tetap terlihat saat digulir ---------- */
 .tabel-beku {
-  max-height: calc(100vh - 230px);
+  max-height: calc(100vh - 218px);
   overflow: auto;
   border: 1px solid var(--garis);
-  border-radius: 0 0 12px 12px; /* sudut judul tabel siku */
 }
 /* bungkus .gulir-tabel di dalam .tabel-beku tidak boleh memotong */
 .tabel-beku .gulir-tabel {

@@ -4,16 +4,40 @@
    components/kartu.css
    ============================================ */
 
-/* ---------- 1. Kotak spesifikasi ---------- */
-/* 7 kotak spesifikasi selalu dalam satu baris */
-.spek-grid {
-  grid-template-columns: repeat(7, 1fr);
+/* ---------- 1. Kartu casing ---------- */
+/* Lebih ringkas dari kartu lain, supaya seimbang dengan tabel yang hurufnya kecil */
+.kartu-data {
+  padding: 16px 20px;
+  margin-top: 16px;
+}
+/* Tombol "⋯" tetap di kanan walau nama casing panjang */
+.kepala-kartu {
+  flex-wrap: nowrap;
+}
+.kepala-kartu .judul-kartu {
+  font-size: 16px;
 }
 
-@media (max-width: 800px) {
-  .spek-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
+/* Info casing: satu baris teks tanpa kotak, turun ke bawah kalau tidak muat */
+.spek-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 8px 0 14px;
+}
+.spek-kotak {
+  flex-direction: row;
+  gap: 6px;
+  padding: 0;
+  background: none;
+}
+.spek-label,
+.spek-nilai {
+  font-size: var(--huruf-tabel); /* sama dengan isi tabel */
+}
+.spek-label {
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 /* ---------- 2. Tabel item di kartu casing ---------- */
@@ -82,9 +106,7 @@
   align-items: center;
   justify-content: center;
   min-width: 0;
-  width: 30px;
-  height: 30px;
-  margin: 0;
+  width: 28px;
   padding: 0;
   background: none;
   color: var(--teks-redup);
@@ -100,8 +122,15 @@
   color: var(--merah);
 }
 
+/* Judul "Item (1 warna)" */
+.kepala-item {
+  font-size: 13px;
+}
 /* Tombol "+ Warna": garis biru, bukan blok biru */
 .kepala-item .tombol-garis {
+  height: var(--tinggi-kontrol-tabel);
+  padding: 0 10px;
+  font-size: var(--huruf-tabel);
   background: var(--muka);
   color: var(--biru-tua);
   border: 1px solid var(--biru-tua);
@@ -116,10 +145,10 @@
 }
 .aksi-kartu .tombol-menu {
   min-width: 0;
-  width: 36px;
-  height: 32px;
+  width: 30px;
+  height: var(--tinggi-kontrol-tabel);
   padding: 0;
-  font-size: 20px;
+  font-size: 16px;
   line-height: 1;
   background: var(--muka);
   color: var(--teks-redup);
@@ -202,7 +231,7 @@
   margin-top: 8px;
   border: 1px solid var(--garis);
   border-radius: 0 0 6px 6px; /* sudut judul kolom siku */
-  font-size: 14px;
+  font-size: var(--huruf-tabel);
 }
 .daftar-warna-pilih[hidden] {
   display: none;
@@ -212,7 +241,7 @@
   grid-template-columns: 1fr 140px 180px 60px; /* warna, kode warna, masterbatch, × */
   align-items: center;
   gap: 8px;
-  padding: 7px 4px 7px 12px;
+  padding: 3px 4px 3px 12px;
   border-bottom: 1px solid var(--garis);
 }
 .baris-warna-pilih:last-child {
@@ -223,12 +252,11 @@
 .baris-warna-pilih > span:nth-child(3) {
   text-align: center;
 }
-/* Baris judul kolom: huruf kecil abu-abu */
+/* Baris judul kolom: abu-abu, sama besar dengan isinya */
 .baris-warna-pilih.judul {
   padding-top: 6px;
   padding-bottom: 6px;
-  background: var(--latar);
-  font-size: 11px;
+  background: var(--kepala-tabel);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.3px;

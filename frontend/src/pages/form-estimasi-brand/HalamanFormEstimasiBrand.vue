@@ -379,22 +379,16 @@ onMounted(muatData);
 </script>
 
 <template>
-  <NavAtas />
+  <NavAtas :rincian="brand?.nama_brand" />
   <main class="lebar">
     <div class="kartu">
       <!-- ===== TAMPILAN 1: DAFTAR ESTIMASI BRAND INI ===== -->
       <section id="tampilan-daftar" :hidden="!!estimasiAktif">
-        <a href="/pages/form-estimasi.html" class="link-kembali"
-          >‹ Semua brand</a
-        >
-        <div class="kepala-daftar">
-          <h1 id="judul-brand">{{ brand ? brand.nama_brand : "..." }}</h1>
-          <button id="tombol-buat" @click="bukaModalBuat">
-            + Buat Estimasi
-          </button>
-        </div>
-
+        <!-- Satu baris: link kembali, filter, tombol buat -->
         <div class="baris-filter">
+          <a href="/pages/form-estimasi.html" class="link-kembali"
+            >‹ Semua brand</a
+          >
           <select id="filter-periode" v-model="filterPeriode">
             <option value="4minggu">4 minggu</option>
             <option value="semua">Semua periode</option>
@@ -405,6 +399,9 @@ onMounted(muatData);
             <option value="dikirim">Dikirim</option>
             <option value="digantikan">Riwayat Revisi</option>
           </select>
+          <button id="tombol-buat" @click="bukaModalBuat">
+            + Buat Estimasi
+          </button>
         </div>
 
         <div v-if="brand" id="daftar-estimasi">

@@ -1,4 +1,4 @@
-<!-- Halaman Perakitan per brand: judul brand + 5 tab -->
+<!-- Halaman Perakitan per brand: 5 tab, nama brand di bar atas -->
 <script setup>
 import { onMounted, ref } from "vue";
 import NavAtas from "../../components/NavAtas.vue";
@@ -26,7 +26,7 @@ const tabAktif = ref("");
 const tabStok = ref(null);
 const tabKekurangan = ref(null);
 
-// ========== 1. JUDUL BRAND ==========
+// ========== 1. NAMA BRAND (di bar atas) ==========
 async function muatBrand() {
   try {
     const semuaBrand = await API.get("/api/brand");
@@ -43,6 +43,7 @@ async function muatBrand() {
 }
 
 // ========== 2. PINDAH TAB ==========
+// Tab yang dibuka diingat di alamat (#stok), jadi tetap sama saat reload
 function bukaTab(nama) {
   tabAktif.value = nama;
   history.replaceState(null, "", `#${nama}`);
@@ -62,14 +63,10 @@ onMounted(muatBrand);
 </script>
 
 <template>
-  <NavAtas />
+  <NavAtas :rincian="brand?.nama_brand" />
   <main class="lebar">
     <div class="kartu">
-      <!-- Judul: nama brand -->
       <a href="/pages/perakitan.html" class="link-kembali">‹ Semua brand</a>
-      <div class="kepala-daftar">
-        <h1 id="judul-brand">{{ brand ? brand.nama_brand : "..." }}</h1>
-      </div>
 
       <!-- Tombol tab -->
       <div class="tab-bar">

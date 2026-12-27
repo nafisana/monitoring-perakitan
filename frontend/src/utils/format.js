@@ -71,7 +71,7 @@ export function formatPeriode(mulai, selesai) {
   return `${dari.toLocaleDateString("id-ID", opsi)} – ${teksSampai}`;
 }
 
-// 12500 -> "12.500"
+// Angka apa adanya tanpa titik ribuan, kosong jadi 0: 12500 -> "12500"
 export function formatAngka(n) {
-  return Number(n || 0).toLocaleString("id-ID");
+  return String(Number(n || 0));
 }

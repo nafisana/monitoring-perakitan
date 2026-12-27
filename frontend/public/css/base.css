@@ -19,6 +19,12 @@
 
   --tinggi-nav: 60px; /* tinggi bar atas (dipakai juga bar yang menempel) */
   --lebar-menu: 248px; /* lebar menu samping */
+  --huruf-tabel: 12px; /* judul kolom dan isi semua tabel */
+  --tinggi-kontrol-tabel: 24px; /* isian di dalam tabel */
+  /* Tombol kecil: Ubah, Hapus, dan tombol di dalam tabel */
+  --lebar-tombol-kecil: 50px;
+  --tinggi-tombol-kecil: 20px;
+  --huruf-tombol-kecil: 11px;
 }
 
 * {
@@ -46,6 +52,8 @@ body {
   z-index: 100;
 }
 .judul-bar {
+  min-width: 0; /* nama brand panjang turun baris, tidak mendorong menu user */
+  line-height: 1.3;
   font-size: 14px;
   color: var(--teks-redup);
 }

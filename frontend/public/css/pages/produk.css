@@ -64,20 +64,23 @@
   display: none;
 }
 
-/* Bar atas: link Kembali di atas, lalu judul besar + Simpan di kanan */
+/* Baris atas form: link Kembali di kiri, Simpan di kanan */
 .bar-form {
-  margin: -4px 0 16px;
-  padding: 8px 0 14px;
+  margin: -12px 0 12px; /* rapat ke bar atas */
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--garis);
 }
+.bar-form .kepala-daftar {
+  margin-bottom: 0;
+}
 .bar-form .tombol-simpan {
-  margin: 0 0 0 auto; /* dorong ke kanan, sejajar judul */
+  margin: 0 0 0 auto; /* dorong ke kanan */
 }
 
 /* "‹ Kembali ke daftar produk": tulisan biru kecil, seperti "‹ Semua brand" */
 #tombol-kembali {
   display: inline-block;
-  margin: 0 0 6px;
+  margin: 0;
   padding: 0;
   background: none;
   border: none;
@@ -168,7 +171,7 @@
   border: 1px solid var(--garis);
   border-radius: 0 0 9px 9px; /* sudut judul kolom siku */
   background: var(--muka);
-  font-size: 14px;
+  font-size: var(--huruf-tabel);
 }
 .daftar-komposisi[hidden] {
   display: none;
@@ -182,7 +185,7 @@
   grid-template-columns: 110px 1fr 110px 36px;
   align-items: center;
   gap: 8px;
-  padding: 7px 4px 7px 12px;
+  padding: 2px 4px 2px 12px;
   border-bottom: 1px solid var(--garis);
 }
 /* Kolom kiri-kanan lebih sempit: qty dan tombol × diperkecil */
@@ -192,12 +195,11 @@
 .baris-komposisi:last-child {
   border-bottom: none;
 }
-/* Baris judul kolom: huruf kecil abu-abu */
+/* Baris judul kolom: abu-abu, sama besar dengan isinya */
 .baris-komposisi.judul {
   padding-top: 6px;
   padding-bottom: 6px;
-  background: var(--latar);
-  font-size: 11px;
+  background: var(--kepala-tabel);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.3px;
@@ -216,8 +218,10 @@
 }
 .baris-komposisi .input-qty {
   width: 90px;
-  height: 32px;
+  height: var(--tinggi-kontrol-tabel);
   margin: 0;
+  padding: 0 6px;
+  border-radius: 6px;
   text-align: center;
   -moz-appearance: textfield; /* tanpa panah naik/turun */
   appearance: textfield;

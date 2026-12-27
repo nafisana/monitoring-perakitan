@@ -27,19 +27,13 @@ main.sempit {
   margin-top: 12px;
 }
 
-/* Kepala: judul kiri, tombol kanan */
+/* Kepala: link kembali kiri, tombol kanan */
 .kepala-daftar {
   display: flex;
   align-items: center;
 }
 .kartu .kepala-daftar {
   margin-bottom: 20px;
-}
-.kepala-daftar h1 {
-  margin: 0;
-  font-size: 24px;
-  color: var(--teks);
-  font-weight: 600;
 }
 .kepala-daftar button {
   height: 40px;

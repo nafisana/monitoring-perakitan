@@ -16,14 +16,12 @@ main.lebar {
 .tabel-warna td {
   border: none;
   border-bottom: 1px solid var(--garis);
-  padding: 10px 12px;
   vertical-align: middle;
 }
 .tabel-warna tbody tr:hover td {
   background: var(--latar);
 }
 .tabel-warna th {
-  font-size: 13px;
   font-weight: 600;
   color: var(--teks-redup);
 }

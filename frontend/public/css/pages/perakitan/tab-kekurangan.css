@@ -10,6 +10,10 @@
 }
 #kc-cari {
   flex: 1;
+  min-width: 0;
+}
+#kc-simpan {
+  width: 120px;
 }
 
 .cek-kurang {
@@ -32,6 +36,33 @@
   cursor: pointer;
 }
 
+/* Ruang di bawah tabel dibuat sempit, supaya tabelnya lebih luas */
+main:has(#tab-kekurangan.aktif) {
+  padding-bottom: 12px;
+}
+main:has(#tab-kekurangan.aktif) .kartu {
+  margin-bottom: 0;
+}
+#tab-kekurangan .tabel-beku {
+  /* Halaman bisa digulir sampai link "Semua brand" tidak terlihat, seperti tab Stok Casing */
+  max-height: calc(100vh - 189px);
+  /* Baris yang dituju panah atas tidak tertutup judul tabel */
+  scroll-padding-top: 52px;
+}
+
+/* Lebar kolom tetap, tidak bergeser saat mencari item */
+.tabel-kekurangan {
+  table-layout: fixed;
+  min-width: 1100px;
+}
+.tabel-kekurangan th:nth-child(1) {
+  width: 184px;
+}
+.tabel-kekurangan td:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* Semua kolom rata tengah, kecuali nama item */
 .tabel-kekurangan th,
 .tabel-kekurangan td {
@@ -39,29 +70,48 @@
   vertical-align: middle;
   white-space: nowrap;
 }
-.tabel-kekurangan td {
-  padding-top: 10px;
-  padding-bottom: 10px;
-}
 .tabel-kekurangan td:nth-child(1) {
   font-weight: 400;
 }
 .tabel-kekurangan td:nth-child(2) {
   text-align: left;
 }
+/* Kolom angka dibuat sempit, sisanya untuk nama item */
 .tabel-kekurangan th:nth-child(n + 3) {
-  width: 160px;
+  width: 104px;
+  padding-left: 6px;
+  padding-right: 6px;
 }
 /* Angka 0 dibuat pudar supaya angka penting menonjol */
 .tabel-kekurangan td.nol {
   color: color-mix(in srgb, var(--teks-redup) 55%, var(--muka));
 }
-.tabel-kekurangan tbody tr:hover td {
+/* Kotak isian PO minggu ini dan Rencana inject */
+.tabel-kekurangan input.input-kc {
+  width: 76px;
+  border-color: var(--garis);
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.tabel-kekurangan input.input-kc::-webkit-outer-spin-button,
+.tabel-kekurangan input.input-kc::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+/* Rencana inject di bawah MOQ */
+.tabel-kekurangan input.kurang-moq {
+  border-color: var(--merah);
+  color: var(--merah);
+}
+.tabel-kekurangan tbody tr.diubah td {
+  background: #fff8e6;
+}
+.tabel-kekurangan tbody tr:not(.diubah):hover td {
   background: var(--latar);
 }
 .tabel-kekurangan .sub-th {
   display: block;
-  font-size: 11px;
   font-weight: 500;
   text-transform: none;
   color: var(--teks-redup);

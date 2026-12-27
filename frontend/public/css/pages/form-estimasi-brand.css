@@ -7,12 +7,12 @@
 /* Halaman lebih lebar karena kolom tabelnya banyak */
 main.lebar {
   max-width: 1300px;
+  padding-top: 12px;
 }
 
 /* Link "‹ Semua brand" kembali ke kartu brand */
 .link-kembali {
   display: inline-block;
-  margin-bottom: 6px;
   color: var(--biru);
   text-decoration: none;
   font-size: 14px;
@@ -27,15 +27,16 @@ main.lebar {
 }
 
 /* ---------- 2. Daftar estimasi ---------- */
-/* Filter periode & status di atas daftar */
-.baris-filter {
-  display: flex;
-  gap: 8px;
-  margin: 12px 0 4px;
+/* Link kembali dan filter di kiri, tombol buat di kanan */
+.baris-filter .link-kembali {
+  margin-right: 12px;
+  white-space: nowrap;
 }
-.baris-filter select {
-  width: 180px;
-  margin: 0;
+#tombol-buat {
+  margin: 0 0 0 auto;
+}
+#tampilan-daftar .kartu-data {
+  margin-top: 12px;
 }
 
 /* Kartu estimasi bisa diklik */
@@ -146,7 +147,6 @@ main.lebar {
 /* Kotak isian qty: di tengah, tanpa panah atas-bawah */
 .input-qty {
   width: 100px;
-  height: 32px;
   display: block;
   margin: 0 auto;
   text-align: center;
